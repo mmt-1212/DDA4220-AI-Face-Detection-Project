@@ -4,7 +4,8 @@
 /weights/
 /checkpoints/
 /outputs/
-/results/
+# Local run directories inside each experiment; keep experiment README files
+/results/*/*/
 /runs/
 /cache/
 /smoke_data/
@@ -70,3 +71,12 @@ venv/
 *.key
 credentials*
 config.local.*
+
+# Share the completed Linear/MLP experiment, including heads and raw results.
+# Other local runs, datasets, pretrained weights and caches remain ignored.
+!/results/basic_linear_mlp/final_six_20261202/
+!/results/basic_linear_mlp/final_six_20261202/**/
+!/results/basic_linear_mlp/final_six_20261202/**/*.csv
+!/results/basic_linear_mlp/final_six_20261202/**/*.jsonl
+!/results/basic_linear_mlp/final_six_20261202/**/*.pt
+!/results/basic_linear_mlp/final_six_20261202/**/*.log

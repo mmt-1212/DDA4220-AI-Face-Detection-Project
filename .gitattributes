@@ -1,0 +1,5 @@
+# Keep code portable and preserve the exact bytes of audited experiment outputs.
+* text=auto eol=lf
+results/basic_linear_mlp/final_six_20261202/** -text
+*.csv -text whitespace=cr-at-eol
+*.pt binary

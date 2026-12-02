@@ -1,6 +1,8 @@
 # Sources and third-party notices
 
-- Project-specific preprocessing, cache checks, extraction and baseline training were consolidated from this group's `midterm/main` code. The plain MLP architecture was extracted from the group's later exploratory training code. Experimental images, manifests, cached features, weights and results are not included.
+本文件说明代码来源，并保留所参考第三方代码附带的许可证文本；不参与模型训练。OpenAI CLIP的MIT许可文本保留如下。本组训练的分类头与本轮实验输出随仓库共享；原始数据、第三方预训练权重和特征缓存不纳入共享Git仓库。
+
+- Project-specific preprocessing, cache checks, extraction and baseline training were consolidated from this group's `midterm/main` code. The plain MLP architecture was extracted from the group's later exploratory training code. The group's trained classification heads and completed six-group results are shared in the repository; experimental images, dataset manifests, cached features and third-party pretrained weights are excluded.
 - The TorchScript CLIP device/dtype patch in `face_detection/common.py` follows OpenAI CLIP's loader. OpenAI CLIP is MIT-licensed; its notice is retained below. No pretrained weights or tokenizer files are bundled.
 - UnivFD provides the research basis and the separately obtained reference head: https://github.com/WisconsinAIVision/UniversalFakeDetect . Its training dataset and weights are not redistributed here.
 - RINE is a planned method transfer: https://github.com/mever-team/rine . No RINE implementation is bundled in this initial code consolidation. Follow its license and retain attribution if its source is incorporated later.

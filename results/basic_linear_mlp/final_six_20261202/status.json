@@ -1,0 +1,107 @@
+{
+  "commands": [
+    {
+      "module": "face_detection.train",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.train",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.train",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.train",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.train",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.train",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.evaluate",
+      "returncode": 0
+    },
+    {
+      "module": "face_detection.summarize",
+      "returncode": 0
+    }
+  ],
+  "elapsed_seconds": 116.08990466687828,
+  "complete": true,
+  "protocol_sha256": "a5b47460db0042085c9ac0489e46d8cefa10b8970b52ef04cba6f1a44250777d"
+}

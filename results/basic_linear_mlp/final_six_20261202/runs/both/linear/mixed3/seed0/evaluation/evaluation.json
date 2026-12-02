@@ -1,0 +1,29 @@
+{
+  "model": "linear",
+  "task": "both",
+  "augmentation": "mixed3",
+  "seed": 0,
+  "training_config_sha256": "e80d53139f7a48a5bda5486d73c9335985673ce68b827dafc19460290920fff2",
+  "test_source": "all",
+  "dataset_manifest_sha256": "e84d66f936eb1a4d66fa8569dea498536aba9ad703384199419ab1f4d2011c41",
+  "conditions": [
+    "original",
+    "jpeg90",
+    "jpeg80",
+    "jpeg70",
+    "jpeg60",
+    "resize50",
+    "webp80",
+    "resize50_jpeg70"
+  ],
+  "threshold_logit": 0.7998480498790741,
+  "checkpoint_sha256": "9dd1f3f98421567e61565b89954b15f22cf17f0392ce59b3c64da552d00d2b94",
+  "backbone_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "smoke": false,
+  "threshold_selected_on_test": false,
+  "head_parameters": 769,
+  "head_score_seconds": 0.0019456257577985525,
+  "head_score_images": 32000,
+  "feature_extraction_included": false,
+  "score_note": "AP/AUC/EER use raw logits to preserve rankings; score_fake is sigmoid(logit_fake)."
+}

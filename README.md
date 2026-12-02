@@ -1,29 +1,52 @@
 # DDA4220 AI Face Detection Project
 
-组内共享的必要代码与[期中后计划](期中后计划.md)。数据图片、真实CSV清单、模型权重、特征缓存和中间实验结果均由组内另行共享，不上传仓库。
+冻结CLIP的人脸真伪检测小组项目。研究计划见[期中后计划](期中后计划.md)，按模型查看实验请打开[results](results/README.md)，当前结果见[六组训练报告](reports/六组训练实验报告_20261202.md)。
 
-## 当前代码
+## 当前进度
 
-- `face_detection/common.py`：期中八条件处理、CLIP加载与缓存校验。
-- `extract_features.py`：最终768维特征，支持CUDA／MPS／CPU与断点续跑。
-- `models.py`：Linear、MLP（768→256→1，ReLU）。
-- `tasks.py`：双来源／单来源选择、训练类别平衡与分组隔离。
-- `train.py`、`evaluate.py`：共用训练、验证选模、主测试与外部测试入口。
-- `metrics.py`、`summarize.py`：统一指标、逐图结果与多种子汇总。
-- `tests/test_pipeline.py`：无需真实数据或CLIP权重的自动检查。
+| 版本 | 实现与训练状态 | 结果入口 |
+| --- | --- | --- |
+| Linear | 第1／5／9组完成，3个种子，共9次训练及八条件测试 | [basic_linear_mlp](results/basic_linear_mlp/README.md) |
+| 最终特征MLP | 第2／6／10组完成，3个种子，共9次训练及八条件测试 | [basic_linear_mlp](results/basic_linear_mlp/README.md) |
+| 多层特征MLP | 第3／7／11组待实现、待训练 | [multi_mlp](results/multi_mlp/README.md) |
+| RINE | 第4／8／12组待实现、待训练 | [RINE](results/RINE/README.md) |
 
-**已实现Linear与最终特征MLP；多层CLIP特征、多层MLP、RINE及其消融按计划继续实现。** 当前代码不包含LBR、旧试验报告或结果依赖。
+已完成6组配置、18次训练。当前对照使用同一冻结CLIP、数据划分、增强及训练设置；没有把公开UnivFD分类头作为新训练模型，也没有在普通MLP中加入LBR或对比损失。多层模型、相关消融及DFD／RR附加测试尚未完成。
 
-## 安装与本地文件
+## 目录说明
 
-Python 3.10+。安装匹配电脑平台的PyTorch／torchvision，CUDA选项见[官方安装说明](https://pytorch.org/get-started/locally/)。在仓库根目录运行：
-
-```bash
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
+```text
+face_detection/               # 共用的模型、处理、训练与评估代码
+scripts/                      # 六组批处理、独立核验、报告生成
+results/
+  README.md                   # 按模型查看结果
+  basic_linear_mlp/           # 六组Linear／MLP对照实验，实际文件
+    final_six_20261202/        # 本次分类头权重、配置、日志、指标和逐图预测；随仓库共享
+  multi_mlp/                  # 待实现
+  RINE/                       # 待实现
+reports/                      # 可审核的实验报告
+期中后计划.md                  # 后续目标、分工与时间线
+数据划分说明.md                # 固定清单与单来源选图规则
+tests/                        # 不依赖正式数据的自动检查
+THIRD_PARTY_NOTICES.md         # 代码来源与第三方许可证说明
 ```
 
-本地文件结构：
+Linear和最终特征MLP共用实现、训练协议与汇总，因此六组实验合并保存在`results/basic_linear_mlp/`。其中实际存放权重、配置、日志和指标；多层MLP与RINE各保留独立目录用于后续实验。历史运行记录保持原样。
+
+**本轮六组Linear／MLP实验结果随GitHub仓库共享。** 上传范围包括代码、计划、报告，以及`results/basic_linear_mlp/final_six_20261202/`中的分类头权重、配置、训练日志、逐种子指标、汇总表、逐图分数与预测、运行命令及核验记录。组员可以直接查看结果，不必先重新训练。
+
+原始图片、数据集训练／验证／测试清单、CLIP预训练权重和特征缓存仍不上传，由组内另行共享。`.gitignore`已单独放行本轮完整结果目录，其余临时运行继续默认忽略。**代码、结果和报告按组内审核流程确认后提交。**
+
+## 安装与本地输入
+
+Python 3.10+。先安装适合电脑平台的PyTorch／torchvision，参见[官方安装说明](https://pytorch.org/get-started/locally/)，再在仓库根目录运行：
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 -m unittest discover -s tests -v
+```
+
+输入目录示例，实际路径可以通过命令行覆盖：
 
 ```text
 data/main/
@@ -32,82 +55,87 @@ data/main/
   test.csv
   ...图片文件...
 weights/
-  ViT-L-14.pt      # OpenAI CLIP原始TorchScript权重，必需
-  fc_weights.pth  # 公开UnivFD分类头，仅公开头参照模式需要
+  ViT-L-14.pt                 # 必需：原始OpenAI CLIP TorchScript权重
+  fc_weights.pth              # 仅公开UnivFD分类头参照模式使用
+cache/                       # 按条件提取的冻结CLIP特征
 ```
 
-权重来源：[OpenAI CLIP](https://github.com/openai/CLIP)、[UnivFD](https://github.com/WisconsinAIVision/UniversalFakeDetect)。CLIP始终冻结，新分类模块随机初始化。
+CLIP权重来自[OpenAI CLIP](https://github.com/openai/CLIP)，公开头参照来自[UnivFD](https://github.com/WisconsinAIVision/UniversalFakeDetect)。不随仓库分发这些权重；来源与许可文本见[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-CSV沿用期中清单，至少包含：`path`（相对数据根目录）、`Target`（真人0／假图1）、`source`、`sha256`（原图片字节哈希）。可保留`source_group_id`及其他原有列。主来源沿用`imdb_wiki`、`STARGAN`、`taming_transformer_VQGAN`。图片／已知来源组保持跨划分隔离，不为接入代码重新随机切分。原分组包含人工复核，仓库不提供替代历史划分的猜测规则。
+CSV至少包含`path`（相对图片根目录）、`Target`（真人0／假图1）、`source`、`sha256`；保留已有`source_group_id`。主数据沿用`imdb_wiki`、`STARGAN`、`taming_transformer_VQGAN`，不重新随机划分。原分组含人工复核，不能替换成未经核验的分组规则。
 
-路径均可通过`--data-root`、`--weights-dir`、`--feature-root`、`--out-root`覆盖；兼容`DDA4220_DATA_ROOT`、`DDA4220_WEIGHTS_DIR`、`DDA4220_OUT_ROOT`环境变量，最后一个指特征缓存根目录。
+组员沿用同版期中包的三份CSV，具体选图规则见[数据划分说明](数据划分说明.md)。
+
+下面命令显式指定输入、缓存和输出位置。可用自己的目录替换`--data-root`、`--weights-dir`、`--feature-root`和`--out-root`；兼容已有`DDA4220_DATA_ROOT`、`DDA4220_WEIGHTS_DIR`、`DDA4220_OUT_ROOT`环境变量，最后一个指特征缓存根目录。
 
 ## 提取最终特征
 
 ```bash
-python -m face_detection.extract_features --device auto --out-root outputs/cache
+python3 -m face_detection.extract_features --data-root data/main --weights-dir weights --out-root cache --device auto
 ```
 
-`auto`按CUDA→MPS→CPU选择，也可显式指定`cuda`、`mps`或`cpu`。MPS默认batch=8，内存不足时加`--batch-size 4`。分类头在CPU训练。
+`auto`按CUDA→MPS→CPU选择。MPS默认batch=8，内存不足时可加`--batch-size 4`；分类头在CPU训练。支持断点续跑，重用缓存前核验数据、权重、预处理和分片校验和。只试跑时可加`--pairs train/original --limit 16`，试跑输出与正式缓存隔离。
 
-沿用原图、JPEG90／80／70／60、缩半、WebP80、缩半＋JPEG70八条件；训练使用原图／JPEG80／缩半。操作后统一CLIP预处理，不对最终特征做L2归一化。Linear和MLP复用同一缓存。数据、权重或处理改变时换新缓存目录；断点续跑会核验来源哈希和分片。`--pairs train/original --limit 16`可独立试跑，输出与正式缓存隔离。
+处理先于标准CLIP预处理。使用最终768维特征，不做L2归一化；Linear和MLP共用缓存。多层特征无法从最终768维缓存恢复，后续需要另外提取。
 
 ## 训练
 
-```bash
-python -m face_detection.train --head linear --task both --feature-root outputs/cache
-python -m face_detection.train --head mlp --task both --feature-root outputs/cache
-```
-
-- `--task both/stargan/vqgan`：双来源，或仅相应假图来源＋真人；单来源训练和验证都排除另一假图来源。
-- `--augmentation mixed3`为默认逐图逐轮随机混合，也支持`original/jpeg80/resize50`。
-- 默认三个种子0／1／2、100轮、AdamW、lr=1e-3、weight_decay=1e-4、batch=256，均可用CLI配置。
-- 按三条件合并验证ACC选择模型和阈值，并列优先较低FPR、较早轮次；测试不参与选模。
-- 输出：`outputs/runs/<任务>/<模型>/<增强>/seed<编号>/`。默认拒绝覆盖已有运行。
-
-只用StarGAN训练MLP的例子：
+在仓库根目录运行，示例为双来源训练：
 
 ```bash
-python -m face_detection.train --head mlp --task stargan --feature-root outputs/cache
+python3 -m face_detection.train --head linear --task both --data-root data/main --weights-dir weights --feature-root cache --out-root results/basic_linear_mlp/manual
+python3 -m face_detection.train --head mlp --task both --data-root data/main --weights-dir weights --feature-root cache --out-root results/basic_linear_mlp/manual
 ```
 
-## 评估与汇总
+- `--task both/stargan/vqgan`分别为双来源、仅StarGAN假图来源、仅VQGAN假图来源；单来源训练及验证都排除另一假图来源。
+- 默认`--augmentation mixed3`：每张图每个epoch等概率选择原图、JPEG80、宽高缩半之一；也支持仅`original/jpeg80/resize50`。本次18次训练全部使用mixed3，尚未做不同训练增强策略的对照。
+- 默认种子0／1／2、100 epochs、batch=256、AdamW、lr=0.001、weight decay=0.0001。普通MLP为768→256→ReLU→1，Linear和MLP均使用BCE损失。
+- 使用对应来源的三条件验证结果选择模型，再测试。两种模型的训练配置相同，没有分别开展超参数搜索。
+- 输出在指定根目录的`<任务>/<模型>/<增强>/seed<编号>/`，默认拒绝覆盖已有运行。
+
+## 六组实验一键运行
 
 ```bash
-python -m face_detection.evaluate --checkpoint outputs/runs/both/mlp/mixed3/seed0/head.pt --feature-root outputs/cache --out-root outputs/evaluation/both_mlp_seed0
+python3 scripts/run_six_groups.py --data-root data/main --feature-root cache --weights-dir weights --out-root results/basic_linear_mlp/final_six_new
+python3 scripts/audit_six_groups.py --run-root results/basic_linear_mlp/final_six_new --data-root data/main --feature-root cache --weights-dir weights
+python3 scripts/write_six_report.py --run-root results/basic_linear_mlp/final_six_new --output reports/六组训练实验报告.md
 ```
 
-StarGAN→VQGAN评估：
+批处理先保存协议和输入／代码哈希，完成所有18次训练后统一测试并汇总。双来源模型测试全部来源；StarGAN单来源模型测试真人＋VQGAN，VQGAN单来源模型测试真人＋StarGAN。每次分别测试原图、JPEG90／80／70／60、宽高缩半、WebP80、缩半＋JPEG70。
+
+核验脚本检查原图哈希、划分、保存模型的验证结果、逐图预测、指标与种子汇总。报告生成要求核验通过；报告解释文字针对当前主数据和统一设置，改变实验设计时应重新核对。
+
+在其他电脑核验已有结果时，通过`--data-root`、`--feature-root`、`--weights-dir`指定本机路径；未指定则沿用原协议记录的路径。
+
+## 评估与指标
+
+单个模型评估示例：
 
 ```bash
-python -m face_detection.evaluate --checkpoint outputs/runs/stargan/mlp/mixed3/seed0/head.pt --test-source vqgan --feature-root outputs/cache --out-root outputs/evaluation/stargan_to_vqgan_mlp_seed0
+python3 -m face_detection.evaluate --checkpoint results/basic_linear_mlp/manual/both/mlp/mixed3/seed0/head.pt --data-root data/main --weights-dir weights --feature-root cache --out-root results/basic_linear_mlp/evaluation/both_mlp_seed0
 ```
 
-其余种子分别评估后汇总：
+跨来源评估时选择相应权重，并指定`--test-source vqgan`或`--test-source stargan`。其余种子分别评估，再汇总：
 
 ```bash
-python -m face_detection.summarize --run-root outputs/evaluation --output outputs/metrics_summary.csv
+python3 -m face_detection.summarize --run-root results/basic_linear_mlp/evaluation --output results/basic_linear_mlp/metrics_summary.csv
 ```
 
-自动保存ACC、AP、ROC-AUC、平衡准确率、TPR、FPR、EER、类别数量与混淆计数，以及逐图标签／分数、配置和权重。指标为0—1，多种子按样本标准差汇总，不做预测集成。AP／AUC／EER使用原始logit避免概率饱和丢失排序；逐图同时保存假图概率和logit。训练时间单独记录，不含特征提取；推理记录仅分类模块的计时。
+自动输出ACC、AP、ROC-AUC、平衡准确率、TPR、FPR、EER、类别数量和TP／TN／FP／FN，并保存逐图分数和预测。主指标为ACC，AP等用于补充解释；F1、Precision、FNR和TNR可由保存的混淆计数补算，不需重新训练。三个种子按均值和样本标准差汇总，不做预测集成。
 
-公开头参照可用`--published-head`代替`--checkpoint`，读取本地`fc_weights.pth`并采用其默认概率阈值0.5。它与本组训练模型分别标注。
+AP／AUC／EER使用原始logit，逐图同时保存假图概率。时间记录区分分类头训练／推理与CLIP特征提取，不把缓存特征上的耗时当作端到端速度。
 
-### 外部测试
+本次随仓库共享的完整输出位于[results/basic_linear_mlp/final_six_20261202](results/basic_linear_mlp/final_six_20261202/)，其中`runs/`按任务、模型、种子保存分类头权重、日志和逐图预测；统一配置为`protocol.json`，汇总为`metrics_summary.csv`，核验记录为`audit.json`。历史日志保留运行时的本机路径；重新运行时按自己的数据、权重和缓存位置传入CLI参数。
 
-DFD／RR等只需另一个数据目录中的图片和相同格式的`test.csv`，不需要训练／验证清单：
+## 外部测试与后续开发
+
+DFD／RR只用于附加测试。准备相同字段的`test.csv`，提取其特征后，直接评估现有模型：
 
 ```bash
-python -m face_detection.extract_features --data-root data/external --out-root outputs/external_cache --pairs test/original --device auto
-python -m face_detection.evaluate --data-root data/external --feature-root outputs/external_cache --checkpoint outputs/runs/both/mlp/mixed3/seed0/head.pt --test-source all --conditions original --out-root outputs/external_evaluation/mlp_seed0
+python3 -m face_detection.extract_features --data-root data/external --weights-dir weights --out-root cache/external --pairs test/original --device auto
+python3 -m face_detection.evaluate --data-root data/external --weights-dir weights --feature-root cache/external --checkpoint results/basic_linear_mlp/manual/both/mlp/mixed3/seed0/head.pt --test-source all --conditions original --out-root results/basic_linear_mlp/external/mlp_seed0
 ```
 
-RR已有三个版本，应分别准备测试清单并使用`--conditions original`，通过另行保留的来源图ID配对，不把现成传播版本再压缩为本地模拟版本。DFD是人脸伪造，RR包含一般场景，结论分别解释。新训练头评估时会检查测试图／组与训练、验证的重叠以及骨干和处理身份。
+RR原图、转发版和重新数字化版分别准备测试清单，通过来源图ID配对，避免把已处理版本再次当作原图加工。DFD是视频人脸伪造，RR包含一般场景，分别解释结果。若需要公开UnivFD分类头参照，可用`--published-head`代替`--checkpoint`，单独标明权重来源。
 
-## 后续开发与协作
-
-新增多层接口时验证其最终输出与现有CLIP一致，并使用独立的多层缓存schema，记录层编号、维度和归一化／投影；现有768维缓存无法还原中间层。RINE参考[官方实现](https://github.com/mever-team/rine)，在相同输入与模块下开展消融。
-
-本次将期中图像处理／缓存与后来普通MLP结构整理为统一入口，移除了个人路径和旧试验结果依赖。训练默认按当前计划使用验证ACC选模，不承诺逐位复现旧脚本的验证AUC选模或LBR设置。代码来源与许可说明见[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-
-每次提交只提交源码和文档；`.gitignore`已排除数据、清单、权重、缓存和结果。
+接下来提取中间层特征、实现多层MLP与[RINE](https://github.com/mever-team/rine)，再完成剩余18次主要训练、消融和补充测试。新增多层接口需验证最终输出与现有CLIP一致，使用独立缓存记录层编号、维度和归一化方式。工作安排以[期中后计划](期中后计划.md)为准。

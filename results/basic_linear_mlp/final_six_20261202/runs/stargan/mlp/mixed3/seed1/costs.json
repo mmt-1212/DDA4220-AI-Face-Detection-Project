@@ -1,0 +1,7 @@
+{
+  "head_parameters": 197121,
+  "train_seconds": 1.8046060411725193,
+  "training_device": "cpu",
+  "threads": 4,
+  "feature_extraction_included": false
+}

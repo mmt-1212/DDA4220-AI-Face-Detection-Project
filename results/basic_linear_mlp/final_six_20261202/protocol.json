@@ -1,0 +1,333 @@
+{
+  "created_utc": "2026-12-02T04:15:10.896449+00:00",
+  "groups": [
+    {
+      "group": 1,
+      "task": "both",
+      "head": "linear",
+      "test_source": "all",
+      "samples": {
+        "train": {
+          "taming_transformer_VQGAN": 1500,
+          "imdb_wiki": 3000,
+          "STARGAN": 1500
+        },
+        "val": {
+          "taming_transformer_VQGAN": 500,
+          "imdb_wiki": 1000,
+          "STARGAN": 500
+        },
+        "test": {
+          "taming_transformer_VQGAN": 1000,
+          "imdb_wiki": 2000,
+          "STARGAN": 1000
+        }
+      },
+      "subset_sha256": {
+        "train": "fbc3f1a836af17ba0fd8bab428459f88e81062df43ae9b2edfe2a88205e66714",
+        "val": "5e59e5ed704e4a8aec734936ae2db3974492dff609002fb4c6ad75d767bf5e88",
+        "test": "6cb642766c46699a45a400db9c891f1a2fb6d5997d4fdf77d675b4b081bf0d85"
+      }
+    },
+    {
+      "group": 2,
+      "task": "both",
+      "head": "mlp",
+      "test_source": "all",
+      "samples": {
+        "train": {
+          "taming_transformer_VQGAN": 1500,
+          "imdb_wiki": 3000,
+          "STARGAN": 1500
+        },
+        "val": {
+          "taming_transformer_VQGAN": 500,
+          "imdb_wiki": 1000,
+          "STARGAN": 500
+        },
+        "test": {
+          "taming_transformer_VQGAN": 1000,
+          "imdb_wiki": 2000,
+          "STARGAN": 1000
+        }
+      },
+      "subset_sha256": {
+        "train": "fbc3f1a836af17ba0fd8bab428459f88e81062df43ae9b2edfe2a88205e66714",
+        "val": "5e59e5ed704e4a8aec734936ae2db3974492dff609002fb4c6ad75d767bf5e88",
+        "test": "6cb642766c46699a45a400db9c891f1a2fb6d5997d4fdf77d675b4b081bf0d85"
+      }
+    },
+    {
+      "group": 5,
+      "task": "stargan",
+      "head": "linear",
+      "test_source": "vqgan",
+      "samples": {
+        "train": {
+          "imdb_wiki": 1500,
+          "STARGAN": 1500
+        },
+        "val": {
+          "imdb_wiki": 1000,
+          "STARGAN": 500
+        },
+        "test": {
+          "taming_transformer_VQGAN": 1000,
+          "imdb_wiki": 2000
+        }
+      },
+      "subset_sha256": {
+        "train": "d5d02714883fc589cf7d7fda1e4a330030d1809bc526f59576eb2332f4a6fc26",
+        "val": "c5f0913a52848f21add9a735515962a56bf543126b4423645a140f533132638a",
+        "test": "fd9c9bcc640aafa3045e87f79b6d5da4d11e79617da06a1d079420092a835025"
+      }
+    },
+    {
+      "group": 6,
+      "task": "stargan",
+      "head": "mlp",
+      "test_source": "vqgan",
+      "samples": {
+        "train": {
+          "imdb_wiki": 1500,
+          "STARGAN": 1500
+        },
+        "val": {
+          "imdb_wiki": 1000,
+          "STARGAN": 500
+        },
+        "test": {
+          "taming_transformer_VQGAN": 1000,
+          "imdb_wiki": 2000
+        }
+      },
+      "subset_sha256": {
+        "train": "d5d02714883fc589cf7d7fda1e4a330030d1809bc526f59576eb2332f4a6fc26",
+        "val": "c5f0913a52848f21add9a735515962a56bf543126b4423645a140f533132638a",
+        "test": "fd9c9bcc640aafa3045e87f79b6d5da4d11e79617da06a1d079420092a835025"
+      }
+    },
+    {
+      "group": 9,
+      "task": "vqgan",
+      "head": "linear",
+      "test_source": "stargan",
+      "samples": {
+        "train": {
+          "taming_transformer_VQGAN": 1500,
+          "imdb_wiki": 1500
+        },
+        "val": {
+          "taming_transformer_VQGAN": 500,
+          "imdb_wiki": 1000
+        },
+        "test": {
+          "imdb_wiki": 2000,
+          "STARGAN": 1000
+        }
+      },
+      "subset_sha256": {
+        "train": "7632bbc6c3ef6775e532a2f86aba574e19968fbc76fc3c7acb6c34d378727536",
+        "val": "8f367413c1091ffa52a95fdaaddfcddaf0171155b24cce4d0c7e58e318134fc1",
+        "test": "bd5b18b5293002af2fe4130b6808d1d8289ad5e311d162c004b7012830f5459e"
+      }
+    },
+    {
+      "group": 10,
+      "task": "vqgan",
+      "head": "mlp",
+      "test_source": "stargan",
+      "samples": {
+        "train": {
+          "taming_transformer_VQGAN": 1500,
+          "imdb_wiki": 1500
+        },
+        "val": {
+          "taming_transformer_VQGAN": 500,
+          "imdb_wiki": 1000
+        },
+        "test": {
+          "imdb_wiki": 2000,
+          "STARGAN": 1000
+        }
+      },
+      "subset_sha256": {
+        "train": "7632bbc6c3ef6775e532a2f86aba574e19968fbc76fc3c7acb6c34d378727536",
+        "val": "8f367413c1091ffa52a95fdaaddfcddaf0171155b24cce4d0c7e58e318134fc1",
+        "test": "bd5b18b5293002af2fe4130b6808d1d8289ad5e311d162c004b7012830f5459e"
+      }
+    }
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "selection_seed": 20261201,
+  "epochs": 100,
+  "batch_size": 256,
+  "hidden_dim": 256,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "optimizer": "AdamW",
+  "loss": "BCEWithLogitsLoss",
+  "augmentation": "mixed3",
+  "train_conditions": [
+    "original",
+    "jpeg80",
+    "resize50"
+  ],
+  "validation_conditions": [
+    "original",
+    "jpeg80",
+    "resize50"
+  ],
+  "test_conditions": [
+    "original",
+    "jpeg90",
+    "jpeg80",
+    "jpeg70",
+    "jpeg60",
+    "resize50",
+    "webp80",
+    "resize50_jpeg70"
+  ],
+  "selection": "pooled validation ACC; ties lower FPR, then earlier epoch",
+  "train_class_balance": "fixed real subset to match fake count; unchanged across heads/seeds",
+  "threshold_selected_on_test": false,
+  "new_random_head": true,
+  "frozen_backbone": true,
+  "data_root": "/Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/midterm/01期中数据集",
+  "feature_root": "/Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/midterm/results",
+  "weights_dir": "/Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/AI-Face-FairnessBench/weights/univfd",
+  "backbone_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "manifests": {
+    "train": "f19c27ec45ebd8f228cf413b1b9e3fbf16bda2b4475d93d1f842997083f6ecd4",
+    "val": "78cb2b4ee7577a71e72eb8d63456f3c6522a90f998b6035dff4d88050012c988",
+    "test": "e84d66f936eb1a4d66fa8569dea498536aba9ad703384199419ab1f4d2011c41"
+  },
+  "feature_cache": {
+    "train/original": {
+      "shape": [
+        6000,
+        768
+      ],
+      "contract_sha256": "ae74a173bbfe0130eb1992e56c196830251f14ef4e164284dcb1034117cc6791"
+    },
+    "train/jpeg80": {
+      "shape": [
+        6000,
+        768
+      ],
+      "contract_sha256": "577fb40ba64057fb59c3848570b5b226cca24fd0763dd26b3e315f4bb232b86a"
+    },
+    "train/resize50": {
+      "shape": [
+        6000,
+        768
+      ],
+      "contract_sha256": "b1e4a03202069f7d733c0d7e90ac4ceba9836273e1a05d612a18c651d5eb9748"
+    },
+    "val/original": {
+      "shape": [
+        2000,
+        768
+      ],
+      "contract_sha256": "c24aad173a079ba3e27840c4de215577872cb19b8f26e1425a7e9cef0301bc08"
+    },
+    "val/jpeg80": {
+      "shape": [
+        2000,
+        768
+      ],
+      "contract_sha256": "95a214f33ad028fd18e19e7df7a3a64d92a5240420d879ba56234d9e5cfd2b87"
+    },
+    "val/resize50": {
+      "shape": [
+        2000,
+        768
+      ],
+      "contract_sha256": "5214370bed326435a2fb9bc5ac71fb2294085947bd9f11dd894b858a70522417"
+    },
+    "test/original": {
+      "shape": [
+        4000,
+        768
+      ],
+      "contract_sha256": "5f6242c93847d2f2c2f040e2be9193f1ff0a19652af67badf20835e72d51343e"
+    },
+    "test/jpeg90": {
+      "shape": [
+        4000,
+        768
+      ],
+      "contract_sha256": "d4cd4ab602b1a059e7eea40aac3cab24966b3cd0f0940461ef6e53a78e283555"
+    },
+    "test/jpeg80": {
+      "shape": [
+        4000,
+        768
+      ],
+      "contract_sha256": "1a3426a04b0dc3720030aaeb7464c7f29af2c4cc2ab991effb55e9860894a922"
+    },
+    "test/jpeg70": {
+      "shape": [
+        4000,
+        768
+      ],
+      "contract_sha256": "b1f720a9a895867f473c9f44abd7873fe0800ac03e9982160aa0892d238016ae"
+    },
+    "test/jpeg60": {
+      "shape": [
+        4000,
+        768
+      ],
+      "contract_sha256": "a814e360c277ca1eb4ec8f1c5e10484d138701653ba9a822a659db7c2479ce8c"
+    },
+    "test/resize50": {
+      "shape": [
+        4000,
+        768
+      ],
+      "contract_sha256": "f3b2156d0c0bc07c930bc43aa4884b2f786a616052a148f071c0daa2906f8dd7"
+    },
+    "test/webp80": {
+      "shape": [
+        4000,
+        768
+      ],
+      "contract_sha256": "8421934c9b3f9f8f5190b76b7e2278d217ac94909b7cca8d6fa215d01a27f1d4"
+    },
+    "test/resize50_jpeg70": {
+      "shape": [
+        4000,
+        768
+      ],
+      "contract_sha256": "a4afd33a10561e887634fe15069eeaadf2d9f5f2c8bdbff3ab7ae19a8bd66680"
+    }
+  },
+  "code_sha256": {
+    "face_detection/__init__.py": "429dcbef0153a8fa777a29ff5e631d90684e1fa35e1fa159344b2f919ab8f683",
+    "face_detection/common.py": "41a3f4c27c832837e22ebe0ef94736f9701c0877ca95587fa1081f46293ced71",
+    "face_detection/evaluate.py": "c03d770f74f2dd3aab9eb3300ebf7b8a9fad0b2ba8d543c8c4835c1e1e7ae914",
+    "face_detection/extract_features.py": "664ea31f51c85a7bd2f675aafd2cab7d8e3844adde0113890023afae22b84df5",
+    "face_detection/metrics.py": "3aac24b3651e41117f26c5a78fdedd9ac16d3c0b6bf53809146fead0d9538da2",
+    "face_detection/models.py": "113638c774b1c50ab6eab82322d7ee510f2ea2811d4578e7e975a3706bac8996",
+    "face_detection/summarize.py": "b134eeb9879e7e05d9ede568c83fd80d242cdfbab65a2c9f320433ccb064967b",
+    "face_detection/tasks.py": "293849c4016d2e22cf91e26ba8dd7a3e118c1f97f394f90de12d0c986f17399f",
+    "face_detection/train.py": "3fc37cece54c93fdfb6f311d57330ac133471969b99460857037de52745b88c3",
+    "scripts/run_six_groups.py": "62b619623754123dad2154ae497cc323dce50df263ffc210ac61977fda1592f0"
+  },
+  "base_git_commit": "4bb79abc140d280b8ee277b1e650d072938a8d54",
+  "runtime": {
+    "python": "3.12.5 (v3.12.5:ff3bc82f7c9, Aug  7 2024, 05:32:06) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "torch": "2.8.0",
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "machine": "arm64",
+    "training_device": "cpu",
+    "threads": 4,
+    "cuda_available": false,
+    "mps_available": false
+  },
+  "scope": "Six configurations / 18 independent fits; main test only. No RINE or external tests."
+}

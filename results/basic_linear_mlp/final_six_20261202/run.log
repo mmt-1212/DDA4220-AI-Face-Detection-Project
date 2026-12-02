@@ -1,0 +1,163 @@
+both/linear/mixed3/seed0: epoch=98, val_ACC=0.9987 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/both/linear/mixed3/seed0
+both/linear/mixed3/seed1: epoch=91, val_ACC=0.9985 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/both/linear/mixed3/seed1
+both/linear/mixed3/seed2: epoch=100, val_ACC=0.9988 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/both/linear/mixed3/seed2
+both/mlp/mixed3/seed0: epoch=11, val_ACC=0.9993 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/both/mlp/mixed3/seed0
+both/mlp/mixed3/seed1: epoch=17, val_ACC=0.9992 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/both/mlp/mixed3/seed1
+both/mlp/mixed3/seed2: epoch=21, val_ACC=0.9992 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/both/mlp/mixed3/seed2
+stargan/linear/mixed3/seed0: epoch=27, val_ACC=1.0000 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/stargan/linear/mixed3/seed0
+stargan/linear/mixed3/seed1: epoch=28, val_ACC=1.0000 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/stargan/linear/mixed3/seed1
+stargan/linear/mixed3/seed2: epoch=28, val_ACC=1.0000 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/stargan/linear/mixed3/seed2
+stargan/mlp/mixed3/seed0: epoch=5, val_ACC=1.0000 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/stargan/mlp/mixed3/seed0
+stargan/mlp/mixed3/seed1: epoch=5, val_ACC=1.0000 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/stargan/mlp/mixed3/seed1
+stargan/mlp/mixed3/seed2: epoch=5, val_ACC=1.0000 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/stargan/mlp/mixed3/seed2
+vqgan/linear/mixed3/seed0: epoch=86, val_ACC=0.9984 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/vqgan/linear/mixed3/seed0
+vqgan/linear/mixed3/seed1: epoch=90, val_ACC=0.9982 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/vqgan/linear/mixed3/seed1
+vqgan/linear/mixed3/seed2: epoch=96, val_ACC=0.9984 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/vqgan/linear/mixed3/seed2
+vqgan/mlp/mixed3/seed0: epoch=73, val_ACC=0.9993 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/vqgan/mlp/mixed3/seed0
+vqgan/mlp/mixed3/seed1: epoch=45, val_ACC=0.9993 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/vqgan/mlp/mixed3/seed1
+vqgan/mlp/mixed3/seed2: epoch=66, val_ACC=0.9991 -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/runs/vqgan/mlp/mixed3/seed2
+original: ACC=0.9998 AP=1.0000 AUC=1.0000
+jpeg90: ACC=0.9980 AP=1.0000 AUC=1.0000
+jpeg80: ACC=0.9978 AP=0.9999 AUC=0.9999
+jpeg70: ACC=0.9960 AP=0.9999 AUC=0.9999
+jpeg60: ACC=0.9895 AP=0.9998 AUC=0.9998
+resize50: ACC=0.9970 AP=1.0000 AUC=1.0000
+webp80: ACC=0.9660 AP=0.9998 AUC=0.9998
+resize50_jpeg70: ACC=0.9822 AP=0.9992 AUC=0.9992
+original: ACC=0.9995 AP=1.0000 AUC=1.0000
+jpeg90: ACC=0.9980 AP=1.0000 AUC=1.0000
+jpeg80: ACC=0.9978 AP=0.9999 AUC=0.9999
+jpeg70: ACC=0.9960 AP=0.9999 AUC=0.9999
+jpeg60: ACC=0.9910 AP=0.9998 AUC=0.9998
+resize50: ACC=0.9965 AP=1.0000 AUC=1.0000
+webp80: ACC=0.9670 AP=0.9998 AUC=0.9998
+resize50_jpeg70: ACC=0.9808 AP=0.9992 AUC=0.9992
+original: ACC=0.9998 AP=1.0000 AUC=1.0000
+jpeg90: ACC=0.9980 AP=1.0000 AUC=1.0000
+jpeg80: ACC=0.9975 AP=1.0000 AUC=0.9999
+jpeg70: ACC=0.9965 AP=0.9999 AUC=0.9999
+jpeg60: ACC=0.9878 AP=0.9998 AUC=0.9998
+resize50: ACC=0.9970 AP=1.0000 AUC=1.0000
+webp80: ACC=0.9663 AP=0.9998 AUC=0.9998
+resize50_jpeg70: ACC=0.9832 AP=0.9992 AUC=0.9992
+original: ACC=0.9998 AP=1.0000 AUC=1.0000
+jpeg90: ACC=0.9975 AP=1.0000 AUC=1.0000
+jpeg80: ACC=0.9975 AP=1.0000 AUC=1.0000
+jpeg70: ACC=0.9975 AP=0.9999 AUC=0.9999
+jpeg60: ACC=0.9842 AP=0.9999 AUC=0.9998
+resize50: ACC=0.9975 AP=1.0000 AUC=1.0000
+webp80: ACC=0.9755 AP=0.9998 AUC=0.9998
+resize50_jpeg70: ACC=0.9850 AP=0.9991 AUC=0.9990
+original: ACC=1.0000 AP=1.0000 AUC=1.0000
+jpeg90: ACC=0.9980 AP=1.0000 AUC=1.0000
+jpeg80: ACC=0.9980 AP=1.0000 AUC=1.0000
+jpeg70: ACC=0.9970 AP=0.9999 AUC=0.9999
+jpeg60: ACC=0.9895 AP=0.9999 AUC=0.9999
+resize50: ACC=0.9972 AP=1.0000 AUC=1.0000
+webp80: ACC=0.9660 AP=0.9998 AUC=0.9998
+resize50_jpeg70: ACC=0.9845 AP=0.9992 AUC=0.9992
+original: ACC=1.0000 AP=1.0000 AUC=1.0000
+jpeg90: ACC=0.9980 AP=1.0000 AUC=1.0000
+jpeg80: ACC=0.9978 AP=1.0000 AUC=1.0000
+jpeg70: ACC=0.9972 AP=0.9999 AUC=0.9999
+jpeg60: ACC=0.9895 AP=0.9999 AUC=0.9999
+resize50: ACC=0.9978 AP=1.0000 AUC=1.0000
+webp80: ACC=0.9657 AP=0.9998 AUC=0.9998
+resize50_jpeg70: ACC=0.9828 AP=0.9992 AUC=0.9992
+original: ACC=0.7163 AP=0.9033 AUC=0.9498
+jpeg90: ACC=0.7047 AP=0.8113 AUC=0.8986
+jpeg80: ACC=0.7017 AP=0.8162 AUC=0.9053
+jpeg70: ACC=0.7047 AP=0.8135 AUC=0.9006
+jpeg60: ACC=0.7053 AP=0.7560 AUC=0.8594
+resize50: ACC=0.6857 AP=0.6900 AUC=0.8272
+webp80: ACC=0.7063 AP=0.7353 AUC=0.8440
+resize50_jpeg70: ACC=0.6773 AP=0.5828 AUC=0.7583
+original: ACC=0.7317 AP=0.9305 AUC=0.9659
+jpeg90: ACC=0.7150 AP=0.8525 AUC=0.9253
+jpeg80: ACC=0.7170 AP=0.8653 AUC=0.9345
+jpeg70: ACC=0.7190 AP=0.8530 AUC=0.9269
+jpeg60: ACC=0.7300 AP=0.8245 AUC=0.9039
+resize50: ACC=0.6890 AP=0.7266 AUC=0.8514
+webp80: ACC=0.7163 AP=0.7757 AUC=0.8732
+resize50_jpeg70: ACC=0.6833 AP=0.6158 AUC=0.7801
+original: ACC=0.7263 AP=0.9189 AUC=0.9602
+jpeg90: ACC=0.7113 AP=0.8408 AUC=0.9195
+jpeg80: ACC=0.7093 AP=0.8294 AUC=0.9168
+jpeg70: ACC=0.7110 AP=0.8342 AUC=0.9171
+jpeg60: ACC=0.7167 AP=0.7809 AUC=0.8783
+resize50: ACC=0.6887 AP=0.7392 AUC=0.8640
+webp80: ACC=0.7080 AP=0.7431 AUC=0.8556
+resize50_jpeg70: ACC=0.6823 AP=0.6448 AUC=0.8117
+original: ACC=0.7250 AP=0.9228 AUC=0.9623
+jpeg90: ACC=0.7073 AP=0.8417 AUC=0.9208
+jpeg80: ACC=0.7087 AP=0.8530 AUC=0.9306
+jpeg70: ACC=0.7107 AP=0.8497 AUC=0.9270
+jpeg60: ACC=0.7140 AP=0.8043 AUC=0.8948
+resize50: ACC=0.6880 AP=0.7460 AUC=0.8700
+webp80: ACC=0.7103 AP=0.7791 AUC=0.8786
+resize50_jpeg70: ACC=0.6817 AP=0.6530 AUC=0.8192
+original: ACC=0.7207 AP=0.9198 AUC=0.9604
+jpeg90: ACC=0.7037 AP=0.8400 AUC=0.9188
+jpeg80: ACC=0.7047 AP=0.8445 AUC=0.9255
+jpeg70: ACC=0.7090 AP=0.8413 AUC=0.9217
+jpeg60: ACC=0.7113 AP=0.8054 AUC=0.8944
+resize50: ACC=0.6863 AP=0.7254 AUC=0.8549
+webp80: ACC=0.7053 AP=0.7700 AUC=0.8731
+resize50_jpeg70: ACC=0.6797 AP=0.6366 AUC=0.8072
+original: ACC=0.7243 AP=0.9272 AUC=0.9643
+jpeg90: ACC=0.7070 AP=0.8557 AUC=0.9274
+jpeg80: ACC=0.7087 AP=0.8554 AUC=0.9314
+jpeg70: ACC=0.7117 AP=0.8514 AUC=0.9276
+jpeg60: ACC=0.7177 AP=0.8155 AUC=0.9007
+resize50: ACC=0.6873 AP=0.7396 AUC=0.8643
+webp80: ACC=0.7133 AP=0.7837 AUC=0.8810
+resize50_jpeg70: ACC=0.6817 AP=0.6600 AUC=0.8231
+original: ACC=0.7350 AP=0.9875 AUC=0.9942
+jpeg90: ACC=0.7150 AP=0.9693 AUC=0.9864
+jpeg80: ACC=0.7377 AP=0.9658 AUC=0.9840
+jpeg70: ACC=0.7270 AP=0.9621 AUC=0.9822
+jpeg60: ACC=0.7573 AP=0.8379 AUC=0.9202
+resize50: ACC=0.7790 AP=0.9666 AUC=0.9836
+webp80: ACC=0.7217 AP=0.9664 AUC=0.9815
+resize50_jpeg70: ACC=0.8180 AP=0.9458 AUC=0.9695
+original: ACC=0.7307 AP=0.9894 AUC=0.9949
+jpeg90: ACC=0.7103 AP=0.9727 AUC=0.9875
+jpeg80: ACC=0.7310 AP=0.9682 AUC=0.9848
+jpeg70: ACC=0.7187 AP=0.9627 AUC=0.9822
+jpeg60: ACC=0.7440 AP=0.8340 AUC=0.9173
+resize50: ACC=0.7713 AP=0.9695 AUC=0.9849
+webp80: ACC=0.7117 AP=0.9678 AUC=0.9820
+resize50_jpeg70: ACC=0.8027 AP=0.9468 AUC=0.9701
+original: ACC=0.7390 AP=0.9891 AUC=0.9949
+jpeg90: ACC=0.7160 AP=0.9719 AUC=0.9875
+jpeg80: ACC=0.7377 AP=0.9670 AUC=0.9848
+jpeg70: ACC=0.7283 AP=0.9610 AUC=0.9818
+jpeg60: ACC=0.7570 AP=0.8391 AUC=0.9210
+resize50: ACC=0.7847 AP=0.9700 AUC=0.9853
+webp80: ACC=0.7223 AP=0.9681 AUC=0.9825
+resize50_jpeg70: ACC=0.8127 AP=0.9459 AUC=0.9700
+original: ACC=0.7270 AP=0.9897 AUC=0.9952
+jpeg90: ACC=0.7037 AP=0.9692 AUC=0.9862
+jpeg80: ACC=0.7217 AP=0.9679 AUC=0.9848
+jpeg70: ACC=0.7117 AP=0.9544 AUC=0.9785
+jpeg60: ACC=0.7373 AP=0.8133 AUC=0.9101
+resize50: ACC=0.7560 AP=0.9729 AUC=0.9869
+webp80: ACC=0.7043 AP=0.9627 AUC=0.9793
+resize50_jpeg70: ACC=0.7873 AP=0.9460 AUC=0.9693
+original: ACC=0.7210 AP=0.9887 AUC=0.9948
+jpeg90: ACC=0.6987 AP=0.9670 AUC=0.9854
+jpeg80: ACC=0.7193 AP=0.9676 AUC=0.9849
+jpeg70: ACC=0.7090 AP=0.9551 AUC=0.9788
+jpeg60: ACC=0.7363 AP=0.8219 AUC=0.9143
+resize50: ACC=0.7520 AP=0.9722 AUC=0.9865
+webp80: ACC=0.7003 AP=0.9649 AUC=0.9805
+resize50_jpeg70: ACC=0.7903 AP=0.9457 AUC=0.9690
+original: ACC=0.7253 AP=0.9913 AUC=0.9960
+jpeg90: ACC=0.7050 AP=0.9738 AUC=0.9885
+jpeg80: ACC=0.7217 AP=0.9714 AUC=0.9869
+jpeg70: ACC=0.7147 AP=0.9617 AUC=0.9821
+jpeg60: ACC=0.7390 AP=0.8360 AUC=0.9221
+resize50: ACC=0.7543 AP=0.9751 AUC=0.9882
+webp80: ACC=0.7067 AP=0.9695 AUC=0.9827
+resize50_jpeg70: ACC=0.7880 AP=0.9490 AUC=0.9705
+48 groups -> /Users/wuyumo/Desktop/PythonProject/Major Course/DDA4220/DDA4220-AI-Face-Detection-Project/outputs/final_six_20261202/metrics_summary.csv
