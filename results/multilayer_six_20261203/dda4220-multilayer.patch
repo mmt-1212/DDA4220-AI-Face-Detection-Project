@@ -1,0 +1,911 @@
+diff --git a/README.md b/README.md
+--- a/README.md
++++ b/README.md
+@@ -10,10 +10,10 @@
+ | --- | --- | --- |
+ | Linear | 第1／5／9组完成，3个种子，共9次训练及八条件测试 | [basic_linear_mlp](results/basic_linear_mlp/README.md) |
+ | 最终特征MLP | 第2／6／10组完成，3个种子，共9次训练及八条件测试 | [basic_linear_mlp](results/basic_linear_mlp/README.md) |
+-| 多层特征MLP | 第3／7／11组待实现、待训练 | [multi_mlp](results/multi_mlp/README.md) |
+-| RINE | 第4／8／12组待实现、待训练 | [RINE](results/RINE/README.md) |
++| 多层特征MLP | 第3／7／11组已实现，待正式训练 | [multi_mlp](results/multi_mlp/README.md) |
++| RINE | 第4／8／12组已实现，待正式训练 | [RINE](results/RINE/README.md) |
+ 
+-已完成6组配置、18次训练。当前对照使用同一冻结CLIP、数据划分、增强及训练设置；没有把公开UnivFD分类头作为新训练模型，也没有在普通MLP中加入LBR或对比损失。多层模型、相关消融及DFD／RR附加测试尚未完成。
++已完成6组配置、18次训练。当前对照使用同一冻结CLIP、数据划分、增强及训练设置；没有把公开UnivFD分类头作为新训练模型，也没有在普通MLP中加入LBR或对比损失。多层模型已实现，正式训练、相关消融及DFD／RR附加测试待运行。
+ 
+ ## 目录说明
+ 
+@@ -24,8 +24,8 @@
+   README.md                   # 按模型查看结果
+   basic_linear_mlp/           # 六组Linear／MLP对照实验，实际文件
+     final_six_20261202/        # 本次分类头权重、配置、日志、指标和逐图预测；随仓库共享
+-  multi_mlp/                  # 待实现
+-  RINE/                       # 待实现
++  multi_mlp/                  # 多层 MLP 结果入口
++  RINE/                       # RINE 结果入口
+ reports/                      # 可审核的实验报告
+ 期中后计划.md                  # 后续目标、分工与时间线
+ 数据划分说明.md                # 固定清单与单来源选图规则
+@@ -109,6 +109,23 @@
+ 
+ 在其他电脑核验已有结果时，通过`--data-root`、`--feature-root`、`--weights-dir`指定本机路径；未指定则沿用原协议记录的路径。
+ 
++## 多层 MLP 和 RINE（第 3／4／7／8／11／12 组）
++
++沿用组内期中包的原图和三份清单，以及 OpenAI CLIP ViT-L/14 的 `weights/ViT-L-14.pt`。运行：
++
++```bash
++python3 -m face_detection.extract_features --multilayer --data-root data/main --weights-dir weights --out-root cache --device auto
++python3 scripts/run_six_groups.py --multilayer --data-root data/main --feature-root cache --weights-dir weights --out-root results/multilayer_six
++```
++
++如需在 GPU 上训练头，可给第二条命令加 `--head-device auto`。提取使用独立的 `cache/features_multilayer`，正式实验的 14 个必需 split/condition 约占 2.6 GiB。可用 `--pairs` 额外提取其他验证条件。提取启动时比较重建的最终 CLIP 输出与原始 `encode_image`，随后核验每个分片。
++
++- 两个头共用 24 层 `ln_2` 的 CLS token，每层 1024 维，缓存使用 FP16，训练按批转为 FP32。
++- 多层 MLP 对各层做共享投影、等权平均，再用 ReLU 和线性层分类。RINE 使用两段各两层的投影和逐特征 softmax 层权重。两个头的隐藏维都是 256。
++- RINE 参照 [ECCV 2024 论文](https://arxiv.org/abs/2402.19091)与[作者代码](https://github.com/mever-team/rine)。对比损失采用温度 0.07、权重 0.2，保留作者代码中 BCE 求和与 SupCon 求均值的相对权重，并以批大小归一化总损失。训练预算、增强和验证规则沿用 DDA4220。
++- 六组分别用双来源、StarGAN 单来源、VQGAN 单来源训练，每组种子 0／1／2，共 18 次。单来源模型测试另一生成器和真人，每次测试八个处理条件。
++- 输出含训练配置、日志、权重、逐图预测、逐种子指标与 `metrics_summary.csv`。基线专用报告及核验脚本仍以原六组结果为输入。
++
+ ## 评估与指标
+ 
+ 单个模型评估示例：
+@@ -140,4 +157,4 @@
+ 
+ RR原图、转发版和重新数字化版分别准备测试清单，通过来源图ID配对，避免把已处理版本再次当作原图加工。DFD是视频人脸伪造，RR包含一般场景，分别解释结果。若需要公开UnivFD分类头参照，可用`--published-head`代替`--checkpoint`，单独标明权重来源。
+ 
+-接下来提取中间层特征、实现多层MLP与[RINE](https://github.com/mever-team/rine)，再完成剩余18次主要训练、消融和补充测试。新增多层接口需验证最终输出与现有CLIP一致，使用独立缓存记录层编号、维度和归一化方式。工作安排以[期中后计划](期中后计划.md)为准。
++多层 MLP 与 RINE 共用中间层特征。具备组内数据包后运行剩余 18 次主要训练，再进行消融和补充测试。工作安排以[期中后计划](期中后计划.md)为准。
+diff --git a/THIRD_PARTY_NOTICES.md b/THIRD_PARTY_NOTICES.md
+--- a/THIRD_PARTY_NOTICES.md
++++ b/THIRD_PARTY_NOTICES.md
+@@ -5,7 +5,7 @@
+ - Project-specific preprocessing, cache checks, extraction and baseline training were consolidated from this group's `midterm/main` code. The plain MLP architecture was extracted from the group's later exploratory training code. The group's trained classification heads and completed six-group results are shared in the repository; experimental images, dataset manifests, cached features and third-party pretrained weights are excluded.
+ - The TorchScript CLIP device/dtype patch in `face_detection/common.py` follows OpenAI CLIP's loader. OpenAI CLIP is MIT-licensed; its notice is retained below. No pretrained weights or tokenizer files are bundled.
+ - UnivFD provides the research basis and the separately obtained reference head: https://github.com/WisconsinAIVision/UniversalFakeDetect . Its training dataset and weights are not redistributed here.
+-- RINE is a planned method transfer: https://github.com/mever-team/rine . No RINE implementation is bundled in this initial code consolidation. Follow its license and retain attribution if its source is incorporated later.
++- RINE (Koutlis and Papadopoulos, ECCV 2024) is adapted from https://github.com/mever-team/rine under Apache-2.0. The project uses cached ViT-L/14 features, keeps the DDA4220 augmentation and validation protocol, and specializes SupCon to one view per sample. The upstream license is retained in licenses/RINE-Apache-2.0.txt.
+ 
+ ## OpenAI CLIP — MIT License
+ 
+diff --git a/face_detection/clip_layers.py b/face_detection/clip_layers.py
+new file mode 100644
+--- /dev/null
++++ b/face_detection/clip_layers.py
+@@ -0,0 +1,43 @@
++"""Read ViT-L/14 CLS features at the sites used by the RINE authors."""
++import torch
++from torch.nn import functional as F
++
++BLOCK_COUNT = 24
++WIDTH = 1024
++FEATURE_SHAPE = (BLOCK_COUNT, WIDTH)
++
++
++class IntermediateCLIP:
++    def __init__(self, model):
++        self.model = model
++        self.weights = model.visual.state_dict()
++
++    def norm(self, x, name):
++        return F.layer_norm(x, (WIDTH,), self.weights[name + ".weight"],
++                            self.weights[name + ".bias"])
++
++    def linear(self, x, name):
++        return F.linear(x, self.weights[name + ".weight"], self.weights[name + ".bias"])
++
++    def __call__(self, images):
++        w = self.weights
++        x = F.conv2d(images, w["conv1.weight"], stride=14).flatten(2).transpose(1, 2)
++        cls = w["class_embedding"].expand(len(images), 1, WIDTH)
++        x = self.norm(torch.cat((cls, x), dim=1) + w["positional_embedding"], "ln_pre")
++        states = []
++        for index in range(BLOCK_COUNT):
++            block = f"transformer.resblocks.{index}."
++            attention = block + "attn."
++            qkv = F.linear(self.norm(x, block + "ln_1"), w[attention + "in_proj_weight"],
++                           w[attention + "in_proj_bias"])
++            # OpenAI CLIP uses one attention head per 64 channels.
++            q, k, v = qkv.reshape(len(images), -1, 3, WIDTH // 64, 64).permute(2, 0, 3, 1, 4)
++            attended = F.scaled_dot_product_attention(q, k, v)
++            x = x + self.linear(attended.transpose(1, 2).reshape_as(x), attention + "out_proj")
++            normalized = self.norm(x, block + "ln_2")
++            states.append(normalized[:, 0])
++            hidden = self.linear(normalized, block + "mlp.c_fc")
++            hidden = hidden * torch.sigmoid(1.702 * hidden)
++            x = x + self.linear(hidden, block + "mlp.c_proj")
++        embedding = self.norm(x[:, 0], "ln_post") @ w["proj"]
++        return torch.stack(states, dim=1), embedding
+diff --git a/face_detection/common.py b/face_detection/common.py
+--- a/face_detection/common.py
++++ b/face_detection/common.py
+@@ -16,6 +16,7 @@
+ import numpy as np
+ import torch
+ import torchvision
++from .clip_layers import FEATURE_SHAPE as MULTILAYER_SHAPE
+ from PIL import Image, __version__ as PILLOW_VERSION
+ from torchvision.transforms import Compose, Resize, CenterCrop, ToTensor, Normalize
+ 
+@@ -203,8 +204,8 @@
+ 
+ 
+ # ============================== 特征读写 ==============================
+-def feats_dir(out_root):
+-    return Path(out_root) / "features"
++def feats_dir(out_root, multilayer=False):
++    return Path(out_root) / ("features_multilayer" if multilayer else "features")
+ 
+ 
+ CACHE_SCHEMA = 2
+@@ -246,14 +247,24 @@
+         feature_dim=FEATURE_DIM)
+ 
+ 
+-def cache_contract(rows, split, condition, device):
+-    return dict(schema=CACHE_SCHEMA, split=split, condition=condition,
++def cache_contract(rows, split, condition, device, multilayer=False):
++    contract = dict(schema=CACHE_SCHEMA, split=split, condition=condition,
+                 n_rows=len(rows), shard_size=SHARD_SIZE,
+                 manifest_sha256=json_digest(rows),
+                 sha256=[r["sha256"] for r in rows],
+                 backbone_sha256=backbone_digest(),
+                 processing=processing_config(), device=str(device),
+                 torch=str(torch.__version__))
++    if multilayer:
++        contract["representation"] = multilayer_representation()
++    return contract
++
++
++def multilayer_representation():
++    return dict(site="visual.transformer.resblocks.*.ln_2", token="CLS",
++                blocks=list(range(1, MULTILAYER_SHAPE[0] + 1)),
++                shape=list(MULTILAYER_SHAPE), extra_l2_normalization=False,
++                extractor_sha256=file_digest(Path(__file__).with_name("clip_layers.py")))
+ 
+ 
+ def atomic_json(path, value):
+@@ -267,7 +278,7 @@
+     return Path(directory) / f"{split}__{condition}__{index:04d}.npy"
+ 
+ 
+-def validate_shard(path, expected_rows, contract_sha256):
++def validate_shard(path, expected_rows, contract_sha256, multilayer=False):
+     """分片数据与提交记录都有效才允许跳过或读取。"""
+     path = Path(path)
+     done = path.with_suffix(".done.json")
+@@ -278,14 +289,14 @@
+             or record.get("sha256") != file_digest(path)):
+         raise RuntimeError(f"Feature shard checksum/contract mismatch: {path}")
+     arr = np.load(path, allow_pickle=False)
+-    if (arr.shape != (expected_rows, FEATURE_DIM) or arr.dtype != np.float16
++    if (arr.shape != (expected_rows, *(MULTILAYER_SHAPE if multilayer else (FEATURE_DIM,))) or arr.dtype != np.float16
+             or not np.isfinite(arr).all()):
+         raise RuntimeError(f"Invalid feature shape, dtype or values: {path}")
+     return arr
+ 
+ 
+-def feature_metadata(out_root, data_root, split, condition):
+-    directory = feats_dir(out_root)
++def feature_metadata(out_root, data_root, split, condition, multilayer=False):
++    directory = feats_dir(out_root, multilayer)
+     path = directory / f"{split}__{condition}.ids.json"
+     if not path.exists():
+         raise FileNotFoundError(f"{path}: feature extraction incomplete; run extract_features.py")
+@@ -293,7 +304,7 @@
+     if meta.get("schema") != CACHE_SCHEMA:
+         raise RuntimeError("Legacy cache has no trusted provenance; use a new output directory.")
+     rows = read_rows(data_root, split)
+-    expected = cache_contract(rows, split, condition, meta["device"])
++    expected = cache_contract(rows, split, condition, meta["device"], multilayer)
+     # Extraction on one device can be read on another; the extraction device remains recorded.
+     if meta != expected:
+         raise RuntimeError(f"{split}/{condition}: data, backbone or preprocessing changed; "
+@@ -304,22 +315,22 @@
+     return meta
+ 
+ 
+-def load_features(out_root, data_root, split, condition):
++def load_features(out_root, data_root, split, condition, multilayer=False):
+     """校验数据、骨干、预处理及各分片内容，再按 CSV 行序读取。"""
+-    meta = feature_metadata(out_root, data_root, split, condition)
++    meta = feature_metadata(out_root, data_root, split, condition, multilayer)
+     n = meta["n_rows"]
+     digest = json_digest(meta)
+     parts = []
+     for index, start in enumerate(range(0, n, meta["shard_size"])):
+-        path = shard_path(feats_dir(out_root), split, condition, index)
+-        parts.append(validate_shard(path, min(meta["shard_size"], n - start), digest))
+-    return np.concatenate(parts, axis=0).astype(np.float32)
+-
+-
+-def training_provenance(out_root, data_root):
++        path = shard_path(feats_dir(out_root, multilayer), split, condition, index)
++        parts.append(validate_shard(path, min(meta["shard_size"], n - start), digest, multilayer))
++    return np.concatenate(parts, axis=0).astype(np.float16 if multilayer else np.float32, copy=False)
++
++
++def training_provenance(out_root, data_root, multilayer=False):
+     pairs = [("train", c) for c in TRAIN_CONDITIONS] + [
+         ("val", c) for c in MODEL_SELECT_CONDITIONS]
+-    return {f"{s}/{c}": json_digest(feature_metadata(out_root, data_root, s, c))
++    return {f"{s}/{c}": json_digest(feature_metadata(out_root, data_root, s, c, multilayer))
+             for s, c in pairs}
+ 
+ 
+diff --git a/face_detection/evaluate.py b/face_detection/evaluate.py
+--- a/face_detection/evaluate.py
++++ b/face_detection/evaluate.py
+@@ -8,7 +8,7 @@
+ 
+ from . import common
+ from .metrics import binary_metrics, write_csv
+-from .models import build_head
++from .models import MULTILAYER_HEADS, build_head
+ from .tasks import test_indices
+ from .train import scores_from
+ 
+@@ -68,13 +68,16 @@
+         checkpoint = {"backbone_sha256": common.backbone_digest()}
+         identity = dict(model="published_univfd", task="reference", augmentation="published", seed="",
+                         training_config_sha256=common.file_digest(common.FC_ORIG))
++    multilayer = checkpoint.get("head") in MULTILAYER_HEADS
++    if multilayer and checkpoint.get("representation") != common.multilayer_representation():
++        raise ValueError("Checkpoint and cache use different intermediate feature representations")
+     head.eval()
+     identity.update(test_source=args.test_source,
+                     dataset_manifest_sha256=common.file_digest(data / "test.csv"))
+     metrics, predictions = [], []
+     score_seconds = 0.0
+     for condition in args.conditions:
+-        features = common.load_features(cache, data, "test", condition)[indices]
++        features = common.load_features(cache, data, "test", condition, multilayer)[indices]
+         start = time.perf_counter()
+         scores = scores_from(head, torch.from_numpy(features))
+         score_seconds += time.perf_counter()-start
+diff --git a/face_detection/extract_features.py b/face_detection/extract_features.py
+--- a/face_detection/extract_features.py
++++ b/face_detection/extract_features.py
+@@ -13,6 +13,7 @@
+ from torch.utils.data import DataLoader, Dataset
+ 
+ from . import common
++from .clip_layers import IntermediateCLIP
+ 
+ 
+ class _ShardDataset(Dataset):
+@@ -63,6 +64,7 @@
+     ap.add_argument("--data-root", default=None)
+     ap.add_argument("--out-root", default=None)
+     ap.add_argument("--weights-dir", default=None)
++    ap.add_argument("--multilayer", action="store_true", help="Cache the 24 RINE CLS features")
+     ap.add_argument("--limit", type=int, default=None,
+                     help="Only N rows/pair, isolated under features_trial/limit_N")
+     ap.add_argument("--pairs", nargs="+", default=None, metavar="SPLIT/COND")
+@@ -87,6 +89,9 @@
+     if not pillow_features.check("webp"):
+         raise RuntimeError("Pillow WebP support is required for the eight-condition protocol")
+     pairs = list(common.ALL_PAIRS)
++    if args.multilayer:
++        pairs = [(split, condition) for split, condition in pairs
++                 if split != "val" or condition in common.MODEL_SELECT_CONDITIONS]
+     if args.pairs:
+         pairs = []
+         for value in args.pairs:
+@@ -96,8 +101,10 @@
+             if pair not in pairs:
+                 pairs.append(pair)
+     trial = args.limit is not None
+-    fdir = out_root / "features" if not trial else (
+-        out_root / "features_trial" / f"limit_{args.limit}")
++    fdir = common.feats_dir(out_root, args.multilayer)
++    if trial:
++        fdir = fdir.with_name(fdir.name + "_trial") / f"limit_{args.limit}"
++    feature_shape = common.MULTILAYER_SHAPE if args.multilayer else (common.FEATURE_DIM,)
+     fdir.mkdir(parents=True, exist_ok=True)
+     # Refuse stale caches before loading the model or touching any existing shards.
+     prepared = []
+@@ -105,7 +112,7 @@
+         rows = common.read_rows(data_root, split)
+         if trial:
+             rows = rows[:args.limit]
+-        contract = common.cache_contract(rows, split, cond, device)
++        contract = common.cache_contract(rows, split, cond, device, args.multilayer)
+         ensure_contract(fdir, contract)
+         prepared.append((split, cond, rows, contract))
+ 
+@@ -116,8 +123,14 @@
+     print(f"model loaded ({time.time()-t0:.1f}s), device={device}, n_px={n_px}, "
+           f"batch={bs}, workers={workers}", flush=True)
+     print(f"feature output={fdir}", flush=True)
++    encoder = IntermediateCLIP(model) if args.multilayer else None
+     summary = []
+     with torch.inference_mode():
++        if encoder is not None:
++            probe = torch.linspace(-1, 1, 3 * n_px * n_px, device=device).reshape(1, 3, n_px, n_px)
++            _, reconstructed = encoder(probe)
++            torch.testing.assert_close(reconstructed, model.encode_image(probe), atol=2e-3, rtol=2e-3)
++            print("Intermediate extractor agrees with original CLIP on the parity probe", flush=True)
+         for split, cond, rows, contract in prepared:
+             n = len(rows)
+             digest = common.json_digest(contract)
+@@ -128,7 +141,7 @@
+                 out = common.shard_path(fdir, split, cond, si)
+                 sidecar = out.with_suffix(".done.json")
+                 if out.exists() and sidecar.exists():
+-                    common.validate_shard(out, len(shard_rows), digest)
++                    common.validate_shard(out, len(shard_rows), digest, args.multilayer)
+                     # Verify source bytes as well; a modified image must not reuse cached features.
+                     for row in shard_rows:
+                         path = (data_root / row["path"]).resolve()
+@@ -141,11 +154,12 @@
+                 dl = DataLoader(_ShardDataset(data_root, shard_rows, cond, n_px),
+                                 batch_size=bs, shuffle=False, num_workers=workers,
+                                 pin_memory=(device == "cuda"))
+-                arr = np.empty((len(shard_rows), common.FEATURE_DIM), dtype=np.float16)
++                arr = np.empty((len(shard_rows), *feature_shape), dtype=np.float16)
+                 for x, idx in dl:
+                     x = x.to(device, non_blocking=(device == "cuda"))
+-                    f = model.encode_image(x).float().cpu().numpy()
+-                    if f.shape != (len(idx), common.FEATURE_DIM) or not np.isfinite(f).all():
++                    features = encoder(x)[0] if encoder is not None else model.encode_image(x)
++                    f = features.float().cpu().numpy()
++                    if f.shape != (len(idx), *feature_shape) or not np.isfinite(f).all():
+                         raise RuntimeError("Invalid CLIP output")
+                     arr[np.asarray(idx)] = f.astype(np.float16)
+                 if not np.isfinite(arr).all():
+@@ -162,7 +176,7 @@
+             # Completion is committed only after all shards have valid checksums.
+             for si, start in enumerate(range(0, n, common.SHARD_SIZE)):
+                 common.validate_shard(common.shard_path(fdir, split, cond, si),
+-                                      min(common.SHARD_SIZE, n-start), digest)
++                                      min(common.SHARD_SIZE, n-start), digest, args.multilayer)
+             common.atomic_json(fdir / f"{split}__{cond}.ids.json", contract)
+             elapsed = time.time()-tp
+             summary.append(dict(split=split, condition=cond, computed=done,
+diff --git a/face_detection/models.py b/face_detection/models.py
+--- a/face_detection/models.py
++++ b/face_detection/models.py
+@@ -1,5 +1,66 @@
+-"""Implemented heads; multi-layer features and RINE remain team work items."""
++"""Heads for cached final or intermediate CLIP features."""
++import torch
+ from torch import nn
++from torch.nn import functional as F
++
++from .clip_layers import BLOCK_COUNT
++
++HEADS = ("linear", "mlp", "multi_mlp", "rine")
++MULTILAYER_HEADS = ("multi_mlp", "rine")
++RINE_PROJECTION_DEPTH = 2
++RINE_CONTRAST_WEIGHT = 0.2
++RINE_TEMPERATURE = 0.07
++
++
++class MultiFeatureMLP(nn.Module):
++    def __init__(self, input_dim, hidden_dim):
++        super().__init__()
++        self.project = nn.Linear(input_dim, hidden_dim)
++        self.classifier = nn.Sequential(nn.ReLU(), nn.Linear(hidden_dim, 1))
++
++    def forward(self, features):
++        return self.classifier(self.project(features).mean(dim=1))
++
++
++def rine_projection(input_dim, hidden_dim):
++    modules = [nn.Dropout()]
++    for index in range(RINE_PROJECTION_DEPTH):
++        modules.extend((nn.Linear(input_dim if index == 0 else hidden_dim, hidden_dim),
++                        nn.ReLU(), nn.Dropout()))
++    return nn.Sequential(*modules)
++
++
++class RINE(nn.Module):
++    """Cached-feature adaptation of Koutlis and Papadopoulos, ECCV 2024."""
++
++    def __init__(self, input_dim, hidden_dim):
++        super().__init__()
++        self.proj1 = rine_projection(input_dim, hidden_dim)
++        self.alpha = nn.Parameter(torch.randn(1, BLOCK_COUNT, hidden_dim))
++        self.proj2 = rine_projection(hidden_dim, hidden_dim)
++        self.classifier = nn.Sequential(
++            nn.Linear(hidden_dim, hidden_dim), nn.ReLU(), nn.Dropout(),
++            nn.Linear(hidden_dim, hidden_dim), nn.ReLU(), nn.Dropout(),
++            nn.Linear(hidden_dim, 1))
++
++    def forward(self, features, return_embedding=False):
++        fused = (self.alpha.softmax(dim=1) * self.proj1(features)).sum(dim=1)
++        embedding = self.proj2(fused)
++        logits = self.classifier(embedding)
++        return (logits, embedding) if return_embedding else logits
++
++
++def supervised_contrastive(embedding, labels):
++    if len(labels) < 2:
++        return embedding.sum() * 0
++    normalized = F.normalize(embedding, dim=1)
++    similarities = (normalized @ normalized.T) / RINE_TEMPERATURE
++    diagonal = torch.eye(len(labels), dtype=torch.bool, device=labels.device)
++    positive = (labels[:, None] == labels[None, :]) & ~diagonal
++    log_partition = similarities.masked_fill(diagonal, -torch.inf).logsumexp(dim=1)
++    log_probability = similarities - log_partition[:, None]
++    return -(log_probability.masked_fill(~positive, 0).sum(dim=1)
++             / positive.sum(dim=1).clamp_min(1)).mean()
+ 
+ 
+ def build_head(name, input_dim=768, hidden_dim=256):
+@@ -8,7 +69,10 @@
+     if name == "linear":
+         return nn.Linear(input_dim, 1)
+     if name == "mlp":
+-        # Same architecture as the previously tested plain MLP, without LBR.
+         return nn.Sequential(nn.Linear(input_dim, hidden_dim), nn.ReLU(),
+                              nn.Linear(hidden_dim, 1))
+-    raise ValueError(f"Unknown implemented head: {name}; choose linear or mlp")
++    if name == "multi_mlp":
++        return MultiFeatureMLP(input_dim, hidden_dim)
++    if name == "rine":
++        return RINE(input_dim, hidden_dim)
++    raise ValueError(f"Unknown head: {name}; choose from {HEADS}")
+diff --git a/face_detection/train.py b/face_detection/train.py
+--- a/face_detection/train.py
++++ b/face_detection/train.py
+@@ -10,7 +10,8 @@
+ 
+ from . import common
+ from .metrics import binary_metrics, write_csv
+-from .models import build_head
++from .models import (HEADS, MULTILAYER_HEADS, RINE_CONTRAST_WEIGHT, RINE_PROJECTION_DEPTH,
++                     RINE_TEMPERATURE, build_head, supervised_contrastive)
+ from .tasks import TASKS, check_disjoint, task_indices
+ 
+ 
+@@ -18,6 +19,13 @@
+     if augmentation != "mixed3":
+         return features[augmentation]
+     n = len(features["original"])
++    if features["original"].ndim == 3:
++        choices = torch.randint(0, len(common.TRAIN_CONDITIONS), (n,), generator=generator)
++        selected = torch.empty_like(features["original"])
++        for index, condition in enumerate(common.TRAIN_CONDITIONS):
++            mask = choices == index
++            selected[mask] = features[condition][mask]
++        return selected
+     views = torch.stack([features[c] for c in common.TRAIN_CONDITIONS])
+     choices = torch.randint(0, len(views), (n,), generator=generator)
+     return views[choices, torch.arange(n)]
+@@ -25,7 +33,11 @@
+ 
+ def scores_from(head, features):
+     with torch.no_grad():
+-        return head(features).squeeze(1).numpy().astype(np.float64)
++        device = next(head.parameters()).device
++        if features.ndim == 2:
++            return head(features.to(device)).squeeze(1).cpu().numpy().astype(np.float64)
++        return np.concatenate([head(batch.to(device=device, dtype=torch.float32)).squeeze(1)
++                               .cpu().numpy().astype(np.float64) for batch in features.split(256)])
+ 
+ 
+ def main():
+@@ -34,7 +46,7 @@
+     parser.add_argument("--feature-root", default=str(common.OUT_ROOT))
+     parser.add_argument("--out-root", default=str(common.WORKSPACE / "outputs/runs"))
+     parser.add_argument("--weights-dir", default=None)
+-    parser.add_argument("--head", choices=["linear", "mlp"], required=True)
++    parser.add_argument("--head", choices=HEADS, required=True)
+     parser.add_argument("--task", choices=TASKS, default="both")
+     parser.add_argument("--augmentation", choices=[*common.TRAIN_CONDITIONS, "mixed3"],
+                         default="mixed3")
+@@ -46,6 +58,7 @@
+     parser.add_argument("--lr", type=float, default=1e-3)
+     parser.add_argument("--weight-decay", type=float, default=1e-4)
+     parser.add_argument("--threads", type=int, default=4)
++    parser.add_argument("--head-device", choices=["cpu", "cuda", "mps", "auto"], default="cpu")
+     parser.add_argument("--overwrite", action="store_true")
+     args = parser.parse_args()
+     if min(args.epochs, args.batch_size, args.hidden_dim, args.threads) < 1:
+@@ -68,20 +81,28 @@
+                for split, value in rows.items()}
+     labels = {split: np.array([int(r["Target"]) for r in rows[split]])[indices[split]]
+               for split in rows}
+-    provenance = common.training_provenance(cache, data)
++    multilayer = args.head in MULTILAYER_HEADS
++    device = common.select_device(args.head_device)
++    input_dim = common.MULTILAYER_SHAPE[-1] if multilayer else common.FEATURE_DIM
++    provenance = common.training_provenance(cache, data, multilayer)
+     features = {split: {condition: torch.from_numpy(common.load_features(
+-        cache, data, split, condition)[indices[split]])
++        cache, data, split, condition, multilayer)[indices[split]])
+         for condition in common.TRAIN_CONDITIONS} for split in rows}
+     train_y = torch.from_numpy(labels["train"]).float()
+     val_y = np.tile(labels["val"], len(common.MODEL_SELECT_CONDITIONS))
+     hp = dict(epochs=args.epochs, batch_size=args.batch_size, lr=args.lr,
+               weight_decay=args.weight_decay, optimizer="AdamW", hidden_dim=args.hidden_dim)
++    if args.head == "rine":
++        hp.update(projection_depth=RINE_PROJECTION_DEPTH, contrast_temperature=RINE_TEMPERATURE,
++                  contrast_weight=RINE_CONTRAST_WEIGHT, loss="(BCE sum + weight * SupCon mean) / batch")
+     base = dict(head=args.head, task=args.task, augmentation=args.augmentation,
+-                input_dim=common.FEATURE_DIM, hp=hp, selection_seed=args.selection_seed,
++                input_dim=input_dim, hp=hp, selection_seed=args.selection_seed,
+                 backbone_sha256=common.backbone_digest(), processing=common.processing_config(),
+                 feature_provenance=provenance,
+                 selection="pooled validation ACC; ties lower FPR, then earlier epoch",
+                 smoke=(data / "SMOKE_ONLY.json").exists())
++    if multilayer:
++        base.update(representation=common.multilayer_representation(), training_device=device)
+     for split in rows:
+         selected = [rows[split][int(i)] for i in indices[split]]
+         base[f"{split}_hashes"] = [r["sha256"] for r in selected]
+@@ -92,7 +113,7 @@
+     for seed, directory in directories.items():
+         started = time.monotonic()
+         torch.manual_seed(seed)
+-        head = build_head(args.head, common.FEATURE_DIM, args.hidden_dim)
++        head = build_head(args.head, input_dim, args.hidden_dim).to(device)
+         optimizer = torch.optim.AdamW(head.parameters(), lr=args.lr,
+                                      weight_decay=args.weight_decay)
+         shuffle = torch.Generator().manual_seed(seed)
+@@ -103,27 +124,43 @@
+             head.train()
+             x = epoch_matrix(features["train"], args.augmentation, augmentation_rng)
+             order = torch.randperm(len(x), generator=shuffle)
+-            total = 0.0
++            total_bce = 0.0
++            total_contrast = 0.0
+             for start in range(0, len(x), args.batch_size):
+                 batch = order[start:start+args.batch_size]
+-                loss = F.binary_cross_entropy_with_logits(head(x[batch]).squeeze(1), train_y[batch])
++                xb = x[batch].to(device=device, dtype=torch.float32)
++                yb = train_y[batch].to(device)
++                if args.head == "rine":
++                    logits, embedding = head(xb, return_embedding=True)
++                    contrast = supervised_contrastive(embedding, yb)
++                    bce = F.binary_cross_entropy_with_logits(logits.squeeze(1), yb, reduction="sum") / len(batch)
++                    loss = bce + RINE_CONTRAST_WEIGHT * contrast / len(batch)
++                    total_contrast += float(contrast.detach())
++                else:
++                    bce = F.binary_cross_entropy_with_logits(head(xb).squeeze(1), yb)
++                    loss = bce
+                 optimizer.zero_grad()
+                 loss.backward()
+                 optimizer.step()
+-                total += float(loss.detach()) * len(batch)
++                total_bce += float(bce.detach()) * len(batch)
+             head.eval()
+             val_score = np.concatenate([scores_from(head, features["val"][condition])
+                                         for condition in common.MODEL_SELECT_CONDITIONS])
+             threshold, acc, _, fpr = common.best_threshold(val_y, val_score)
+             metrics = binary_metrics(val_y, val_score, threshold)
+-            history.append(dict(epoch=epoch, train_bce=total/len(x),
++            history.append(dict(epoch=epoch, train_bce=total_bce/len(x),
+                                 val_acc=acc, val_ap=metrics["ap"],
+                                 val_roc_auc=metrics["roc_auc"], val_fpr=fpr,
+                                 threshold_logit=threshold))
++            if args.head == "rine":
++                history[-1]["train_supcon_weighted"] = RINE_CONTRAST_WEIGHT * total_contrast / len(x)
++                history[-1]["train_loss"] = (total_bce + RINE_CONTRAST_WEIGHT * total_contrast) / len(x)
++            if multilayer and (epoch == 1 or epoch % 10 == 0 or epoch == args.epochs):
++                print(f"seed={seed} epoch={epoch}/{args.epochs} val_ACC={acc:.4f}", flush=True)
+             key = (acc, -fpr, -epoch)
+             if best_key is None or key > best_key:
+                 best_key, best_epoch, best_threshold = key, epoch, threshold
+-                best_state = {key: value.detach().clone() for key, value in head.state_dict().items()}
++                best_state = {key: value.detach().cpu().clone() for key, value in head.state_dict().items()}
+         directory.mkdir(parents=True, exist_ok=True)
+         checkpoint = dict(base, seed=seed, state=best_state, best_epoch=best_epoch,
+                           threshold_logit=best_threshold, validation_acc=best_key[0])
+@@ -135,7 +172,7 @@
+         write_csv(directory / "history.csv", history)
+         common.atomic_json(directory / "costs.json", dict(
+             head_parameters=sum(parameter.numel() for parameter in head.parameters()),
+-            train_seconds=time.monotonic()-started, training_device="cpu",
++            train_seconds=time.monotonic()-started, training_device=device,
+             threads=args.threads, feature_extraction_included=False))
+         print(f"{args.task}/{args.head}/{args.augmentation}/seed{seed}: "
+               f"epoch={best_epoch}, val_ACC={best_key[0]:.4f} -> {directory}", flush=True)
+diff --git a/licenses/RINE-Apache-2.0.txt b/licenses/RINE-Apache-2.0.txt
+new file mode 100644
+--- /dev/null
++++ b/licenses/RINE-Apache-2.0.txt
+@@ -0,0 +1,201 @@
++                                 Apache License
++                           Version 2.0, January 2004
++                        http://www.apache.org/licenses/
++
++   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
++
++   1. Definitions.
++
++      "License" shall mean the terms and conditions for use, reproduction,
++      and distribution as defined by Sections 1 through 9 of this document.
++
++      "Licensor" shall mean the copyright owner or entity authorized by
++      the copyright owner that is granting the License.
++
++      "Legal Entity" shall mean the union of the acting entity and all
++      other entities that control, are controlled by, or are under common
++      control with that entity. For the purposes of this definition,
++      "control" means (i) the power, direct or indirect, to cause the
++      direction or management of such entity, whether by contract or
++      otherwise, or (ii) ownership of fifty percent (50%) or more of the
++      outstanding shares, or (iii) beneficial ownership of such entity.
++
++      "You" (or "Your") shall mean an individual or Legal Entity
++      exercising permissions granted by this License.
++
++      "Source" form shall mean the preferred form for making modifications,
++      including but not limited to software source code, documentation
++      source, and configuration files.
++
++      "Object" form shall mean any form resulting from mechanical
++      transformation or translation of a Source form, including but
++      not limited to compiled object code, generated documentation,
++      and conversions to other media types.
++
++      "Work" shall mean the work of authorship, whether in Source or
++      Object form, made available under the License, as indicated by a
++      copyright notice that is included in or attached to the work
++      (an example is provided in the Appendix below).
++
++      "Derivative Works" shall mean any work, whether in Source or Object
++      form, that is based on (or derived from) the Work and for which the
++      editorial revisions, annotations, elaborations, or other modifications
++      represent, as a whole, an original work of authorship. For the purposes
++      of this License, Derivative Works shall not include works that remain
++      separable from, or merely link (or bind by name) to the interfaces of,
++      the Work and Derivative Works thereof.
++
++      "Contribution" shall mean any work of authorship, including
++      the original version of the Work and any modifications or additions
++      to that Work or Derivative Works thereof, that is intentionally
++      submitted to Licensor for inclusion in the Work by the copyright owner
++      or by an individual or Legal Entity authorized to submit on behalf of
++      the copyright owner. For the purposes of this definition, "submitted"
++      means any form of electronic, verbal, or written communication sent
++      to the Licensor or its representatives, including but not limited to
++      communication on electronic mailing lists, source code control systems,
++      and issue tracking systems that are managed by, or on behalf of, the
++      Licensor for the purpose of discussing and improving the Work, but
++      excluding communication that is conspicuously marked or otherwise
++      designated in writing by the copyright owner as "Not a Contribution."
++
++      "Contributor" shall mean Licensor and any individual or Legal Entity
++      on behalf of whom a Contribution has been received by Licensor and
++      subsequently incorporated within the Work.
++
++   2. Grant of Copyright License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      copyright license to reproduce, prepare Derivative Works of,
++      publicly display, publicly perform, sublicense, and distribute the
++      Work and such Derivative Works in Source or Object form.
++
++   3. Grant of Patent License. Subject to the terms and conditions of
++      this License, each Contributor hereby grants to You a perpetual,
++      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
++      (except as stated in this section) patent license to make, have made,
++      use, offer to sell, sell, import, and otherwise transfer the Work,
++      where such license applies only to those patent claims licensable
++      by such Contributor that are necessarily infringed by their
++      Contribution(s) alone or by combination of their Contribution(s)
++      with the Work to which such Contribution(s) was submitted. If You
++      institute patent litigation against any entity (including a
++      cross-claim or counterclaim in a lawsuit) alleging that the Work
++      or a Contribution incorporated within the Work constitutes direct
++      or contributory patent infringement, then any patent licenses
++      granted to You under this License for that Work shall terminate
++      as of the date such litigation is filed.
++
++   4. Redistribution. You may reproduce and distribute copies of the
++      Work or Derivative Works thereof in any medium, with or without
++      modifications, and in Source or Object form, provided that You
++      meet the following conditions:
++
++      (a) You must give any other recipients of the Work or
++          Derivative Works a copy of this License; and
++
++      (b) You must cause any modified files to carry prominent notices
++          stating that You changed the files; and
++
++      (c) You must retain, in the Source form of any Derivative Works
++          that You distribute, all copyright, patent, trademark, and
++          attribution notices from the Source form of the Work,
++          excluding those notices that do not pertain to any part of
++          the Derivative Works; and
++
++      (d) If the Work includes a "NOTICE" text file as part of its
++          distribution, then any Derivative Works that You distribute must
++          include a readable copy of the attribution notices contained
++          within such NOTICE file, excluding those notices that do not
++          pertain to any part of the Derivative Works, in at least one
++          of the following places: within a NOTICE text file distributed
++          as part of the Derivative Works; within the Source form or
++          documentation, if provided along with the Derivative Works; or,
++          within a display generated by the Derivative Works, if and
++          wherever such third-party notices normally appear. The contents
++          of the NOTICE file are for informational purposes only and
++          do not modify the License. You may add Your own attribution
++          notices within Derivative Works that You distribute, alongside
++          or as an addendum to the NOTICE text from the Work, provided
++          that such additional attribution notices cannot be construed
++          as modifying the License.
++
++      You may add Your own copyright statement to Your modifications and
++      may provide additional or different license terms and conditions
++      for use, reproduction, or distribution of Your modifications, or
++      for any such Derivative Works as a whole, provided Your use,
++      reproduction, and distribution of the Work otherwise complies with
++      the conditions stated in this License.
++
++   5. Submission of Contributions. Unless You explicitly state otherwise,
++      any Contribution intentionally submitted for inclusion in the Work
++      by You to the Licensor shall be under the terms and conditions of
++      this License, without any additional terms or conditions.
++      Notwithstanding the above, nothing herein shall supersede or modify
++      the terms of any separate license agreement you may have executed
++      with Licensor regarding such Contributions.
++
++   6. Trademarks. This License does not grant permission to use the trade
++      names, trademarks, service marks, or product names of the Licensor,
++      except as required for reasonable and customary use in describing the
++      origin of the Work and reproducing the content of the NOTICE file.
++
++   7. Disclaimer of Warranty. Unless required by applicable law or
++      agreed to in writing, Licensor provides the Work (and each
++      Contributor provides its Contributions) on an "AS IS" BASIS,
++      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
++      implied, including, without limitation, any warranties or conditions
++      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
++      PARTICULAR PURPOSE. You are solely responsible for determining the
++      appropriateness of using or redistributing the Work and assume any
++      risks associated with Your exercise of permissions under this License.
++
++   8. Limitation of Liability. In no event and under no legal theory,
++      whether in tort (including negligence), contract, or otherwise,
++      unless required by applicable law (such as deliberate and grossly
++      negligent acts) or agreed to in writing, shall any Contributor be
++      liable to You for damages, including any direct, indirect, special,
++      incidental, or consequential damages of any character arising as a
++      result of this License or out of the use or inability to use the
++      Work (including but not limited to damages for loss of goodwill,
++      work stoppage, computer failure or malfunction, or any and all
++      other commercial damages or losses), even if such Contributor
++      has been advised of the possibility of such damages.
++
++   9. Accepting Warranty or Additional Liability. While redistributing
++      the Work or Derivative Works thereof, You may choose to offer,
++      and charge a fee for, acceptance of support, warranty, indemnity,
++      or other liability obligations and/or rights consistent with this
++      License. However, in accepting such obligations, You may act only
++      on Your own behalf and on Your sole responsibility, not on behalf
++      of any other Contributor, and only if You agree to indemnify,
++      defend, and hold each Contributor harmless for any liability
++      incurred by, or claims asserted against, such Contributor by reason
++      of your accepting any such warranty or additional liability.
++
++   END OF TERMS AND CONDITIONS
++
++   APPENDIX: How to apply the Apache License to your work.
++
++      To apply the Apache License to your work, attach the following
++      boilerplate notice, with the fields enclosed by brackets "[]"
++      replaced with your own identifying information. (Don't include
++      the brackets!)  The text should be enclosed in the appropriate
++      comment syntax for the file format. We also recommend that a
++      file or class name and description of purpose be included on the
++      same "printed page" as the copyright notice for easier
++      identification within third-party archives.
++
++   Copyright [yyyy] [name of copyright owner]
++
++   Licensed under the Apache License, Version 2.0 (the "License");
++   you may not use this file except in compliance with the License.
++   You may obtain a copy of the License at
++
++       http://www.apache.org/licenses/LICENSE-2.0
++
++   Unless required by applicable law or agreed to in writing, software
++   distributed under the License is distributed on an "AS IS" BASIS,
++   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++   See the License for the specific language governing permissions and
++   limitations under the License.
+diff --git a/scripts/run_six_groups.py b/scripts/run_six_groups.py
+--- a/scripts/run_six_groups.py
++++ b/scripts/run_six_groups.py
+@@ -1,4 +1,4 @@
+-"""Freeze a protocol, train groups 1/2/5/6/9/10, then evaluate all saved heads.
++"""Freeze a protocol, train six baseline or multilayer groups, then evaluate all saved heads.
+ 
+ Run from the repository root. Existing output directories are never overwritten.
+ Datasets, weights, caches and outputs remain local.
+@@ -18,11 +18,16 @@
+ ROOT = Path(__file__).resolve().parents[1]
+ sys.path.insert(0, str(ROOT))
+ from face_detection import common
++from face_detection.models import RINE_CONTRAST_WEIGHT, RINE_PROJECTION_DEPTH, RINE_TEMPERATURE
+ from face_detection.tasks import check_disjoint, task_indices, test_indices
+ 
+ GROUPS = [(1, "both", "linear", "all"), (2, "both", "mlp", "all"),
+           (5, "stargan", "linear", "vqgan"), (6, "stargan", "mlp", "vqgan"),
+           (9, "vqgan", "linear", "stargan"), (10, "vqgan", "mlp", "stargan")]
++
++MULTILAYER_GROUPS = [(3, "both", "multi_mlp", "all"), (4, "both", "rine", "all"),
++                     (7, "stargan", "multi_mlp", "vqgan"), (8, "stargan", "rine", "vqgan"),
++                     (11, "vqgan", "multi_mlp", "stargan"), (12, "vqgan", "rine", "stargan")]
+ 
+ 
+ def main():
+@@ -32,7 +37,11 @@
+     parser.add_argument("--weights-dir", required=True, type=Path)
+     parser.add_argument("--out-root", required=True, type=Path)
+     parser.add_argument("--threads", default=4, type=int)
++    parser.add_argument("--multilayer", action="store_true", help="Run groups 3/4/7/8/11/12")
++    parser.add_argument("--head-device", choices=["cpu", "cuda", "mps", "auto"], default="cpu")
+     args = parser.parse_args()
++    group_specs = MULTILAYER_GROUPS if args.multilayer else GROUPS
++    device = common.select_device(args.head_device)
+     for name in ("data_root", "feature_root", "weights_dir", "out_root"):
+         setattr(args, name, getattr(args, name).resolve())
+     if args.out_root.exists() and any(args.out_root.iterdir()):
+@@ -47,13 +56,13 @@
+                               ("val", common.MODEL_SELECT_CONDITIONS),
+                               ("test", common.TEST_CONDITIONS)):
+         for condition in conditions:
+-            features = common.load_features(args.feature_root, args.data_root, split, condition)
++            features = common.load_features(args.feature_root, args.data_root, split, condition, args.multilayer)
+             cache[f"{split}/{condition}"] = dict(shape=list(features.shape),
+                 contract_sha256=common.json_digest(common.feature_metadata(
+-                    args.feature_root, args.data_root, split, condition)))
++                    args.feature_root, args.data_root, split, condition, args.multilayer)))
+     selection_seed = 20261201
+     groups = []
+-    for number, task, head, test_source in GROUPS:
++    for number, task, head, test_source in group_specs:
+         subsets = {s: task_indices(rows[s], task, s, selection_seed) for s in ("train", "val")}
+         subsets["test"] = test_indices(rows["test"], test_source)
+         groups.append(dict(group=number, task=task, head=head, test_source=test_source,
+@@ -64,6 +73,8 @@
+     code = {str(p.relative_to(ROOT)): common.file_digest(p)
+             for p in sorted((ROOT / "face_detection").glob("*.py"))}
+     code[str(Path(__file__).relative_to(ROOT))] = common.file_digest(Path(__file__))
++    git = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True,
++                         capture_output=True, check=False)
+     protocol = dict(created_utc=datetime.now(timezone.utc).isoformat(),
+         groups=groups, seeds=[0, 1, 2], selection_seed=selection_seed,
+         epochs=100, batch_size=256, hidden_dim=256, lr=1e-3, weight_decay=1e-4,
+@@ -78,11 +89,17 @@
+         weights_dir=str(args.weights_dir), backbone_sha256=common.backbone_digest(),
+         manifests={s: common.file_digest(args.data_root / f"{s}.csv") for s in rows},
+         feature_cache=cache, code_sha256=code,
+-        base_git_commit=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
++        base_git_commit=git.stdout.strip() if git.returncode == 0 else None,
+         runtime=dict(python=sys.version, torch=str(torch.__version__), platform=platform.platform(),
+-                     machine=platform.machine(), training_device="cpu", threads=args.threads,
++                     machine=platform.machine(), training_device=device, threads=args.threads,
+                      cuda_available=torch.cuda.is_available(), mps_available=torch.backends.mps.is_available()),
+         scope="Six configurations / 18 independent fits; main test only. No RINE or external tests.")
++    if args.multilayer:
++        protocol.update(scope="Six multilayer configurations / 18 independent fits; main test only.",
++                        representation=common.multilayer_representation(),
++                        loss={"multi_mlp": "BCE mean", "rine": "(BCE sum + weight * SupCon mean) / batch"},
++                        rine=dict(contrast_weight=RINE_CONTRAST_WEIGHT, temperature=RINE_TEMPERATURE,
++                                  projection_depth=RINE_PROJECTION_DEPTH))
+     args.out_root.mkdir(parents=True, exist_ok=True)
+     common.atomic_json(args.out_root / "protocol.json", protocol)
+     shared = ["--data-root", str(args.data_root), "--feature-root", str(args.feature_root),
+@@ -113,11 +130,12 @@
+             raise RuntimeError(f"Command failed ({status}); see run.log")
+ 
+     # Complete all fits before inspecting any test output.
+-    for number, task, head, _ in GROUPS:
++    for number, task, head, _ in group_specs:
+         print(f"TRAIN GROUP {number}", flush=True)
+         run("face_detection.train", ["--head", head, "--task", task,
+-            "--out-root", str(args.out_root / "runs"), "--seeds", "0", "1", "2"])
+-    for number, task, head, test_source in GROUPS:
++            "--out-root", str(args.out_root / "runs"), "--seeds", "0", "1", "2",
++            "--head-device", device])
++    for number, task, head, test_source in group_specs:
+         for seed in (0, 1, 2):
+             directory = args.out_root / "runs" / task / head / "mixed3" / f"seed{seed}"
+             print(f"EVALUATE GROUP {number} SEED {seed}", flush=True)
