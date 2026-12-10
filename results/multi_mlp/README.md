@@ -1,11 +1,12 @@
 # 多层特征MLP实验
 
-**状态：待实现，尚无本轮训练结果。** 对应期中后计划第3／7／11组。
+**状态：已完成并归档。** 对应期中后计划第3／7／11组，各三个种子，共9次主要训练及八条件测试。
 
-计划读取CLIP中间层特征，使用简单融合与MLP分类。
+读取CLIP各层特征，线性投影后等权平均，再使用ReLU与输出层分类。
 
-- [期中后计划](../../期中后计划.md)
-- [现有公共代码](../../face_detection/)
-- [已完成的Linear／MLP对照实验](../basic_linear_mlp/README.md)
+- [主实验报告](../multilayer_six_20261203/dda4220-multilayer-report.md)
+- 主实验包：[双来源第3组](../multilayer_six_20261203/group-03-both-multi_mlp.zip)、[StarGAN第7组](../multilayer_six_20261203/group-07-stargan-multi_mlp.zip)、[VQGAN第11组](../multilayer_six_20261203/group-11-vqgan-multi_mlp.zip)
+- [最后一层对照、固定轮次及阈值补充](../multilayer_six_20261203/ablation_followup_20261210/README.md)
+- [多层训练代码包](../multilayer_six_20261203/dda4220-multilayer-training.zip)
 
-后续在本目录保存该版本的配置与结果，继续共用数据处理、训练与评估代码。最终768维特征缓存不包含中间层信息，需要另外提取多层特征。
+实际结果保留在队友原归档目录，本目录提供入口。复跑需要重新提取或另行取得中间层缓存，最终768维特征不能恢复多层信息。

@@ -3,19 +3,22 @@
 | 实验目录 | 内容 | 状态 |
 | --- | --- | --- |
 | [basic_linear_mlp](basic_linear_mlp/README.md) | Linear与最终特征MLP六组对照，第1／2／5／6／9／10组 | 18次训练及八条件测试已完成 |
-| [multi_mlp](multi_mlp/README.md) | 多层特征MLP，第3／7／11组 | 待实现、待训练 |
-| [RINE](RINE/README.md) | 多层特征RINE，第4／8／12组 | 待实现、待训练 |
+| [multi_mlp](multi_mlp/README.md) | 多层特征MLP，第3／7／11组 | 9次训练及八条件测试已归档 |
+| [RINE](RINE/README.md) | 多层特征RINE，第4／8／12组 | 9次训练及八条件测试已归档 |
+| [多层实验归档](multilayer_six_20261203/README.md) | 六组多层主实验的实际结果包、训练代码与核验 | 已归档 |
+| [12月10日补充](multilayer_six_20261203/ablation_followup_20261210/README.md) | 基线同规则阈值、固定轮次、最后一层MLP、RINE融合／损失消融 | 已归档 |
 
 ```text
 results/
   basic_linear_mlp/
     README.md
     final_six_20261202/       # 本次实际文件：协议、指标、核验、权重及日志
-  multi_mlp/README.md         # 后续实验
-  RINE/README.md              # 后续实验
+  multi_mlp/README.md         # 多层MLP索引
+  RINE/README.md              # RINE索引
+  multilayer_six_20261203/    # 多层模型实际文件与队友补充实验
 ```
 
-实验文件直接放在对应目录。Linear与最终特征MLP是一套共同协议下的对照实验，因此合并管理；公共代码继续保留在`face_detection/`。本轮`basic_linear_mlp/final_six_20261202/`的完整结果随GitHub共享，包括分类头权重、配置、日志、指标和逐图预测。原始图片、数据集清单、CLIP预训练权重和特征缓存仍由组内另行共享，其他临时运行默认不入库。
+Linear与最终特征MLP是一套共同协议下的对照实验，合并保存在`basic_linear_mlp/final_six_20261202/`。多层MLP与RINE保留队友原有实验包结构，集中保存在`multilayer_six_20261203/`；两个模型目录只提供对应组的入口。结果包含分类头权重、配置、日志和指标；复跑多层模型使用归档中的代码ZIP或patch，根目录公共代码目前仍为Linear／最终特征MLP版本。原始图片、CLIP预训练权重和特征缓存由组内另行共享。
 
 - [六组训练报告](../reports/六组训练实验报告_20261202.md)
 - [期中后计划](../期中后计划.md)

@@ -1,0 +1,418 @@
+diff --git a/face_detection/train.py b/face_detection/train.py
+--- a/face_detection/train.py
++++ b/face_detection/train.py
+@@ -40,7 +40,7 @@
+                                .cpu().numpy().astype(np.float64) for batch in features.split(256)])
+ 
+ 
+-def main():
++def main(argv=None, *, on_epoch=None):
+     parser = argparse.ArgumentParser(description=__doc__)
+     parser.add_argument("--data-root", default=str(common.DATA_ROOT))
+     parser.add_argument("--feature-root", default=str(common.OUT_ROOT))
+@@ -60,7 +60,7 @@
+     parser.add_argument("--threads", type=int, default=4)
+     parser.add_argument("--head-device", choices=["cpu", "cuda", "mps", "auto"], default="cpu")
+     parser.add_argument("--overwrite", action="store_true")
+-    args = parser.parse_args()
++    args = parser.parse_args(argv)
+     if min(args.epochs, args.batch_size, args.hidden_dim, args.threads) < 1:
+         parser.error("Epochs, batch size, hidden dimension and threads must be positive")
+     if args.lr <= 0 or args.weight_decay < 0 or len(set(args.seeds)) != len(args.seeds):
+@@ -161,6 +161,8 @@
+             if best_key is None or key > best_key:
+                 best_key, best_epoch, best_threshold = key, epoch, threshold
+                 best_state = {key: value.detach().cpu().clone() for key, value in head.state_dict().items()}
++            if on_epoch is not None:
++                on_epoch(directory, epoch, head, base, seed, threshold, acc)
+         directory.mkdir(parents=True, exist_ok=True)
+         checkpoint = dict(base, seed=seed, state=best_state, best_epoch=best_epoch,
+                           threshold_logit=best_threshold, validation_acc=best_key[0])
+diff --git a/face_detection/extract_features.py b/face_detection/extract_features.py
+--- a/face_detection/extract_features.py
++++ b/face_detection/extract_features.py
+@@ -65,6 +65,8 @@
+     ap.add_argument("--out-root", default=None)
+     ap.add_argument("--weights-dir", default=None)
+     ap.add_argument("--multilayer", action="store_true", help="Cache the 24 RINE CLS features")
++    ap.add_argument("--also-save-final", action="store_true",
++                    help="With --multilayer, cache the aligned 768-D output from the same forward")
+     ap.add_argument("--limit", type=int, default=None,
+                     help="Only N rows/pair, isolated under features_trial/limit_N")
+     ap.add_argument("--pairs", nargs="+", default=None, metavar="SPLIT/COND")
+@@ -72,6 +74,8 @@
+     args = ap.parse_args()
+     if (args.limit is not None and args.limit < 1) or args.threads < 1:
+         ap.error("--limit and --threads must be positive")
++    if args.also_save_final and not args.multilayer:
++        ap.error("--also-save-final requires --multilayer")
+     common.configure_weights(args.weights_dir)
+     data_root = (Path(args.data_root) if args.data_root else common.DATA_ROOT).resolve()
+     out_root = (Path(args.out_root) if args.out_root else common.OUT_ROOT).resolve()
+@@ -101,20 +105,33 @@
+             if pair not in pairs:
+                 pairs.append(pair)
+     trial = args.limit is not None
+-    fdir = common.feats_dir(out_root, args.multilayer)
++    directories = {args.multilayer: common.feats_dir(out_root, args.multilayer)}
++    if args.also_save_final:
++        directories[False] = out_root / "features_final_aligned"
+     if trial:
+-        fdir = fdir.with_name(fdir.name + "_trial") / f"limit_{args.limit}"
+-    feature_shape = common.MULTILAYER_SHAPE if args.multilayer else (common.FEATURE_DIM,)
+-    fdir.mkdir(parents=True, exist_ok=True)
++        directories = {key: directory.with_name(directory.name + "_trial") / f"limit_{args.limit}"
++                       for key, directory in directories.items()}
++    fdir = directories[args.multilayer]
++    for directory in directories.values():
++        directory.mkdir(parents=True, exist_ok=True)
+     # Refuse stale caches before loading the model or touching any existing shards.
+     prepared = []
+     for split, cond in pairs:
+         rows = common.read_rows(data_root, split)
+         if trial:
+             rows = rows[:args.limit]
+-        contract = common.cache_contract(rows, split, cond, device, args.multilayer)
+-        ensure_contract(fdir, contract)
+-        prepared.append((split, cond, rows, contract))
++        contracts = {}
++        for multilayer, directory in directories.items():
++            contract = common.cache_contract(rows, split, cond, device, multilayer)
++            if args.also_save_final and not multilayer:
++                contract["representation"] = {
++                    "site": "CLIP visual output after ln_post and projection",
++                    "shape": [common.FEATURE_DIM],
++                    "paired_extractor_sha256": common.multilayer_representation()["extractor_sha256"],
++                }
++            ensure_contract(directory, contract)
++            contracts[multilayer] = contract
++        prepared.append((split, cond, rows, contracts))
+ 
+     t0 = time.time()
+     model, n_px = common.load_backbone(device)
+@@ -131,18 +148,23 @@
+             _, reconstructed = encoder(probe)
+             torch.testing.assert_close(reconstructed, model.encode_image(probe), atol=2e-3, rtol=2e-3)
+             print("Intermediate extractor agrees with original CLIP on the parity probe", flush=True)
+-        for split, cond, rows, contract in prepared:
++        for split, cond, rows, contracts in prepared:
+             n = len(rows)
+-            digest = common.json_digest(contract)
++            digests = {key: common.json_digest(contract) for key, contract in contracts.items()}
+             tp = time.time()
+             done = skipped = 0
+             for si, start in enumerate(range(0, n, common.SHARD_SIZE)):
+                 shard_rows = rows[start:min(start + common.SHARD_SIZE, n)]
+-                out = common.shard_path(fdir, split, cond, si)
+-                sidecar = out.with_suffix(".done.json")
+-                if out.exists() and sidecar.exists():
+-                    common.validate_shard(out, len(shard_rows), digest, args.multilayer)
+-                    # Verify source bytes as well; a modified image must not reuse cached features.
++                pending = {}
++                for key, directory in directories.items():
++                    out = common.shard_path(directory, split, cond, si)
++                    sidecar = out.with_suffix(".done.json")
++                    if out.exists() and sidecar.exists():
++                        common.validate_shard(out, len(shard_rows), digests[key], key)
++                    else:
++                        pending[key] = out
++                if not pending:
++                    # Verify source bytes before reusing either representation.
+                     for row in shard_rows:
+                         path = (data_root / row["path"]).resolve()
+                         if not path.is_relative_to(data_root):
+@@ -154,30 +176,42 @@
+                 dl = DataLoader(_ShardDataset(data_root, shard_rows, cond, n_px),
+                                 batch_size=bs, shuffle=False, num_workers=workers,
+                                 pin_memory=(device == "cuda"))
+-                arr = np.empty((len(shard_rows), *feature_shape), dtype=np.float16)
++                arrays = {
++                    key: np.empty((len(shard_rows), *(common.MULTILAYER_SHAPE if key
++                                                       else (common.FEATURE_DIM,))), dtype=np.float16)
++                    for key in pending
++                }
+                 for x, idx in dl:
+                     x = x.to(device, non_blocking=(device == "cuda"))
+-                    features = encoder(x)[0] if encoder is not None else model.encode_image(x)
+-                    f = features.float().cpu().numpy()
+-                    if f.shape != (len(idx), *feature_shape) or not np.isfinite(f).all():
+-                        raise RuntimeError("Invalid CLIP output")
+-                    arr[np.asarray(idx)] = f.astype(np.float16)
+-                if not np.isfinite(arr).all():
+-                    raise RuntimeError("Feature overflow while converting to float16")
+-                tmp = out.with_suffix(".tmp.npy")
+-                np.save(tmp, arr, allow_pickle=False)
+-                os.replace(tmp, out)
+-                common.atomic_json(sidecar, dict(contract_sha256=digest,
+-                                                sha256=common.file_digest(out)))
++                    if encoder is not None:
++                        intermediate, final = encoder(x)
++                        outputs = {True: intermediate, False: final}
++                    else:
++                        outputs = {False: model.encode_image(x)}
++                    for key, array in arrays.items():
++                        values = outputs[key].float().cpu().numpy()
++                        if values.shape != (len(idx), *array.shape[1:]) or not np.isfinite(values).all():
++                            raise RuntimeError("Invalid CLIP output")
++                        array[np.asarray(idx)] = values.astype(np.float16)
++                for key, out in pending.items():
++                    array = arrays[key]
++                    if not np.isfinite(array).all():
++                        raise RuntimeError("Feature overflow while converting to float16")
++                    tmp = out.with_suffix(".tmp.npy")
++                    np.save(tmp, array, allow_pickle=False)
++                    os.replace(tmp, out)
++                    common.atomic_json(out.with_suffix(".done.json"), dict(
++                        contract_sha256=digests[key], sha256=common.file_digest(out)))
+                 done += len(shard_rows)
+                 rate = (time.time() - tp) / max(1, done)
+                 print(f"[{split}/{cond}] {done+skipped}/{n} "
+                       f"{rate:.3f}s/image elapsed={time.time()-tp:.0f}s", flush=True)
+             # Completion is committed only after all shards have valid checksums.
+-            for si, start in enumerate(range(0, n, common.SHARD_SIZE)):
+-                common.validate_shard(common.shard_path(fdir, split, cond, si),
+-                                      min(common.SHARD_SIZE, n-start), digest, args.multilayer)
+-            common.atomic_json(fdir / f"{split}__{cond}.ids.json", contract)
++            for key, directory in directories.items():
++                for si, start in enumerate(range(0, n, common.SHARD_SIZE)):
++                    common.validate_shard(common.shard_path(directory, split, cond, si),
++                                          min(common.SHARD_SIZE, n-start), digests[key], key)
++                common.atomic_json(directory / f"{split}__{cond}.ids.json", contracts[key])
+             elapsed = time.time()-tp
+             summary.append(dict(split=split, condition=cond, computed=done,
+                                 skipped=skipped, seconds=elapsed))
+diff --git a/scripts/track_epochs.py b/scripts/track_epochs.py
+new file mode 100644
+--- /dev/null
++++ b/scripts/track_epochs.py
+@@ -0,0 +1,41 @@
++"""Save prescribed epoch checkpoints during the shared training loop."""
++import argparse
++from pathlib import Path
++import sys
++
++import torch
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from face_detection import train
++
++STUDY_EPOCHS = (1, 5, 10, 25, 50, 100)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
++    parser.add_argument("--save-epochs", nargs="+", type=int, default=STUDY_EPOCHS)
++    parser.add_argument("--epochs", type=int, default=100)
++    options, training_args = parser.parse_known_args()
++    epochs = set(options.save_epochs)
++    if not epochs or min(epochs) < 1 or max(epochs) > options.epochs:
++        parser.error("Every saved epoch must be within the training budget")
++
++    def save_epoch(directory, epoch, model, base, seed, threshold, validation_acc):
++        if epoch not in epochs:
++            return
++        destination = directory / "checkpoints"
++        destination.mkdir(parents=True, exist_ok=True)
++        state = {name: value.detach().cpu() for name, value in model.state_dict().items()}
++        checkpoint = dict(base, seed=seed, state=state, best_epoch=epoch,
++                          checkpoint_epoch=epoch, checkpoint_kind="fixed_epoch",
++                          threshold_logit=threshold, validation_acc=validation_acc)
++        path = destination / f"epoch-{epoch:03}.pt"
++        temporary = path.with_suffix(".tmp")
++        torch.save(checkpoint, temporary)
++        temporary.replace(path)
++
++    train.main([*training_args, "--epochs", str(options.epochs)], on_epoch=save_epoch)
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/scripts/check_selected_epochs.py b/scripts/check_selected_epochs.py
+new file mode 100644
+--- /dev/null
++++ b/scripts/check_selected_epochs.py
+@@ -0,0 +1,184 @@
++"""Replay selected checkpoints, test validation-only thresholds, and score a fixed epoch grid."""
++import argparse
++import csv
++import gzip
++import json
++from pathlib import Path
++import sys
++
++import numpy as np
++import torch
++from sklearn.metrics import roc_curve
++
++sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
++from face_detection import common
++from face_detection.metrics import binary_metrics, write_csv
++from face_detection.models import MULTILAYER_HEADS, build_head
++from face_detection.tasks import check_disjoint, task_indices, test_indices
++from face_detection.train import scores_from
++from track_epochs import STUDY_EPOCHS
++
++
++def read_csv(path):
++    with path.open(encoding="utf-8", newline="") as stream:
++        return list(csv.DictReader(stream))
++
++
++def load_head(path):
++    checkpoint = torch.load(path, weights_only=True, map_location="cpu")
++    if checkpoint["backbone_sha256"] != common.backbone_digest():
++        raise ValueError(f"Backbone mismatch: {path}")
++    if checkpoint["processing"] != common.processing_config():
++        raise ValueError(f"Preprocessing mismatch: {path}")
++    model = build_head(checkpoint["head"], checkpoint["input_dim"], checkpoint["hp"]["hidden_dim"])
++    model.load_state_dict(checkpoint["state"])
++    return checkpoint, model.eval()
++
++
++def validation_thresholds(labels, scores):
++    midpoint, acc, _, _ = common.best_threshold(labels, scores)
++    # Keep the original validation decisions, moving to the lowest allowed score.
++    negatives = scores[scores < midpoint]
++    edge = np.nextafter(negatives.max(), np.inf) if len(negatives) else np.nextafter(scores.min(), -np.inf)
++    # Also allow a different validation operating point if it ties on accuracy.
++    fpr, tpr, values = roc_curve(labels, scores, drop_intermediate=False)
++    n_fake = labels.sum()
++    n_real = len(labels) - n_fake
++    correct = np.rint(tpr * n_fake) + np.rint((1 - fpr) * n_real)
++    index = np.flatnonzero(correct == correct.max())[-1]
++    threshold = values[index]
++    below = scores[scores < threshold]
++    lower = np.nextafter(below.max(), np.inf) if len(below) else np.nextafter(scores.min(), -np.inf)
++    if not np.array_equal(scores >= midpoint, scores >= edge):
++        raise AssertionError("Lower edge changed validation decisions")
++    if not np.isclose(common.rates_at(labels, scores, lower)[0], acc):
++        raise AssertionError("Alternative threshold is not validation-accuracy optimal")
++    return dict(original_midpoint=midpoint, same_validation_decisions_lower_edge=edge,
++                lowest_accuracy_optimal_edge=lower)
++
++
++def selected_runs(protocol, selected, cache, data, output):
++    val_rows = common.read_rows(data, "val")
++    audit_rows, threshold_rows, weights_rows = [], [], []
++    columns = ("group", "task", "head", "seed", "checkpoint_epoch", "condition",
++               "image_id", "source", "y_true", "logit_fake")
++    with gzip.open(output / "validation_scores.csv.gz", "wt", encoding="utf-8", newline="") as handle:
++        writer = csv.writer(handle)
++        writer.writerow(columns)
++        for group in protocol["groups"]:
++            number, task, head = (group[key] for key in ("group", "task", "head"))
++            multilayer = head in MULTILAYER_HEADS
++            indices = task_indices(val_rows, task, "val", protocol["selection_seed"])
++            rows = [val_rows[i] for i in indices]
++            labels = np.tile([int(r["Target"]) for r in rows], len(common.MODEL_SELECT_CONDITIONS))
++            feats = {c: torch.from_numpy(common.load_features(cache, data, "val", c, multilayer)[indices])
++                     for c in common.MODEL_SELECT_CONDITIONS}
++            provenance = common.training_provenance(cache, data, multilayer)
++            for seed in protocol["seeds"]:
++                directory = selected / "runs" / task / head / "mixed3" / f"seed{seed}"
++                cp, model = load_head(directory / "head.pt")
++                assert cp["val_hashes"] == [r["sha256"] for r in rows]
++                assert cp["feature_provenance"] == provenance
++                hist = read_csv(directory / "history.csv")
++                assert [int(row["epoch"]) for row in hist] == list(range(1, cp["hp"]["epochs"] + 1))
++                chosen = max(hist, key=lambda r: (float(r["val_acc"]), -float(r["val_fpr"]), -int(r["epoch"])))
++                assert int(chosen["epoch"]) == cp["best_epoch"]
++                parts = {c: scores_from(model, x) for c, x in feats.items()}
++                scores = np.concatenate(list(parts.values()))
++                thresholds = validation_thresholds(labels, scores)
++                assert thresholds["original_midpoint"] == cp["threshold_logit"]
++                audit_rows.append(dict(group=number, task=task, head=head, seed=seed,
++                    epochs_completed=len(hist), saved_epoch=cp["best_epoch"],
++                    first_perfect_epoch=next((r["epoch"] for r in hist if float(r["val_acc"]) == 1), ""),
++                    perfect_epochs=sum(float(r["val_acc"]) == 1 for r in hist),
++                    first_train_bce=hist[0]["train_bce"], last_train_bce=hist[-1]["train_bce"],
++                    validation_max_real=float(scores[labels == 0].max()),
++                    validation_min_fake=float(scores[labels == 1].min()), **thresholds))
++                if head == "rine":
++                    layer_weights = cp["state"]["alpha"].softmax(dim=1).mean(dim=2).flatten()
++                    weights_rows.extend(dict(group=number, task=task, seed=seed, layer=i, mean_weight=float(w))
++                                        for i, w in enumerate(layer_weights, start=1))
++                for condition, part in parts.items():
++                    writer.writerows((number, task, head, seed, cp["best_epoch"], condition,
++                                      r["sha256"], r["source"], r["Target"], float(value))
++                                     for r, value in zip(rows, part, strict=True))
++                predictions = read_csv(directory / "evaluation/predictions.csv")
++                for c in common.TEST_CONDITIONS:
++                    subset = [r for r in predictions if r["condition"] == c]
++                    y = np.array([int(r["y_true"]) for r in subset])
++                    s = np.array([float(r["logit_fake"]) for r in subset])
++                    fpr, tpr, _ = roc_curve(y, s, drop_intermediate=False)
++                    at_fpr = {f"tpr_at_test_fpr_{pct}pct": float(tpr[fpr <= pct/100].max()) for pct in (1, 5)}
++                    for rule, threshold in thresholds.items():
++                        threshold_rows.append(dict(group=number, task=task, head=head, seed=seed,
++                            condition=c, threshold_rule=rule, threshold_logit=float(threshold),
++                            **at_fpr, **binary_metrics(y, s, threshold)))
++            print(f"Replayed three selected checkpoints for group {number}", flush=True)
++    write_csv(output / "training_audit.csv", audit_rows)
++    write_csv(output / "threshold_diagnostics.csv", threshold_rows)
++    if weights_rows:
++        write_csv(output / "rine_layer_weights.csv", weights_rows)
++
++
++def score_epoch_grid(protocol, selected, epoch_root, cache, data, output):
++    manifests = {s: common.read_rows(data, s) for s in ("train", "val", "test")}
++    check_disjoint(manifests)
++    rows = []
++    for group in protocol["groups"]:
++        number, task, head, source = (group[key] for key in ("group", "task", "head", "test_source"))
++        if task == "both":
++            continue
++        multilayer = head in MULTILAYER_HEADS
++        models = []
++        for seed in protocol["seeds"]:
++            suffix = Path(task) / head / "mixed3" / f"seed{seed}"
++            old_dir, new_dir = selected / "runs" / suffix, epoch_root / suffix
++            old_hist, new_hist = [read_csv(path / "history.csv") for path in (old_dir, new_dir)]
++            assert old_hist == new_hist, f"Replayed history differs: {suffix}"
++            old, _ = load_head(old_dir / "head.pt")
++            new, _ = load_head(new_dir / "head.pt")
++            assert old["training_config_sha256"] == new["training_config_sha256"]
++            assert old["state"].keys() == new["state"].keys()
++            assert all(torch.equal(value, new["state"][key]) for key, value in old["state"].items())
++            for epoch in STUDY_EPOCHS:
++                checkpoint = new_dir / "checkpoints" / f"epoch-{epoch:03}.pt"
++                cp, model = load_head(checkpoint)
++                assert cp["checkpoint_epoch"] == epoch and cp["seed"] == seed
++                assert cp["training_config_sha256"] == old["training_config_sha256"]
++                assert cp["threshold_logit"] == float(new_hist[epoch-1]["threshold_logit"])
++                models.append((seed, epoch, cp["threshold_logit"], model))
++        indices = test_indices(manifests["test"], source)
++        y = [int(manifests["test"][i]["Target"]) for i in indices]
++        for c in common.TEST_CONDITIONS:
++            x = torch.from_numpy(common.load_features(cache, data, "test", c, multilayer)[indices])
++            for seed, epoch, threshold, model in models:
++                score = scores_from(model, x)
++                rows.append(dict(group=number, task=task, head=head, seed=seed,
++                                 condition=c, epoch=epoch, threshold_logit=threshold,
++                                 **binary_metrics(y, score, threshold)))
++        print(f"Verified replay and scored six prespecified epochs for group {number}", flush=True)
++    write_csv(output / "fixed_epoch_metrics.csv", rows)
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    for name in ("data-root", "feature-root", "weights-dir", "selected-run", "output"):
++        parser.add_argument(f"--{name}", required=True, type=Path)
++    parser.add_argument("--epoch-root", type=Path)
++    parser.add_argument("--threads", type=int, default=6)
++    args = parser.parse_args()
++    common.configure_weights(args.weights_dir)
++    torch.set_num_threads(args.threads)
++    protocol = json.loads((args.selected_run / "protocol.json").read_text(encoding="utf-8"))
++    if args.epoch_root:
++        if not (args.output / "training_audit.csv").is_file():
++            parser.error("Replay selected checkpoints before evaluating the fixed epoch grid")
++        score_epoch_grid(protocol, args.selected_run, args.epoch_root, args.feature_root,
++                         args.data_root, args.output)
++    else:
++        args.output.mkdir(parents=True, exist_ok=False)
++        selected_runs(protocol, args.selected_run, args.feature_root, args.data_root, args.output)
++
++
++if __name__ == "__main__":
++    main()

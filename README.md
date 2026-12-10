@@ -1,6 +1,6 @@
 # DDA4220 AI Face Detection Project
 
-冻结CLIP的人脸真伪检测小组项目。研究计划见[期中后计划](期中后计划.md)，按模型查看实验请打开[results](results/README.md)，当前结果见[六组训练报告](reports/六组训练实验报告_20261202.md)。
+冻结CLIP的人脸真伪检测小组项目。研究计划见[期中后计划](期中后计划.md)，全部已归档实验入口见[results](results/README.md)。
 
 **阶段衔接：期中已在现有数据和八种模拟处理范围内得到较稳健的基线；期末进一步研究未见生成器泛化，同时保留八条件测试检查处理鲁棒性。**
 
@@ -10,10 +10,17 @@
 | --- | --- | --- |
 | Linear | 第1／5／9组完成，3个种子，共9次训练及八条件测试 | [basic_linear_mlp](results/basic_linear_mlp/README.md) |
 | 最终特征MLP | 第2／6／10组完成，3个种子，共9次训练及八条件测试 | [basic_linear_mlp](results/basic_linear_mlp/README.md) |
-| 多层特征MLP | 第3／7／11组待实现、待训练 | [multi_mlp](results/multi_mlp/README.md) |
-| RINE | 第4／8／12组待实现、待训练 | [RINE](results/RINE/README.md) |
+| 多层特征MLP | 第3／7／11组完成，3个种子，共9次训练及八条件测试 | [multi_mlp](results/multi_mlp/README.md) |
+| RINE | 第4／8／12组完成，3个种子，共9次训练及八条件测试 | [RINE](results/RINE/README.md) |
 
-已完成6组配置、18次训练。当前对照使用同一冻结CLIP、数据划分、增强及训练设置；没有把公开UnivFD分类头作为新训练模型，也没有在普通MLP中加入LBR或对比损失。多层模型、相关消融及DFD／RR附加测试尚未完成。
+四模型共12组配置、36次主要训练已归档；队友的固定轮次、阈值和结构消融也已归档。主实验使用同一冻结CLIP、数据划分和图像处理协议；完整RINE包含监督对比损失，普通MLP使用BCE。DFD／RR新增模型的附加测试尚未归档。
+
+- [Linear／最终特征MLP报告](reports/六组训练实验报告_20261202.md)
+- [多层MLP／RINE报告与结果](results/multilayer_six_20261203/README.md)
+- [12月10日消融与轮次／阈值补充](results/multilayer_six_20261203/ablation_followup_20261210/README.md)
+- [早期轮次与阈值诊断](results/multilayer_six_20261203/checkpoint_review_20261207/README.md)
+
+根目录`face_detection/`命令目前提供Linear／最终特征MLP接口。多层模型及补充消融的实际实现随归档中的代码ZIP和patch提供，复跑请使用对应代码包与说明。
 
 ## 目录说明
 
@@ -24,8 +31,9 @@ results/
   README.md                   # 按模型查看结果
   basic_linear_mlp/           # 六组Linear／MLP对照实验，实际文件
     final_six_20261202/        # 本次分类头权重、配置、日志、指标和逐图预测；随仓库共享
-  multi_mlp/                  # 待实现
-  RINE/                       # 待实现
+  multi_mlp/                  # 多层MLP结果索引
+  RINE/                       # RINE结果索引
+  multilayer_six_20261203/    # 队友多层主实验、权重、代码包和补充消融
 reports/                      # 可审核的实验报告
 期中后计划.md                  # 后续目标、分工与时间线
 数据划分说明.md                # 固定清单与单来源选图规则
@@ -33,7 +41,7 @@ tests/                        # 不依赖正式数据的自动检查
 THIRD_PARTY_NOTICES.md         # 代码来源与第三方许可证说明
 ```
 
-Linear和最终特征MLP共用实现、训练协议与汇总，因此六组实验合并保存在`results/basic_linear_mlp/`。其中实际存放权重、配置、日志和指标；多层MLP与RINE各保留独立目录用于后续实验。历史运行记录保持原样。
+Linear和最终特征MLP共用实现、训练协议与汇总，六组实验保存在`results/basic_linear_mlp/`。多层MLP与RINE的实际实验包集中保存在`results/multilayer_six_20261203/`，按模型目录提供索引。
 
 **本轮六组Linear／MLP实验结果随GitHub仓库共享。** 上传范围包括代码、计划、报告，以及`results/basic_linear_mlp/final_six_20261202/`中的分类头权重、配置、训练日志、逐种子指标、汇总表、逐图分数与预测、运行命令及核验记录。组员可以直接查看结果，不必先重新训练。
 
@@ -140,4 +148,4 @@ python3 -m face_detection.evaluate --data-root data/external --weights-dir weigh
 
 RR原图、转发版和重新数字化版分别准备测试清单，通过来源图ID配对，避免把已处理版本再次当作原图加工。DFD是视频人脸伪造，RR包含一般场景，分别解释结果。若需要公开UnivFD分类头参照，可用`--published-head`代替`--checkpoint`，单独标明权重来源。
 
-接下来提取中间层特征、实现多层MLP与[RINE](https://github.com/mever-team/rine)，再完成剩余18次主要训练、消融和补充测试。新增多层接口需验证最终输出与现有CLIP一致，使用独立缓存记录层编号、维度和归一化方式。工作安排以[期中后计划](期中后计划.md)为准。
+多层MLP与[RINE](https://github.com/mever-team/rine)的18次主要训练及队友补充消融已归档；接下来统一比较口径、完成新增模型的外部测试并整理报告。归档状态以本页及[补充实验说明](results/multilayer_six_20261203/ablation_followup_20261210/README.md)为准，[期中后计划](期中后计划.md)保留原定方案与分工。
