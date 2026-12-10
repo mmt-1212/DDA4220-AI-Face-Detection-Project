@@ -1,0 +1,5 @@
+split,condition,n_images,mean_cosine,minimum_cosine,maximum_absolute_feature_difference,historical_torch,current_torch,historical_torchvision,current_torchvision,historical_pillow,current_pillow
+test,original,256,0.9999999994047066,0.9999999931779388,0.001953125,2.8.0,2.15.0,0.23.0,0.29.2,12.2.0,13.0.0
+test,jpeg60,256,0.9999999990026112,0.9999999337867029,0.0078125,2.8.0,2.15.0,0.23.0,0.29.2,12.2.0,13.0.0
+test,webp80,256,0.9999999992584966,0.9999999734152322,0.00390625,2.8.0,2.15.0,0.23.0,0.29.2,12.2.0,13.0.0
+test,resize50_jpeg70,256,0.9999999990319561,0.9999999740241837,0.00390625,2.8.0,2.15.0,0.23.0,0.29.2,12.2.0,13.0.0
