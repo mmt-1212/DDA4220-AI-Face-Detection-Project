@@ -80,3 +80,11 @@ config.local.*
 !/results/basic_linear_mlp/final_six_20261202/**/*.jsonl
 !/results/basic_linear_mlp/final_six_20261202/**/*.pt
 !/results/basic_linear_mlp/final_six_20261202/**/*.log
+
+# Share the reviewed multilayer experiment archives and metrics.
+# Raw feature caches, loose weights and datasets remain ignored.
+!/results/multilayer_six_20261203/
+!/results/multilayer_six_20261203/**/
+!/results/multilayer_six_20261203/**/*.zip
+!/results/multilayer_six_20261203/**/*.csv
+!/results/multilayer_six_20261203/**/*.csv.gz
