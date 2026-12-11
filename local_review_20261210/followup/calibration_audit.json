@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "runs": 36,
+  "rules": 7,
+  "metrics_rows": 2016,
+  "original_metric_rows_reproduced": 1152,
+  "validation_score_rows": 180000,
+  "test_used_to_choose_cutoff": false
+}

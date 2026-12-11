@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-10",
+  "purpose": "Full-data paired layer-selection ablation with the same MLP, training images, augmentation, optimizer and validation rules.",
+  "tasks": ["stargan", "vqgan"],
+  "representations": {
+    "final_768": "Historical CLIP ln_post+proj 768-dimensional output, retaining archived feature values.",
+    "all_01_24": "Arithmetic mean of the 24 ln_2 CLS vectors; 1024 dimensions. Exactly the representation underlying the previous linear-project-then-mean MultiFeatureMLP.",
+    "middle_12_22": "Arithmetic mean of ln_2 CLS vectors from blocks 12 through 22 inclusive; 1024 dimensions. Fixed before these training runs."
+  },
+  "normalization": {
+    "raw": "No extra normalization, matching the original MLP/multilayer MLP.",
+    "unit18": "After pooling, transform each feature vector to 18*x/||x||2 for every representation and every split."
+  },
+  "seeds": [0, 1, 2],
+  "n_training_runs": 36,
+  "selection_seed": 20261201,
+  "training_data": "Exactly the original task_indices for each single-source experiment: 1500 selected real + 1500 known fake, paired across heads/seeds/variants.",
+  "validation_data": "Original known-source validation subset: 1000 real + 500 known fake, evaluated over original/jpeg80/resize50, with no held-out-generator fake used.",
+  "test_data": "All original test images: 2000 real, 1000 StarGAN, 1000 VQGAN. Each fake source is separately paired with the SAME 2000 real images; source-seen and source-unseen results both reported.",
+  "augmentation": "mixed3: for each training image randomly choose original/jpeg80/resize50 once per epoch using the original seed+10000 augmentation RNG.",
+  "test_conditions": ["original", "jpeg90", "jpeg80", "jpeg70", "jpeg60", "resize50", "webp80", "resize50_jpeg70"],
+  "head": "input_dim -> 256 -> ReLU -> 1; identical 262657 parameters for all-layer and middle-layer heads; final-feature head has 197121 parameters because its input is 768-dimensional.",
+  "optimizer": {"name": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "batch_size": 256},
+  "loss": "BCEWithLogits, hard 0/1 labels, mean reduction; no added loss, dropout or changed learning rate.",
+  "epochs": 100,
+  "checkpoint_selection": "Maximum pooled known-source validation ACC, ties lower validation FPR then earlier epoch, same as original training.",
+  "snapshot_controls": ["validation-selected checkpoint", "fixed epoch100"],
+  "threshold_rules": ["original validation ACC-max cutoff", "validation real FPR budget 1%, max of the per-condition cutoffs", "validation real FPR budget 5%, sensitivity only"],
+  "primary_operating_rule": "validation_real_fpr_1pct",
+  "metrics": ["ACC", "BA", "AUC", "AP", "F1", "TPR", "FPR", "TP", "TN", "FP", "FN"],
+  "backbone": "Same frozen OpenAI CLIP ViT-L/14 SHA256 b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "extraction": "Reuse verified teammate extractor to cache all 24 CLS vectors as FP16, FP32 compute on MPS; then pool the saved FP16 vectors in FP32.",
+  "training_device": "CPU, four threads, matching original head training.",
+  "limitations": "Historically explored test data. The middle range is motivated by the preceding pilot; this is exploratory follow-up, not a fresh blind confirmation. Do not choose further layers/checkpoints/cutoffs by these test results.",
+  "publication": "Local review only; do not modify main or push GitHub."
+}

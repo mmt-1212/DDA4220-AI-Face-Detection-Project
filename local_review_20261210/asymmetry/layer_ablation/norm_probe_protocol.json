@@ -1,0 +1,7 @@
+{
+  "purpose": "Determine whether source transfer can be explained by feature-vector length alone.",
+  "score": "sign * L2_norm(raw feature); sign determined ONLY by known-fake versus real training means pooled over the 3 training views.",
+  "thresholds": "Same known-source validation ACC, validation-real 1% and 5% rules as MLP.",
+  "seeds": "None: deterministic scalar diagnostic, not a learned MLP.",
+  "changed_main_protocol": false
+}

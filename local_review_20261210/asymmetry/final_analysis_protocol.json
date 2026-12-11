@@ -1,0 +1,14 @@
+{
+  "original_frozen_clip_final_features": true,
+  "archived_heads": true,
+  "new_training": false,
+  "full_test_counts": {
+    "real": 2000,
+    "stargan": 1000,
+    "vqgan": 1000
+  },
+  "data_roles": "All operating thresholds use the known-source validation subset only. Test sources are compared under the same head.",
+  "original_threshold_rule": "Original validation ACC-max threshold with archived epoch.",
+  "standardized_scores": "(logit - median of pooled three-condition validation real logits) / pooled IQR.",
+  "geometry": "L2-normalized CLIP embeddings; head gradient alignment uses raw training features."
+}

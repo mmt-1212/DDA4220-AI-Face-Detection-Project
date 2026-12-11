@@ -1,0 +1,26 @@
+{
+  "models": [
+    "linear",
+    "rine"
+  ],
+  "weights": [
+    0.5,
+    0.5
+  ],
+  "normalization": "(logit - median(validation real)) / IQR(validation real), pooled known three views",
+  "checkpoint": "original validation-selected checkpoint; pair identical seed",
+  "tasks": [
+    "both",
+    "stargan",
+    "vqgan"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "threshold": "maximum per-known-condition validation-real cutoff at 1% or 5% empirical FPR",
+  "retrained": false,
+  "fit_on_test": false,
+  "limitation": "Exploratory follow-up on historically inspected test set; no new blind confirmation"
+}

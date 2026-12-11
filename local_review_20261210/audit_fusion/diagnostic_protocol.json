@@ -1,0 +1,26 @@
+{
+  "peer_commit": "fec6ab5cedd62e6018cbf7b8f09890d3a45378b0",
+  "scope": "original validation-selected checkpoints; 18 peer + 18 baseline runs",
+  "selection_seed": 20261201,
+  "conditions": [
+    "original",
+    "jpeg90",
+    "jpeg80",
+    "jpeg70",
+    "jpeg60",
+    "resize50",
+    "webp80",
+    "resize50_jpeg70"
+  ],
+  "rules": [
+    "original",
+    "validation_gap_lower_edge",
+    "validation_real_fpr_1pct",
+    "validation_real_fpr_5pct"
+  ],
+  "primary_diagnostic": "validation_real_fpr_1pct",
+  "real_fpr_rule": "maximum per-condition validation-real cutoff; at most alpha FPR per known validation condition",
+  "changed_weights": false,
+  "fit_on_test": false,
+  "limitation": "historical test has been explored; diagnostics are not a new blind confirmation"
+}

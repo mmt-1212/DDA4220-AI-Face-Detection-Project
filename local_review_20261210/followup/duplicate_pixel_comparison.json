@@ -1,0 +1,22 @@
+[
+  {
+    "split_a": "train",
+    "split_b": "test",
+    "source_a": "stargan",
+    "source_b": "stargan",
+    "image_a": "2db0dde5af74e6e645ac38f0878abbd3777ee0d281074dcfc3a0529156fb5ac7",
+    "image_b": "191f9d647cf48ef3efd8fbf8c4eae2bef8215706963fc71b05b96aa03a152bf5",
+    "hamming": "4",
+    "pixel_mae_0_255": 59.88141886393229
+  },
+  {
+    "split_a": "val",
+    "split_b": "test",
+    "source_a": "stargan",
+    "source_b": "stargan",
+    "image_a": "4111de8f19d6875a9d01c61294bbcc316fa8b3c8ee8310d6f18d8d22003663e3",
+    "image_b": "f1d3ffab5c5d43fa4ba553871df269d6eb0836ae5bcc570ec1fc6064a4b88d1a",
+    "hamming": "4",
+    "pixel_mae_0_255": 37.99095153808594
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "aim": "Test whether forcing every training view through JPEG80 changes cross-generator generalization.",
+  "training_views": [
+    "original",
+    "jpeg80"
+  ],
+  "heads": [
+    "linear"
+  ],
+  "tasks": [
+    "stargan",
+    "vqgan"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "fixed": "original data selection, optimizer, 100 epochs, val three views, checkpoint selection; reuse verified historical final CLIP caches",
+  "primary": "source validation threshold; add shared validation-real 1%/5% rules",
+  "baseline": "existing mixed3 Linear checkpoints",
+  "limitation": "JPEG80 re-encoding is not full de-biasing; original resolution, earlier JPEG traces and content persist. Changes training augmentation, not a reproduction of B-Free.",
+  "threshold_and_model_selection_use_test": false
+}

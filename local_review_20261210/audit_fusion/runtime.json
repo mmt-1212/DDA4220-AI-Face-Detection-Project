@@ -1,0 +1,11 @@
+{
+  "python": "3.12.5 (v3.12.5:ff3bc82f7c9, Aug  7 2024, 05:32:06) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "torch": "2.8.0",
+  "torchvision": "0.23.0",
+  "pillow": "12.2.0",
+  "numpy": "2.5.1",
+  "sklearn": "1.9.0",
+  "device": "cpu",
+  "threads": 4
+}

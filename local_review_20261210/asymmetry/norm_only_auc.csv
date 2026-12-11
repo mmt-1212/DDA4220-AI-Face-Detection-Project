@@ -1,0 +1,5 @@
+task,test_fake,roc_auc,training_selected_sign
+stargan,STARGAN,0.9342005,-1.0
+stargan,taming_transformer_VQGAN,0.30837375,-1.0
+vqgan,STARGAN,0.06579949999999998,1.0
+vqgan,taming_transformer_VQGAN,0.69162625,1.0

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "training_runs": 66,
+  "evaluated_checkpoints": 66,
+  "metric_rows": 1584,
+  "baseline_replay": [],
+  "nonnegative_constraint_verified": true
+}

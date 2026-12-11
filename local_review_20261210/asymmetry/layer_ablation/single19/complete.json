@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "training_runs": 12,
+  "checkpoints": 24,
+  "metric_rows": 1152,
+  "protocol_sha256": "00bec36812c4cea102da3605c195136193162cc61d1b2f9d849a184542be139b"
+}

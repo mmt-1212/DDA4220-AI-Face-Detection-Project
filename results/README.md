@@ -7,6 +7,7 @@
 | [RINE](RINE/README.md) | 多层特征RINE，第4／8／12组 | 9次训练及八条件测试已归档 |
 | [多层实验归档](multilayer_six_20261203/README.md) | 六组多层主实验的实际结果包、训练代码与核验 | 已归档 |
 | [12月10日补充](multilayer_six_20261203/ablation_followup_20261210/README.md) | 基线同规则阈值、固定轮次、最后一层MLP、RINE融合／损失消融 | 已归档 |
+| [本组补充分析](../local_review_20261210/README.md) | 六份报告、阈值/评分融合/训练策略/CLIP选层对照与后续任务 | 代码、指标与必要配图已共享 |
 
 ```text
 results/

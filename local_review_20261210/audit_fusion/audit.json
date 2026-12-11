@@ -1,0 +1,296 @@
+{
+  "passed": true,
+  "runs": [
+    {
+      "task": "both",
+      "head": "multi_mlp",
+      "seed": 0,
+      "n_validation": 6000,
+      "n_prediction": 32000,
+      "passed": true
+    },
+    {
+      "task": "both",
+      "head": "multi_mlp",
+      "seed": 1,
+      "n_validation": 6000,
+      "n_prediction": 32000,
+      "passed": true
+    },
+    {
+      "task": "both",
+      "head": "multi_mlp",
+      "seed": 2,
+      "n_validation": 6000,
+      "n_prediction": 32000,
+      "passed": true
+    },
+    {
+      "task": "both",
+      "head": "rine",
+      "seed": 0,
+      "n_validation": 6000,
+      "n_prediction": 32000,
+      "passed": true
+    },
+    {
+      "task": "both",
+      "head": "rine",
+      "seed": 1,
+      "n_validation": 6000,
+      "n_prediction": 32000,
+      "passed": true
+    },
+    {
+      "task": "both",
+      "head": "rine",
+      "seed": 2,
+      "n_validation": 6000,
+      "n_prediction": 32000,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "head": "multi_mlp",
+      "seed": 0,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "head": "multi_mlp",
+      "seed": 1,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "head": "multi_mlp",
+      "seed": 2,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "head": "rine",
+      "seed": 0,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "head": "rine",
+      "seed": 1,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "head": "rine",
+      "seed": 2,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "head": "multi_mlp",
+      "seed": 0,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "head": "multi_mlp",
+      "seed": 1,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "head": "multi_mlp",
+      "seed": 2,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "head": "rine",
+      "seed": 0,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "head": "rine",
+      "seed": 1,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "head": "rine",
+      "seed": 2,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "both",
+      "head": "linear",
+      "seed": 0,
+      "n_validation": 6000,
+      "n_prediction": 32000,
+      "passed": true
+    },
+    {
+      "task": "both",
+      "head": "linear",
+      "seed": 1,
+      "n_validation": 6000,
+      "n_prediction": 32000,
+      "passed": true
+    },
+    {
+      "task": "both",
+      "head": "linear",
+      "seed": 2,
+      "n_validation": 6000,
+      "n_prediction": 32000,
+      "passed": true
+    },
+    {
+      "task": "both",
+      "head": "mlp",
+      "seed": 0,
+      "n_validation": 6000,
+      "n_prediction": 32000,
+      "passed": true
+    },
+    {
+      "task": "both",
+      "head": "mlp",
+      "seed": 1,
+      "n_validation": 6000,
+      "n_prediction": 32000,
+      "passed": true
+    },
+    {
+      "task": "both",
+      "head": "mlp",
+      "seed": 2,
+      "n_validation": 6000,
+      "n_prediction": 32000,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "head": "linear",
+      "seed": 0,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "head": "linear",
+      "seed": 1,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "head": "linear",
+      "seed": 2,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "head": "mlp",
+      "seed": 0,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "head": "mlp",
+      "seed": 1,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "head": "mlp",
+      "seed": 2,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "head": "linear",
+      "seed": 0,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "head": "linear",
+      "seed": 1,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "head": "linear",
+      "seed": 2,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "head": "mlp",
+      "seed": 0,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "head": "mlp",
+      "seed": 1,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "head": "mlp",
+      "seed": 2,
+      "n_validation": 4500,
+      "n_prediction": 24000,
+      "passed": true
+    }
+  ],
+  "total_predictions": 960000,
+  "primary_diagnostic": "validation_real_fpr_1pct",
+  "test_labels_used_for_threshold": false
+}

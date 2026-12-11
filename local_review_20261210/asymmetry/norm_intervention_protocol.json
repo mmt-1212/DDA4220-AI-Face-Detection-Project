@@ -1,0 +1,20 @@
+{
+  "scale": 18,
+  "formula": "18*x/||x||2",
+  "architecture": "768->256 ReLU->1 MLP",
+  "lr": 0.001,
+  "epochs": 100,
+  "weight_decay": 0.0001,
+  "batch_size": 256,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "training": "Same selected images, RNG, mixed3 views, BCE, validation epoch/threshold rule as archived MLP.",
+  "snapshot_controls": [
+    "Original validation selection",
+    "Fixed epoch100"
+  ],
+  "limitation": "Removes feature-length variation only. It does not remove all source or processing cues."
+}

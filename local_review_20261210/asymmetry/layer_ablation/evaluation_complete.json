@@ -1,0 +1,49 @@
+{
+  "passed": true,
+  "metrics": 3456,
+  "baseline_replay": [
+    {
+      "task": "stargan",
+      "seed": 0,
+      "state_max_error": 0.0,
+      "old_epoch": 5,
+      "new_epoch": 5
+    },
+    {
+      "task": "stargan",
+      "seed": 1,
+      "state_max_error": 0.0,
+      "old_epoch": 5,
+      "new_epoch": 5
+    },
+    {
+      "task": "stargan",
+      "seed": 2,
+      "state_max_error": 0.0,
+      "old_epoch": 5,
+      "new_epoch": 5
+    },
+    {
+      "task": "vqgan",
+      "seed": 0,
+      "state_max_error": 0.0,
+      "old_epoch": 73,
+      "new_epoch": 73
+    },
+    {
+      "task": "vqgan",
+      "seed": 1,
+      "state_max_error": 0.0,
+      "old_epoch": 45,
+      "new_epoch": 45
+    },
+    {
+      "task": "vqgan",
+      "seed": 2,
+      "state_max_error": 0.0,
+      "old_epoch": 66,
+      "new_epoch": 66
+    }
+  ],
+  "protocol_sha256": "7e9945f8e3a5d0ae9b4e3ad0ae76e2fc2076e31c0811e12b82eb60578f034475"
+}

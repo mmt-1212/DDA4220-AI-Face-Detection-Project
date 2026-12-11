@@ -1,0 +1,101 @@
+{
+  "passed": true,
+  "baseline_replay": [
+    {
+      "task": "stargan",
+      "normalization": "raw",
+      "seed": 0,
+      "state_max_error": 0.0,
+      "selected_epoch": 5
+    },
+    {
+      "task": "stargan",
+      "normalization": "raw",
+      "seed": 1,
+      "state_max_error": 0.0,
+      "selected_epoch": 5
+    },
+    {
+      "task": "stargan",
+      "normalization": "raw",
+      "seed": 2,
+      "state_max_error": 0.0,
+      "selected_epoch": 5
+    },
+    {
+      "task": "stargan",
+      "normalization": "unit18",
+      "seed": 0,
+      "state_max_error": 0.0,
+      "selected_epoch": 5
+    },
+    {
+      "task": "stargan",
+      "normalization": "unit18",
+      "seed": 1,
+      "state_max_error": 0.0,
+      "selected_epoch": 5
+    },
+    {
+      "task": "stargan",
+      "normalization": "unit18",
+      "seed": 2,
+      "state_max_error": 0.0,
+      "selected_epoch": 5
+    },
+    {
+      "task": "vqgan",
+      "normalization": "raw",
+      "seed": 0,
+      "state_max_error": 0.0,
+      "selected_epoch": 73
+    },
+    {
+      "task": "vqgan",
+      "normalization": "raw",
+      "seed": 1,
+      "state_max_error": 0.0,
+      "selected_epoch": 45
+    },
+    {
+      "task": "vqgan",
+      "normalization": "raw",
+      "seed": 2,
+      "state_max_error": 0.0,
+      "selected_epoch": 66
+    },
+    {
+      "task": "vqgan",
+      "normalization": "unit18",
+      "seed": 0,
+      "state_max_error": 0.0,
+      "selected_epoch": 72
+    },
+    {
+      "task": "vqgan",
+      "normalization": "unit18",
+      "seed": 1,
+      "state_max_error": 0.0,
+      "selected_epoch": 67
+    },
+    {
+      "task": "vqgan",
+      "normalization": "unit18",
+      "seed": 2,
+      "state_max_error": 0.0,
+      "selected_epoch": 66
+    }
+  ],
+  "gpu_vs_cpu": {
+    "n_images": 9,
+    "n_layer_vectors": 216,
+    "minimum_per_layer_cosine": 0.9999997615814209,
+    "max_absolute_fp16_cache_difference": 0.00390625
+  },
+  "all_layer_pooling_equivalence": {
+    "original": "linear-project each layer, then average, ReLU, linear",
+    "candidate": "average raw layer vectors, linear-project, ReLU, linear",
+    "n_images": 9,
+    "max_logit_error": 9.5367431640625e-07
+  }
+}

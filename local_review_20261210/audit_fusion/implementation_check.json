@@ -1,0 +1,126 @@
+{
+  "architecture": {
+    "evaluation": {
+      "logit_max_difference": 0.0,
+      "embedding_max_difference": 0.0
+    },
+    "training": {
+      "logit_max_difference": 0.0,
+      "embedding_max_difference": 0.0
+    },
+    "supcon_loss_difference": 2.384185791015625e-07,
+    "supcon_gradient_max_difference": 1.1175870895385742e-08,
+    "loss_note": "Peer divides the full official BCE-sum + 0.2*SupCon-mean objective by batch size; relative loss weighting retained.",
+    "multi_mlp_note": "Linear projection before layer mean commutes with mean; there is no per-layer nonlinear transform before averaging."
+  },
+  "image_replay": {
+    "n_distinct_images": 6,
+    "n_image_versions": 18,
+    "per_condition": [
+      {
+        "condition": "original",
+        "images": 6,
+        "canonical_final_max_error": 1.239776611328125e-05,
+        "canonical_final_min_cosine": 1.0,
+        "native_intermediate_max_error": 0.0,
+        "native_per_layer_max_errors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "condition": "jpeg80",
+        "images": 6,
+        "canonical_final_max_error": 2.09808349609375e-05,
+        "canonical_final_min_cosine": 0.9999998807907104,
+        "native_intermediate_max_error": 0.0,
+        "native_per_layer_max_errors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "condition": "resize50",
+        "images": 6,
+        "canonical_final_max_error": 2.0503997802734375e-05,
+        "canonical_final_min_cosine": 0.9999998807907104,
+        "native_intermediate_max_error": 0.0,
+        "native_per_layer_max_errors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ],
+    "n_head_logit_pairs": 252,
+    "mean_absolute_logit_difference": 2.0072440661135172e-05,
+    "max_absolute_logit_difference": 0.000392913818359375,
+    "prediction_disagreements": 0,
+    "limitation": "Paired extraction replay is sampled; CPU/library-version differences may change values. Original peer multi-layer cache not present."
+  }
+}

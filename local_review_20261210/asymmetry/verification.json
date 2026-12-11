@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "images": 720,
+  "image_versions": 2880,
+  "shards": 360,
+  "metric_counts": {
+    "archived_head_metrics.csv": 576,
+    "layer_probe_metrics.csv": 1560,
+    "sample_peer_metrics.csv": 192,
+    "norm_intervention_metrics.csv": 192
+  },
+  "paired_processing_invariants": [
+    {
+      "condition1": "original",
+      "condition2": "resize200",
+      "source": "vqgan",
+      "representation": "layers",
+      "max_error": 0.0
+    },
+    {
+      "condition1": "original",
+      "condition2": "resize200",
+      "source": "vqgan",
+      "representation": "final",
+      "max_error": 0.0
+    },
+    {
+      "condition1": "jpeg80",
+      "condition2": "resize200_jpeg80",
+      "source": "vqgan",
+      "representation": "layers",
+      "max_error": 0.0
+    },
+    {
+      "condition1": "jpeg80",
+      "condition2": "resize200_jpeg80",
+      "source": "vqgan",
+      "representation": "final",
+      "max_error": 0.0
+    }
+  ],
+  "normalized_mlp_checkpoints": [
+    {
+      "task": "stargan",
+      "seed": 0,
+      "file": "head.pt",
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "seed": 0,
+      "file": "epoch100.pt",
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "seed": 1,
+      "file": "head.pt",
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "seed": 1,
+      "file": "epoch100.pt",
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "seed": 2,
+      "file": "head.pt",
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "seed": 2,
+      "file": "epoch100.pt",
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "seed": 0,
+      "file": "head.pt",
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "seed": 0,
+      "file": "epoch100.pt",
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "seed": 1,
+      "file": "head.pt",
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "seed": 1,
+      "file": "epoch100.pt",
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "seed": 2,
+      "file": "head.pt",
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "seed": 2,
+      "file": "epoch100.pt",
+      "passed": true
+    }
+  ],
+  "findings": "VQGAN files already have 200x200 pixels; the resize-only branch must leave their extracted features unchanged, and does."
+}

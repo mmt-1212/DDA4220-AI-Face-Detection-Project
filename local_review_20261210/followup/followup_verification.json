@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "new_runs": [
+    {
+      "task": "stargan",
+      "augmentation": "jpeg80",
+      "seed": 0,
+      "best_epoch": 12,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "augmentation": "jpeg80",
+      "seed": 1,
+      "best_epoch": 35,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "augmentation": "jpeg80",
+      "seed": 2,
+      "best_epoch": 12,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "augmentation": "original",
+      "seed": 0,
+      "best_epoch": 40,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "augmentation": "original",
+      "seed": 1,
+      "best_epoch": 88,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "augmentation": "original",
+      "seed": 2,
+      "best_epoch": 77,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "augmentation": "jpeg80",
+      "seed": 0,
+      "best_epoch": 88,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "augmentation": "jpeg80",
+      "seed": 1,
+      "best_epoch": 70,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "augmentation": "jpeg80",
+      "seed": 2,
+      "best_epoch": 73,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "augmentation": "original",
+      "seed": 0,
+      "best_epoch": 98,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "augmentation": "original",
+      "seed": 1,
+      "best_epoch": 99,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "augmentation": "original",
+      "seed": 2,
+      "best_epoch": 80,
+      "passed": true
+    }
+  ],
+  "calibration_rows": 2016,
+  "pilot_rows": 864,
+  "mixed3_baseline_metric_max_difference": 0.0,
+  "threshold_change_preserves_auc_ap": true
+}

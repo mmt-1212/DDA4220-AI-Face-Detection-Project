@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "training_runs": 12,
+  "checkpoints": 24,
+  "test_scores": 768000,
+  "recomputed_metrics": 1152
+}

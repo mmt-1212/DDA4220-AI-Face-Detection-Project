@@ -1,0 +1,16 @@
+{
+  "n_images": 720,
+  "independent_per_source": {
+    "train": 96,
+    "val": 48,
+    "test": 96
+  },
+  "probes": "L2-normalized frozen features; ridge regression with intercept, targets 0/1, alpha .1/1/10.",
+  "central_probe_alpha": 1.0,
+  "threshold": "Balanced known-source validation ACC maximum using existing tie rules.",
+  "reporting": "All 24 layers + mean + projected final are reported. Test-informed layer choices are exploratory.",
+  "matched": "Train, validate, test under each identical processing condition.",
+  "transfer": "Additionally original-trained alpha1 probes are tested on the other 3 paired conditions, retaining original cutoff.",
+  "peer": "Full-data pretrained multi_mlp/RINE heads, including original full-data validation cutoffs; no retraining.",
+  "limitations": "One group-reduced sample; limited identities; content and prior JPEG loss remain unmatched; no causal attribution to generator architecture."
+}

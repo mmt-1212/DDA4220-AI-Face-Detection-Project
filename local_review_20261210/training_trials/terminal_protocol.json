@@ -1,0 +1,25 @@
+{
+  "variants": [
+    "bce",
+    "label_smoothing",
+    "three_view_bce",
+    "consistency_1",
+    "consistency_5",
+    "smoothing_consistency",
+    "feature_mixup",
+    "dropout",
+    "weight_decay",
+    "last_layer_retrain",
+    "stay_positive"
+  ],
+  "checkpoint": "epoch100.pt for all candidates",
+  "new_training": false,
+  "aim": "Control for different validation-selected stopping epochs",
+  "thresholds": [
+    "original",
+    "validation_real_fpr_1pct",
+    "validation_real_fpr_5pct"
+  ],
+  "fit_test": false,
+  "primary_analysis": false
+}

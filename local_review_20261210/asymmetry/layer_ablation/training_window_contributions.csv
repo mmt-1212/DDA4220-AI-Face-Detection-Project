@@ -1,0 +1,10 @@
+source,window,contribution_to_all_mean_squared_norm
+imdb_wiki,early_01_11,0.5351377129554749
+imdb_wiki,middle_12_22,0.39460262656211853
+imdb_wiki,late_23_24,0.07025962322950363
+STARGAN,early_01_11,0.5044241547584534
+STARGAN,middle_12_22,0.4194771647453308
+STARGAN,late_23_24,0.07609870284795761
+taming_transformer_VQGAN,early_01_11,0.5191422700881958
+taming_transformer_VQGAN,middle_12_22,0.41119125485420227
+taming_transformer_VQGAN,late_23_24,0.06966643035411835

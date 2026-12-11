@@ -1,0 +1,63 @@
+{
+  "variants": {
+    "bce": {},
+    "label_smoothing": {
+      "smoothing": 0.1
+    },
+    "three_view_bce": {
+      "three_view": true
+    },
+    "consistency_1": {
+      "three_view": true,
+      "consistency": 1.0
+    },
+    "consistency_5": {
+      "three_view": true,
+      "consistency": 5.0
+    },
+    "smoothing_consistency": {
+      "three_view": true,
+      "consistency": 1.0,
+      "smoothing": 0.1
+    },
+    "feature_mixup": {
+      "mixup_alpha": 0.2
+    },
+    "dropout": {
+      "dropout": 0.3
+    },
+    "weight_decay": {
+      "weight_decay": 0.01
+    },
+    "last_layer_retrain": {
+      "last_layer": true
+    },
+    "stay_positive": {
+      "last_layer": true,
+      "positive": true
+    }
+  },
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "tasks": [
+    "stargan",
+    "vqgan"
+  ],
+  "epochs": 100,
+  "checkpoint": "validation ACC; ties lower FPR then earlier epoch",
+  "lr": 0.001,
+  "batch_size": 256,
+  "primary_threshold": "validation_real_fpr_1pct",
+  "other_thresholds": [
+    "original",
+    "validation_real_fpr_5pct"
+  ],
+  "feature_budget": "all-three-view variants use 3 views per batch; matched three_view_bce control included",
+  "phase_order": "train all candidates before test evaluation",
+  "interpretation": "Exploratory trials on historically inspected tests. Prespecified grid; do not select hyperparameters separately for each test direction.",
+  "stay_positive": "freeze trained baseline hidden layer, zero-initialize final weight and bias; constrain weight only; paired unconstrained final-layer retrain",
+  "augmentation": "original/jpeg80/resize50 historical verified cache; no new generator data"
+}

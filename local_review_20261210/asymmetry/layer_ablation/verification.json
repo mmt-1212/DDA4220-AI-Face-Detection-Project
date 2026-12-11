@@ -1,0 +1,217 @@
+{
+  "passed": true,
+  "training_runs": 36,
+  "checkpoints": 72,
+  "validation_scores": 324000,
+  "test_scores": 2304000,
+  "recomputed_metric_rows": 3456,
+  "single19_supplement": {
+    "passed": true,
+    "training_runs": 12,
+    "checkpoints": 24,
+    "test_scores": 768000,
+    "recomputed_metrics": 1152
+  },
+  "total_training_runs": 48,
+  "total_test_scores": 3072000,
+  "total_full_metric_rows": 4608,
+  "pilot_excluded_metric_rows": 4608,
+  "validation_real_budget_satisfied": true,
+  "caches": [
+    {
+      "split": "train",
+      "condition": "original",
+      "n": 6000,
+      "contract_sha256": "b618bf299b72d4f2d9494f6dffbb83fbce30424e2fef29a15728909d3679b502"
+    },
+    {
+      "split": "train",
+      "condition": "jpeg80",
+      "n": 6000,
+      "contract_sha256": "a51a99d102882f6860b3882b908b9980199cf33a61ff2d07adbe9b17733445d3"
+    },
+    {
+      "split": "train",
+      "condition": "resize50",
+      "n": 6000,
+      "contract_sha256": "e812ae76804ac25acdd10e95759753ab8dce0e931a1ca039c3e4d632f82fcd68"
+    },
+    {
+      "split": "val",
+      "condition": "original",
+      "n": 2000,
+      "contract_sha256": "5e463ccf914379055dd73328ff387f7a78b1d335afb1b77d0ceaa06136cfc893"
+    },
+    {
+      "split": "val",
+      "condition": "jpeg80",
+      "n": 2000,
+      "contract_sha256": "d6ec7799908ec917ca92d1ad039c480ace208738783e9e00859fec6a467f0d36"
+    },
+    {
+      "split": "val",
+      "condition": "resize50",
+      "n": 2000,
+      "contract_sha256": "2605efc1176b049ebc8577aa2056e902366050342b80e4127fe5c3775f44adad"
+    },
+    {
+      "split": "test",
+      "condition": "original",
+      "n": 4000,
+      "contract_sha256": "385cbb6132ec724525674bdfd2f765a9e19d03f56e627a54d0a48e52ab8675f1"
+    },
+    {
+      "split": "test",
+      "condition": "jpeg90",
+      "n": 4000,
+      "contract_sha256": "c11fe3f1c76c3c41e0b52da686e1935d771b91e40ca56b587561aac522e5565d"
+    },
+    {
+      "split": "test",
+      "condition": "jpeg80",
+      "n": 4000,
+      "contract_sha256": "f261a6c6f7ba732f7fa817a41f037dff343b3522f0a7f1ab0e7b63711b7fee0e"
+    },
+    {
+      "split": "test",
+      "condition": "jpeg70",
+      "n": 4000,
+      "contract_sha256": "3f907856a0b5772d1dc06628362da8b0e15158a4760b33a60a2b4a3d5e731d2e"
+    },
+    {
+      "split": "test",
+      "condition": "jpeg60",
+      "n": 4000,
+      "contract_sha256": "90bd3884e021ed9250f7577b3c8d98a455221820cd8fe06440c73e419373cbb2"
+    },
+    {
+      "split": "test",
+      "condition": "resize50",
+      "n": 4000,
+      "contract_sha256": "2c38301410a067deea3f9238797445b85f0e12c5a9e7b588f87d688c604019aa"
+    },
+    {
+      "split": "test",
+      "condition": "webp80",
+      "n": 4000,
+      "contract_sha256": "ba343c34c384cf538828809ab8fed974d6e4347d3315c9322dabb003833575c0"
+    },
+    {
+      "split": "test",
+      "condition": "resize50_jpeg70",
+      "n": 4000,
+      "contract_sha256": "1f182e52ce2b4602436bc3a459eb9c1505d68e40928de54619cb23cce288a78a"
+    }
+  ],
+  "source_sha256": {
+    "local_review_20261210/asymmetry/layer_ablation/protocol.json": "7e9945f8e3a5d0ae9b4e3ad0ae76e2fc2076e31c0811e12b82eb60578f034475",
+    "local_review_20261210/asymmetry/layer_ablation/run_ablation.py": "fcd8fa710e1b592bdd553327fa5335f94ad6b179e45fc7ad30b82780f7a6d73c",
+    "local_review_20261210/asymmetry/layer_ablation/run_single19.py": "dc3c87b55b29d259905870f843663430b6a35caffd4cd983eaed0ac99169e675",
+    "local_review_20261210/asymmetry/layer_ablation/single19/protocol.json": "00bec36812c4cea102da3605c195136193162cc61d1b2f9d849a184542be139b",
+    "local_review_20261210/source/face_detection/extract_features.py": "ebaf5d64d1c5d90e62ebd4b8845615536cb7cfa802d690e820727dbef97e3cbc",
+    "local_review_20261210/source/face_detection/clip_layers.py": "a324108614c47369d503d287f6f4f5fd2086df41d5cb7ae1fc1697b6584ece97",
+    "local_review_20261210/source/face_detection/common.py": "39a2a6ed03d499528c5f0fe68eb2d5d39562cbfc3739157cacc959cc3c127315",
+    "local_review_20261210/source/face_detection/models.py": "a43ac41c214aa4edc703bb6b3a4caf784adf1c244250530cad6f49c3a5a8a0dc"
+  },
+  "controls": {
+    "passed": true,
+    "baseline_replay": [
+      {
+        "task": "stargan",
+        "normalization": "raw",
+        "seed": 0,
+        "state_max_error": 0.0,
+        "selected_epoch": 5
+      },
+      {
+        "task": "stargan",
+        "normalization": "raw",
+        "seed": 1,
+        "state_max_error": 0.0,
+        "selected_epoch": 5
+      },
+      {
+        "task": "stargan",
+        "normalization": "raw",
+        "seed": 2,
+        "state_max_error": 0.0,
+        "selected_epoch": 5
+      },
+      {
+        "task": "stargan",
+        "normalization": "unit18",
+        "seed": 0,
+        "state_max_error": 0.0,
+        "selected_epoch": 5
+      },
+      {
+        "task": "stargan",
+        "normalization": "unit18",
+        "seed": 1,
+        "state_max_error": 0.0,
+        "selected_epoch": 5
+      },
+      {
+        "task": "stargan",
+        "normalization": "unit18",
+        "seed": 2,
+        "state_max_error": 0.0,
+        "selected_epoch": 5
+      },
+      {
+        "task": "vqgan",
+        "normalization": "raw",
+        "seed": 0,
+        "state_max_error": 0.0,
+        "selected_epoch": 73
+      },
+      {
+        "task": "vqgan",
+        "normalization": "raw",
+        "seed": 1,
+        "state_max_error": 0.0,
+        "selected_epoch": 45
+      },
+      {
+        "task": "vqgan",
+        "normalization": "raw",
+        "seed": 2,
+        "state_max_error": 0.0,
+        "selected_epoch": 66
+      },
+      {
+        "task": "vqgan",
+        "normalization": "unit18",
+        "seed": 0,
+        "state_max_error": 0.0,
+        "selected_epoch": 72
+      },
+      {
+        "task": "vqgan",
+        "normalization": "unit18",
+        "seed": 1,
+        "state_max_error": 0.0,
+        "selected_epoch": 67
+      },
+      {
+        "task": "vqgan",
+        "normalization": "unit18",
+        "seed": 2,
+        "state_max_error": 0.0,
+        "selected_epoch": 66
+      }
+    ],
+    "gpu_vs_cpu": {
+      "n_images": 9,
+      "n_layer_vectors": 216,
+      "minimum_per_layer_cosine": 0.9999997615814209,
+      "max_absolute_fp16_cache_difference": 0.00390625
+    },
+    "all_layer_pooling_equivalence": {
+      "original": "linear-project each layer, then average, ReLU, linear",
+      "candidate": "average raw layer vectors, linear-project, ReLU, linear",
+      "n_images": 9,
+      "max_logit_error": 9.5367431640625e-07
+    }
+  }
+}

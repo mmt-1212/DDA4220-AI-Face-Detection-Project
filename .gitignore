@@ -88,3 +88,19 @@ config.local.*
 !/results/multilayer_six_20261203/**/*.zip
 !/results/multilayer_six_20261203/**/*.csv
 !/results/multilayer_six_20261203/**/*.csv.gz
+
+# Share the reviewed 2026-12-10 supplementary reports and small result tables.
+!/local_review_20261210/**/*.csv
+!/local_review_20261210/**/figures/*.png
+/local_review_20261210/**/runs/
+/local_review_20261210/**/features/
+/local_review_20261210/**/features_multilayer/
+/local_review_20261210/**/pooled_features/
+/local_review_20261210/**/norm_trials/
+/local_review_20261210/**/jpeg_control_runs/
+/local_review_20261210/**/logs/
+/local_review_20261210/**/archive/
+/local_review_20261210/**/.matplotlib/
+/local_review_20261210/**/image_audit.csv
+/local_review_20261210/**/sample_manifest.csv
+/local_review_20261210/**/perceptual_duplicate_candidates.csv

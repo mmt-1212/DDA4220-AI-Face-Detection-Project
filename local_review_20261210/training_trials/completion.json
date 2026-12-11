@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "training_runs": 66,
+  "evaluated_checkpoints": 72,
+  "metric_rows": 1728,
+  "baseline_replay": [
+    {
+      "task": "stargan",
+      "seed": 0,
+      "old_epoch": 5,
+      "new_epoch": 5,
+      "state_max_difference": 0.0
+    },
+    {
+      "task": "stargan",
+      "seed": 1,
+      "old_epoch": 5,
+      "new_epoch": 5,
+      "state_max_difference": 0.0
+    },
+    {
+      "task": "stargan",
+      "seed": 2,
+      "old_epoch": 5,
+      "new_epoch": 5,
+      "state_max_difference": 0.0
+    },
+    {
+      "task": "vqgan",
+      "seed": 0,
+      "old_epoch": 73,
+      "new_epoch": 73,
+      "state_max_difference": 0.0
+    },
+    {
+      "task": "vqgan",
+      "seed": 1,
+      "old_epoch": 45,
+      "new_epoch": 45,
+      "state_max_difference": 0.0
+    },
+    {
+      "task": "vqgan",
+      "seed": 2,
+      "old_epoch": 66,
+      "new_epoch": 66,
+      "state_max_difference": 0.0
+    }
+  ],
+  "nonnegative_constraint_verified": true
+}

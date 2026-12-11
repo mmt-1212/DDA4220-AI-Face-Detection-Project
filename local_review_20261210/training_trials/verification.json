@@ -1,0 +1,407 @@
+{
+  "passed": true,
+  "training_runs_verified": 66,
+  "checkpoint_states_verified": 132,
+  "baseline_bitwise_replayed": 6,
+  "metric_rows": 3312,
+  "last_layer_freeze_and_positive_constraint_verified": true,
+  "primary_terminal_baseline_metrics_identical": true,
+  "runs": [
+    {
+      "task": "stargan",
+      "variant": "stay_positive",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "stay_positive",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "stay_positive",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "label_smoothing",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "label_smoothing",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "label_smoothing",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "consistency_1",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "consistency_1",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "consistency_1",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "three_view_bce",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "three_view_bce",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "three_view_bce",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "weight_decay",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "weight_decay",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "weight_decay",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "smoothing_consistency",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "smoothing_consistency",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "smoothing_consistency",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "bce",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "bce",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "bce",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "dropout",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "dropout",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "dropout",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "feature_mixup",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "feature_mixup",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "feature_mixup",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "last_layer_retrain",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "last_layer_retrain",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "last_layer_retrain",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "consistency_5",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "consistency_5",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "stargan",
+      "variant": "consistency_5",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "stay_positive",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "stay_positive",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "stay_positive",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "label_smoothing",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "label_smoothing",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "label_smoothing",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "consistency_1",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "consistency_1",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "consistency_1",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "three_view_bce",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "three_view_bce",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "three_view_bce",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "weight_decay",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "weight_decay",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "weight_decay",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "smoothing_consistency",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "smoothing_consistency",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "smoothing_consistency",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "bce",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "bce",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "bce",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "dropout",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "dropout",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "dropout",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "feature_mixup",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "feature_mixup",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "feature_mixup",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "last_layer_retrain",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "last_layer_retrain",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "last_layer_retrain",
+      "seed": 1,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "consistency_5",
+      "seed": 2,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "consistency_5",
+      "seed": 0,
+      "passed": true
+    },
+    {
+      "task": "vqgan",
+      "variant": "consistency_5",
+      "seed": 1,
+      "passed": true
+    }
+  ]
+}

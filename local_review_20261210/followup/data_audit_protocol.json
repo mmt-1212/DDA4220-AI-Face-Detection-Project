@@ -1,0 +1,10 @@
+{
+  "scope": "all 12000 main images, original encoded files",
+  "probes": [
+    "header_only",
+    "pixel_summary_only"
+  ],
+  "fit": "original training split only; choose cutoff on original validation balanced accuracy",
+  "interpretation": "Header probes diagnose source confounding; CLIP does not read headers. Pixel probes show a possible easy cue, not causal proof.",
+  "near_duplicate": "64bit perceptual hash, cross-split Hamming <=4; candidates only, no claim of identity or duplicate without inspection"
+}

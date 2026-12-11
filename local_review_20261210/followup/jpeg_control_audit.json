@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "new_training_runs": 12,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "train_selection_matches_main": true,
+  "feature_backbone_and_processing_verified": true,
+  "metrics_rows": 864,
+  "fit_test": false,
+  "heads": "Linear only; not a full twelve-configuration rerun"
+}

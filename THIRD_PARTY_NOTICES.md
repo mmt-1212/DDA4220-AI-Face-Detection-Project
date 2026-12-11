@@ -5,7 +5,7 @@
 - Project-specific preprocessing, cache checks, extraction and baseline training were consolidated from this group's `midterm/main` code. The plain MLP architecture was extracted from the group's later exploratory training code. The group's trained classification heads and completed six-group results are shared in the repository; experimental images, dataset manifests, cached features and third-party pretrained weights are excluded.
 - The TorchScript CLIP device/dtype patch in `face_detection/common.py` follows OpenAI CLIP's loader. OpenAI CLIP is MIT-licensed; its notice is retained below. No pretrained weights or tokenizer files are bundled.
 - UnivFD provides the research basis and the separately obtained reference head: https://github.com/WisconsinAIVision/UniversalFakeDetect . Its training dataset and weights are not redistributed here.
-- RINE is a planned method transfer: https://github.com/mever-team/rine . No RINE implementation is bundled in this initial code consolidation. Follow its license and retain attribution if its source is incorporated later.
+- RINE (Koutlis and Papadopoulos, ECCV 2024) is adapted from https://github.com/mever-team/rine under Apache-2.0. The supplementary experiments retain the teammate implementation in `local_review_20261210/source/` and upstream modules in `local_review_20261210/audit_fusion/official_rine/` for parity checks. The upstream license is retained in [RINE-Apache-2.0.txt](local_review_20261210/source/licenses/RINE-Apache-2.0.txt); attribution and modifications are described in `local_review_20261210/source/THIRD_PARTY_NOTICES.md` and report E1.
 
 ## OpenAI CLIP — MIT License
 

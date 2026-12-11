@@ -1,0 +1,19 @@
+{
+  "peer_commit": "fec6ab5cedd62e6018cbf7b8f09890d3a45378b0",
+  "rules": [
+    "original",
+    "validation_balanced_accuracy",
+    "validation_f1",
+    "validation_gap_lower_edge",
+    "validation_real_fpr_1pct",
+    "validation_real_fpr_5pct",
+    "default_logit_zero"
+  ],
+  "scope": "4 heads x 3 tasks x 3 original validation-selected checkpoints x 8 test conditions",
+  "fixed_weights": true,
+  "fixed_epochs": true,
+  "retrained": false,
+  "selection": "validation rules only; objective ties lower FPR then higher threshold; grouped-score midpoints",
+  "primary_comparison": "original versus validation_real_fpr_1pct; other rules diagnostic",
+  "notes": "Source-real empirical FPR budget, not test ROC TPR@fixed FPR. Historical test already inspected."
+}

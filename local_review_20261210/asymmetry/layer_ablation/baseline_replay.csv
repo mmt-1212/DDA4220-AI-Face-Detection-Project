@@ -1,0 +1,7 @@
+task,seed,state_max_error,old_epoch,new_epoch
+stargan,0,0.0,5,5
+stargan,1,0.0,5,5
+stargan,2,0.0,5,5
+vqgan,0,0.0,73,73
+vqgan,1,0.0,45,45
+vqgan,2,0.0,66,66

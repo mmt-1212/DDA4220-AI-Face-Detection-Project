@@ -1,6 +1,6 @@
 # DDA4220 AI Face Detection Project
 
-冻结CLIP的人脸真伪检测小组项目。研究计划见[期中后计划](期中后计划.md)，全部已归档实验入口见[results](results/README.md)。
+冻结CLIP的人脸真伪检测小组项目。研究计划见[期中后计划](期中后计划.md)，已归档实验入口见[results](results/README.md)，最新分析与后续任务见[12月10日补充实验汇总](local_review_20261210/README.md)。
 
 **阶段衔接：期中已在现有数据和八种模拟处理范围内得到较稳健的基线；期末进一步研究未见生成器泛化，同时保留八条件测试检查处理鲁棒性。**
 
@@ -19,8 +19,9 @@
 - [多层MLP／RINE报告与结果](results/multilayer_six_20261203/README.md)
 - [12月10日消融与轮次／阈值补充](results/multilayer_six_20261203/ablation_followup_20261210/README.md)
 - [早期轮次与阈值诊断](results/multilayer_six_20261203/checkpoint_review_20261207/README.md)
+- [本组补充实验：六份报告、选层结果与下一步计划](local_review_20261210/README.md)
 
-根目录`face_detection/`命令目前提供Linear／最终特征MLP接口。多层模型及补充消融的实际实现随归档中的代码ZIP和patch提供，复跑请使用对应代码包与说明。
+根目录`face_detection/`命令目前提供Linear／最终特征MLP接口。多层主实验实现保存在归档中的代码ZIP和patch；本组补充实验还保留了`local_review_20261210/source/`代码快照。复跑使用对应目录的代码与说明。
 
 ## 目录说明
 
@@ -34,7 +35,8 @@ results/
   multi_mlp/                  # 多层MLP结果索引
   RINE/                       # RINE结果索引
   multilayer_six_20261203/    # 队友多层主实验、权重、代码包和补充消融
-reports/                      # 可审核的实验报告
+local_review_20261210/         # 补充实验代码、六份报告、指标与必要配图
+reports/                      # 原六组实验报告
 期中后计划.md                  # 后续目标、分工与时间线
 数据划分说明.md                # 固定清单与单来源选图规则
 tests/                        # 不依赖正式数据的自动检查
@@ -98,7 +100,7 @@ python3 -m face_detection.train --head mlp --task both --data-root data/main --w
 ```
 
 - `--task both/stargan/vqgan`分别为双来源、仅StarGAN假图来源、仅VQGAN假图来源；单来源训练及验证都排除另一假图来源。
-- 默认`--augmentation mixed3`：每张图每个epoch等概率选择原图、JPEG80、宽高缩半之一；也支持仅`original/jpeg80/resize50`。本次18次训练全部使用mixed3，尚未做不同训练增强策略的对照。
+- 默认`--augmentation mixed3`：每张图每个epoch等概率选择原图、JPEG80、宽高缩半之一；也支持仅`original/jpeg80/resize50`。12月2日的18次训练全部使用mixed3；后续Linear增强对照见[补充报告E3](local_review_20261210/reports/03_数据来源与增强对照.md)。
 - 默认种子0／1／2、100 epochs、batch=256、AdamW、lr=0.001、weight decay=0.0001。普通MLP为768→256→ReLU→1，Linear和MLP均使用BCE损失。
 - 使用对应来源的三条件验证结果选择模型，再测试。两种模型的训练配置相同，没有分别开展超参数搜索。
 - 输出在指定根目录的`<任务>/<模型>/<增强>/seed<编号>/`，默认拒绝覆盖已有运行。
