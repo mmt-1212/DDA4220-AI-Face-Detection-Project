@@ -1,10 +1,21 @@
 # DDA4220 AI Face Detection Project
 
-冻结CLIP的人脸真伪检测小组项目。研究计划见[期中后计划](期中后计划.md)，已归档实验入口见[results](results/README.md)，最新分析与后续任务见[12月10日补充实验汇总](local_review_20261210/README.md)。
+本项目研究图像处理和生成器变化对 AI 人脸检测的影响。冻结 CLIP ViT-L/14，分别用最终特征和第 19 层特征训练 MLP，再用验证真人分数的中位数和四分位距标准化两路输出，等权平均后按验证真人 1% 误报预算判定。
 
-**阶段衔接：期中已在现有数据和八种模拟处理范围内得到较稳健的基线；期末进一步研究未见生成器泛化，同时保留八条件测试检查处理鲁棒性。**
+## 期末实验入口
 
-## 当前进度
+| 查看内容 | 文件 |
+|---|---|
+| 数据划分与评估协议 | [数据划分说明](数据划分说明.md) · [实验结果索引](results/README.md) |
+| 双路分数融合 | [评分代码](local_review_20261210/asymmetry/layer_ablation/external_faces/fusion.py) · [逐种子指标](local_review_20261210/asymmetry/layer_ablation/external_faces/fusion_metrics.csv) |
+| 跨生成器与图像处理 | [外部测试](results/external_generalization_20261215/README.md) · [选层与阈值分析](local_review_20261210/README.md) |
+| 训练与复算 | [基线运行说明](#安装与本地输入) · [组员复算说明](DDA4220_跨生成器泛化研究_20261213/05_复算/复算说明.md) |
+
+Fusion 分别用 StarGAN 或 VQGAN 训练，测试另一生成器、Palette 和 StyleGAN3。SD1.5 单独报告。主表仍需补齐 StyleGAN3 的 Fusion 结果和官方 RINE 直测。下方 RINE 为本组重训结果。
+
+融合脚本依赖本地期中清单、特征缓存和两路第 100 轮权重。已有 CSV 可直接阅读。下方命令适用于 Linear 和最终特征 MLP。
+
+## 基线实验归档
 
 | 版本 | 实现与训练状态 | 结果入口 |
 | --- | --- | --- |
@@ -30,6 +41,7 @@ face_detection/               # 共用的模型、处理、训练与评估代码
 scripts/                      # 六组批处理、独立核验、报告生成
 results/
   README.md                   # 按模型查看结果
+  external_generalization_20261215/  # 外部测试汇总
   basic_linear_mlp/           # 六组Linear／MLP对照实验，实际文件
     final_six_20261202/        # 本次分类头权重、配置、日志、指标和逐图预测；随仓库共享
   multi_mlp/                  # 多层MLP结果索引
@@ -37,7 +49,7 @@ results/
   multilayer_six_20261203/    # 队友多层主实验、权重、代码包和补充消融
 local_review_20261210/         # 补充实验代码、六份报告、指标与必要配图
 reports/                      # 原六组实验报告
-期中后计划.md                  # 后续目标、分工与时间线
+reports/plans/                # 历史计划与备选方案
 数据划分说明.md                # 固定清单与单来源选图规则
 tests/                        # 不依赖正式数据的自动检查
 THIRD_PARTY_NOTICES.md         # 代码来源与第三方许可证说明
@@ -150,4 +162,6 @@ python3 -m face_detection.evaluate --data-root data/external --weights-dir weigh
 
 RR原图、转发版和重新数字化版分别准备测试清单，通过来源图ID配对，避免把已处理版本再次当作原图加工。DFD是视频人脸伪造，RR包含一般场景，分别解释结果。若需要公开UnivFD分类头参照，可用`--published-head`代替`--checkpoint`，单独标明权重来源。
 
-多层MLP与[RINE](https://github.com/mever-team/rine)的18次主要训练及队友补充消融已归档；接下来统一比较口径、完成新增模型的外部测试并整理报告。归档状态以本页及[补充实验说明](results/multilayer_six_20261203/ablation_followup_20261210/README.md)为准，[期中后计划](期中后计划.md)保留原定方案与分工。
+## 历史计划
+
+[期中后计划](reports/plans/期中后计划.md) · [期末实验方案](reports/plans/期末实验方案.md)。两份文档保留当时的备选方案，完成情况见实验结果索引。

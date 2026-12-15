@@ -2,13 +2,14 @@
 
 | 实验目录 | 内容 | 状态 |
 | --- | --- | --- |
+| [双路分数融合](../local_review_20261210/asymmetry/layer_ablation/external_faces/fusion_metrics.csv) | Final、L19 与 Fusion 的逐种子指标 | StyleGAN3 融合待补 |
 | [basic_linear_mlp](basic_linear_mlp/README.md) | Linear与最终特征MLP六组对照，第1／2／5／6／9／10组 | 18次训练及八条件测试已完成 |
 | [multi_mlp](multi_mlp/README.md) | 多层特征MLP，第3／7／11组 | 9次训练及八条件测试已归档 |
 | [RINE](RINE/README.md) | 多层特征RINE，第4／8／12组 | 9次训练及八条件测试已归档 |
 | [多层实验归档](multilayer_six_20261203/README.md) | 六组多层主实验的实际结果包、训练代码与核验 | 已归档 |
 | [12月10日补充](multilayer_six_20261203/ablation_followup_20261210/README.md) | 基线同规则阈值、固定轮次、最后一层MLP、RINE融合／损失消融 | 已归档 |
 | [本组补充分析](../local_review_20261210/README.md) | 六份报告、阈值/评分融合/训练策略/CLIP选层对照与后续任务 | 代码、指标与必要配图已共享 |
-| [12 月 15 日跨生成器外测](external_generalization_20261215/README.md) | 邻层对照、外部八条件、独立真人池、StyleGAN3 盲测与质量校准 | 已完成 |
+| [12 月 15 日单路跨生成器外测](external_generalization_20261215/README.md) | 邻层对照、外部八条件、独立真人池、StyleGAN3 盲测与质量校准 | 已完成 |
 
 ```text
 results/
@@ -23,5 +24,5 @@ results/
 Linear与最终特征MLP是一套共同协议下的对照实验，合并保存在`basic_linear_mlp/final_six_20261202/`。多层MLP与RINE保留队友原有实验包结构，集中保存在`multilayer_six_20261203/`；两个模型目录只提供对应组的入口。结果包含分类头权重、配置、日志和指标；复跑多层模型使用归档中的代码ZIP或patch，根目录公共代码目前仍为Linear／最终特征MLP版本。原始图片、CLIP预训练权重和特征缓存由组内另行共享。
 
 - [六组训练报告](../reports/六组训练实验报告_20261202.md)
-- [期中后计划](../期中后计划.md)
+- [期中后计划](../reports/plans/期中后计划.md)
 - [运行方法](../README.md)
