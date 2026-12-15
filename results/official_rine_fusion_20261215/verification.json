@@ -1,0 +1,25 @@
+{
+  "base_commit": "536e139976d6a9d5a479754e8a39ce210dda101d",
+  "checkpoint": "mever-team/rine/ckpt/model_4class_trainable.pth",
+  "sha256": "6535ff6ecfa88d33c081e561c2cb2dcb594a1006b050eddb72a72ce005ed2ca1",
+  "official_model_check": {
+    "views": [
+      "original",
+      "jpeg60",
+      "resize50"
+    ],
+    "first_test_rows_per_view": 12,
+    "max_absolute_logit_error": 0
+  },
+  "fusion_replay": {
+    "rows": 48,
+    "max_absolute_tpr_error": 0,
+    "max_absolute_fpr_error": 0
+  },
+  "stylegan3": {
+    "zenodo": 18177207,
+    "selection": "First 500 lexicographically sorted 256/*.png paths",
+    "matched_to_group_lock": false,
+    "overlap": "unknown"
+  }
+}
