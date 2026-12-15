@@ -104,3 +104,6 @@ config.local.*
 /local_review_20261210/**/image_audit.csv
 /local_review_20261210/**/sample_manifest.csv
 /local_review_20261210/**/perceptual_duplicate_candidates.csv
+
+# Share the reviewed external generalization summary tables.
+!/results/external_generalization_20261215/*.csv

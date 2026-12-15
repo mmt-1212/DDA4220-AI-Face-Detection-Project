@@ -8,6 +8,7 @@
 | [多层实验归档](multilayer_six_20261203/README.md) | 六组多层主实验的实际结果包、训练代码与核验 | 已归档 |
 | [12月10日补充](multilayer_six_20261203/ablation_followup_20261210/README.md) | 基线同规则阈值、固定轮次、最后一层MLP、RINE融合／损失消融 | 已归档 |
 | [本组补充分析](../local_review_20261210/README.md) | 六份报告、阈值/评分融合/训练策略/CLIP选层对照与后续任务 | 代码、指标与必要配图已共享 |
+| [12 月 15 日跨生成器外测](external_generalization_20261215/README.md) | 邻层对照、外部八条件、独立真人池、StyleGAN3 盲测与质量校准 | 已完成 |
 
 ```text
 results/
