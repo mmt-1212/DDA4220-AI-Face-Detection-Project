@@ -1,0 +1,10 @@
+{
+  "test_score_rows": 576000,
+  "test_groups": 192,
+  "threshold_metric_rows": 624,
+  "matched_previous_metric_rows": 96,
+  "validation_budget_checked": true,
+  "heads": 48,
+  "new_heads": 30,
+  "internal_scores_sha256": "7e60b9967249d929fe34c9d92459b786cba3843ae8dedcded70cc4e616054a50"
+}

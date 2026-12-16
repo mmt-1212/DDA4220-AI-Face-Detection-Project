@@ -110,3 +110,6 @@ config.local.*
 
 # Share the aggregate results and thresholds for the December 16 follow-up.
 !/results/planned_experiments_20261216/*.csv
+
+# Aggregate metrics for the final report (no individual images, scores or weights).
+!/results/final_evidence_20261216/*.csv
