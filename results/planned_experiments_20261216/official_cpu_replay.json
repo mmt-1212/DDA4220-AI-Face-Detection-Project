@@ -1,0 +1,20 @@
+{
+  "rows": [
+    {
+      "condition": "original",
+      "n": 6,
+      "max_abs_delta": 0.0001068115234375
+    },
+    {
+      "condition": "jpeg60",
+      "n": 6,
+      "max_abs_delta": 8.58306884765625e-05
+    },
+    {
+      "condition": "resize50",
+      "n": 6,
+      "max_abs_delta": 3.4332275390625e-05
+    }
+  ],
+  "checkpoint_sha256": "6535ff6ecfa88d33c081e561c2cb2dcb594a1006b050eddb72a72ce005ed2ca1"
+}

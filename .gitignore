@@ -107,3 +107,6 @@ config.local.*
 
 # Share the reviewed external generalization summary tables.
 !/results/external_generalization_20261215/*.csv
+
+# Share the aggregate results and thresholds for the December 16 follow-up.
+!/results/planned_experiments_20261216/*.csv

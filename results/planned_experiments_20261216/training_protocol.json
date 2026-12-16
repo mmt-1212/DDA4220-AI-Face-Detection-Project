@@ -1,0 +1,47 @@
+{
+  "selection_seed": 20261201,
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "frozen_clip_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "input": "L19 ln_2 CLS, L2 norm times 18",
+  "hyperparameters": {
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "epochs": 100
+  },
+  "arms": [
+    [
+      "stargan",
+      "mixed3"
+    ],
+    [
+      "vqgan",
+      "mixed3"
+    ],
+    [
+      "joint",
+      "mixed3"
+    ],
+    [
+      "stargan",
+      "original"
+    ],
+    [
+      "vqgan",
+      "original"
+    ]
+  ],
+  "checkpoint_selection": "fixed_epoch100",
+  "feature_manifest": {
+    "train/original": "fc15b8eaa63c53eb176c58056e97b157fb3bd77103cd616e0a094cdc33fedefb",
+    "train/jpeg80": "2f62c44a28cf974d73c0e0a2a6dc3ca3007f33ab9bc07f6a38d9bcf14ab89cd9",
+    "train/resize50": "15afa80d2d0b6dc6916938d9fb4a9e980f2fe8196bb342014f77c6ef7d5540d2",
+    "val/original": "b1fe930090d2c83067632886f8039a4261948c9b44a26ba217e28980fc0fffff",
+    "val/jpeg80": "2d12f80f6071007b6b450c889a773e417cb326b4395a1a8dc89b9c49242c6a8a",
+    "val/resize50": "36a95349d06713b1715aeb2b0e20bb16e008349bc1526c689b6eda97465ab620"
+  }
+}
