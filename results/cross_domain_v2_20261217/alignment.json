@@ -1,0 +1,55 @@
+{
+  "status": "passed",
+  "matched_test_ids_by_source": {
+    "imdb": 2000,
+    "ffhq": 500,
+    "celeba": 1000,
+    "sd15": 500,
+    "palette": 500
+  },
+  "same_real_files_in_training_order": 1500,
+  "shared_components": {
+    "data/real_faces_v2_20261217/probe16.py": "1fa93c1fde6c9b0f6238a35dba81b62e6bb1562cdfcd5f596bf32150c5051812",
+    "tmp/ablation_rerun/face_detection/clip_layers.py": "a324108614c47369d503d287f6f4f5fd2086df41d5cb7ae1fc1697b6584ece97",
+    "tmp/ablation_rerun/face_detection/common.py": "39a2a6ed03d499528c5f0fe68eb2d5d39562cbfc3739157cacc959cc3c127315",
+    "tmp/ablation_rerun/face_detection/models.py": "a43ac41c214aa4edc703bb6b3a4caf784adf1c244250530cad6f49c3a5a8a0dc",
+    "tmp/ablation_rerun/face_detection/tasks.py": "293849c4016d2e22cf91e26ba8dd7a3e118c1f97f394f90de12d0c986f17399f",
+    "tmp/ablation_rerun/face_detection/train.py": "68cfe4ed20235a9bc3d8342f457715f434c8e14ebc70af9f833e3db7a8d492b2",
+    "tmp/ablation_rerun/run_controls.py": "5ec4bf1bbab6f5f3f7a26b46f5335bdda07ea3bdb581c443d3310660660a7111",
+    "tmp/ablation_rerun/run_paths.py": "c62b50caaf2330a5c0b500bf35b45e86c370ff475f2475701d28e0ac77aff4cb"
+  },
+  "same_protocol": {
+    "version": "E0-E3 common protocol v2 (2026-12-17)",
+    "manifest_sha256": "7d88da26a2b3c4acc753a7f4534044d19171b367a39834abf6390e7b456ac24b",
+    "clip_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+    "training_selection_seed": 20261201,
+    "training_seeds": [
+      0,
+      1,
+      2
+    ],
+    "test_views": [
+      "O",
+      "U"
+    ],
+    "processing": {
+      "O": "Original decoded RGB",
+      "U": "Pillow ImageOps.fit 192x192, centered, BICUBIC, JPEG quality=90 subsampling=2, decode RGB; applied before mixed3 and CLIP input transform"
+    },
+    "architecture": "Frozen ViT-L/14, final 768D raw, block 19 ln_2 CLS 1024D L2 x 18, separate MLPs (256 ReLU), median/IQR normalized logits averaged equally for fusion",
+    "loss": "BCEWithLogits",
+    "optimizer": "AdamW",
+    "training_parameters": {
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "batch_size": 256,
+      "epochs": 100
+    },
+    "augment": "mixed3, a uniform per-sample view per epoch",
+    "threshold": "For each arm, seed and head, use the next float above the largest 11th-highest IMDB real validation score across O views, predict fake at >= threshold."
+  },
+  "main_files": {
+    "stargan": "6fd000193770c15f1ab1ee665d53a7b2292de42e64df9f5d6360c506e1d2f7d2",
+    "vqgan": "c92c1485724fc5925c1c229953030144ef201e123e09802060bb2576d64d8d48"
+  }
+}

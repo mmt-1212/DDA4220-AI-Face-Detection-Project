@@ -1,0 +1,156 @@
+{
+  "stargan": {
+    "direction": "stargan",
+    "training_generator": "StarGAN",
+    "withheld_internal": "VQGAN",
+    "primary_test_counts": {
+      "imdb": 2000,
+      "ffhq": 500,
+      "celeba": 1000,
+      "vqgan": 1000,
+      "sd15": 500
+    },
+    "training_counts": {
+      "E0": {
+        "imdb": 1500,
+        "stargan": 1500
+      },
+      "E1": {
+        "imdb": 1500,
+        "stargan": 1500
+      },
+      "E2": {
+        "ffhq": 750,
+        "imdb": 750,
+        "stargan": 1500
+      },
+      "E3": {
+        "ffhq": 750,
+        "imdb": 750,
+        "stargan": 1500
+      }
+    },
+    "versions": {
+      "python": "3.12.14",
+      "torch": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "numpy": "2.5.4",
+      "Pillow": "11.3.0",
+      "jpeg": "8.0",
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "cuda": "12.8"
+    },
+    "verification": {
+      "heads": 24,
+      "new_heads": 18,
+      "reused_heads": 6,
+      "calibrations": 36,
+      "validation_max_fp_per_1000": 10,
+      "feature_views": 20000,
+      "new_feature_views": 5500,
+      "shared_views": 14500,
+      "baseline_comparisons": 18,
+      "baseline_changed_decisions": 0,
+      "shared_sample_count": 16,
+      "local_probe_max_error": 0.0,
+      "previous_FFHQ_overlap": 0,
+      "primary": {
+        "scores": 360000,
+        "unique_images": 5000,
+        "source_pairs": 432,
+        "max_error": 1.1102230246251565e-16
+      },
+      "optional_palette": {
+        "scores": 36000,
+        "unique_images": 500,
+        "source_pairs": 216,
+        "max_error": 1.1102230246251565e-16
+      },
+      "status": "passed"
+    },
+    "checksums_original_files": {
+      "metrics.csv": "6fd000193770c15f1ab1ee665d53a7b2292de42e64df9f5d6360c506e1d2f7d2",
+      "optional_palette/metrics.csv": "de1bc663f2b96d8e22cb9972c7bdb3ba0b98a7bc200c8f4456e50aad97ca6849",
+      "calibration.csv": "d8aacfaa2d5b9528de6ecb03e40563062a31e7bcae2cd67b1dc0339679cccdea",
+      "heads.csv": "5888ec398bdc58d3a3793af205474b19106d7ef807fc12728db7108f654a0595",
+      "scores.csv.gz": "3ff347cc6c477a546689a4aae0b169a2e8835f60f0183b562ea4a277c72fdd29",
+      "optional_palette/scores.csv.gz": "8b090f1847cf2558a84b27208af573b217e234fc708284ac11453716c4416bb9"
+    }
+  },
+  "vqgan": {
+    "direction": "vqgan",
+    "training_generator": "VQGAN",
+    "withheld_internal": "StarGAN",
+    "primary_test_counts": {
+      "imdb": 2000,
+      "ffhq": 500,
+      "celeba": 1000,
+      "stargan": 1000,
+      "sd15": 500
+    },
+    "training_counts": {
+      "E0": {
+        "vqgan": 1500,
+        "imdb": 1500
+      },
+      "E1": {
+        "vqgan": 1500,
+        "imdb": 1500
+      },
+      "E2": {
+        "vqgan": 1500,
+        "ffhq": 750,
+        "imdb": 750
+      },
+      "E3": {
+        "vqgan": 1500,
+        "ffhq": 750,
+        "imdb": 750
+      }
+    },
+    "versions": {
+      "python": "3.12.14",
+      "torch": "2.8.0+cu128",
+      "torchvision": "0.23.0+cu128",
+      "numpy": "2.5.4",
+      "Pillow": "11.3.0",
+      "jpeg": "8.0",
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "cuda": "12.8"
+    },
+    "verification": {
+      "heads": 24,
+      "new_heads": 18,
+      "reused_heads": 6,
+      "calibrations": 36,
+      "validation_max_fp_per_1000": 10,
+      "new_feature_views": 20000,
+      "baseline_comparisons": 18,
+      "baseline_changed_decisions": 0,
+      "shared_sample_count": 16,
+      "local_probe_max_error": 0.0,
+      "previous_FFHQ_overlap": 0,
+      "primary": {
+        "scores": 360000,
+        "unique_images": 5000,
+        "source_pairs": 432,
+        "max_error": 1.1102230246251565e-16
+      },
+      "optional_palette": {
+        "scores": 36000,
+        "unique_images": 500,
+        "source_pairs": 216,
+        "max_error": 1.1102230246251565e-16
+      },
+      "status": "passed"
+    },
+    "checksums_original_files": {
+      "metrics.csv": "c92c1485724fc5925c1c229953030144ef201e123e09802060bb2576d64d8d48",
+      "optional_palette/metrics.csv": "8e99da28f307f507030dec9e4e0347f0558fc607508640ec3cefe3601326418a",
+      "calibration.csv": "755a9b7d05114a0105b9279ef5934ad5845c7f335f5c705996dc3bb62cd93a25",
+      "heads.csv": "47aba4466f6926870aac58f20ac35a97d74d3ce1a6070562c422d89697aa7491",
+      "scores.csv.gz": "c7cf838080656591c78ab9cfabbbe5fa3f605074e7558535379e1e9141f96513",
+      "optional_palette/scores.csv.gz": "14ccde778c75add34887f2dbef0c70ac1f6a9540fdacadb5f9d5309daede1962"
+    }
+  }
+}

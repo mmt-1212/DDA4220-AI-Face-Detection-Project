@@ -2,6 +2,7 @@
 
 | 实验目录 | 内容 | 状态 |
 | --- | --- | --- |
+| [12 月 17 日双向跨库实验 v2](cross_domain_v2_20261217/README.md) | A、B 组 E0–E3 的真人来源与训练处理对照，含 Fusion、单路与 Palette 补测 | 两个方向、三个种子均完成 |
 | [期末报告补充与复算](final_evidence_20261216/README.md) | Fusion 四种增强、五组消融、阈值对照和附录 A1–A4 | 新增 30 个分类头，逐图复核完成 |
 | [双路分数融合](../local_review_20261210/asymmetry/layer_ablation/external_faces/fusion_metrics.csv) | Final、L19 与 Fusion 的逐种子指标 | [StyleGAN3 同批结果已补](planned_experiments_20261216/README.md#同批-fusion) |
 | [basic_linear_mlp](basic_linear_mlp/README.md) | Linear与最终特征MLP六组对照，第1／2／5／6／9／10组 | 18次训练及八条件测试已完成 |
