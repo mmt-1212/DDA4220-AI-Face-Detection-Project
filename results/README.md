@@ -1,5 +1,7 @@
 # 项目实验结果
 
+[期末汇报 PPT（四章节版）](../reports/final_presentation_20261217/README.md)
+
 | 实验目录 | 内容 | 状态 |
 | --- | --- | --- |
 | [12 月 17 日双向跨库实验 v2](cross_domain_v2_20261217/README.md) | A、B 组 E0–E3 的真人来源与训练处理对照，含 Fusion、单路与 Palette 补测 | 两个方向、三个种子均完成 · [缓存、分数与 E3 复现](cross_domain_v2_20261217/replay/README.md) |
