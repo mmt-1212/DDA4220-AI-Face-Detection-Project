@@ -1,0 +1,4 @@
+# Preserve the exact source snapshot and numerical payloads.
+source/** -text
+*.pt -text
+*.npz -text

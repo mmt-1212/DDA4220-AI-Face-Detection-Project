@@ -1,0 +1,128 @@
+{
+  "version": "E0-E3 common protocol v2 (2026-12-17)",
+  "manifest_sha256": "7d88da26a2b3c4acc753a7f4534044d19171b367a39834abf6390e7b456ac24b",
+  "clip_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "training_selection_seed": 20261201,
+  "training_seeds": [
+    0,
+    1,
+    2
+  ],
+  "test_views": [
+    "O",
+    "U"
+  ],
+  "processing": {
+    "O": "Original decoded RGB",
+    "U": "Pillow ImageOps.fit 192x192, centered, BICUBIC, JPEG quality=90 subsampling=2, decode RGB; applied before mixed3 and CLIP input transform"
+  },
+  "architecture": "Frozen ViT-L/14, final 768D raw, block 19 ln_2 CLS 1024D L2 x 18, separate MLPs (256 ReLU), median/IQR normalized logits averaged equally for fusion",
+  "loss": "BCEWithLogits",
+  "optimizer": "AdamW",
+  "training_parameters": {
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 256,
+    "epochs": 100
+  },
+  "augment": "mixed3, a uniform per-sample view per epoch",
+  "threshold": "For each arm, seed and head, use the next float above the largest 11th-highest IMDB real validation score across O views, predict fake at >= threshold.",
+  "versions": {
+    "python": "3.12.14",
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "numpy": "2.5.4",
+    "Pillow": "11.3.0",
+    "jpeg": "8.0",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cuda": "12.8"
+  },
+  "scikit_learn": "1.7.2",
+  "source_sha256": {
+    "data/real_faces_v2_20261217/probe16.py": "1fa93c1fde6c9b0f6238a35dba81b62e6bb1562cdfcd5f596bf32150c5051812",
+    "handoff/stargan/core.py": "b559880fc4bd32bb783d5ddedad01d930d50c2003efbcf563b163356cc4e95bc",
+    "handoff/stargan/extract.py": "2b88fbe7cd30ec0269d44391e1c5a65fd59cb6e52fa9eabcb6b332cf5f6a28d4",
+    "handoff/stargan/fit.py": "81417fca784772942d355b63c5956effd76ea02dc2c17c4da6a9977cc508125f",
+    "handoff/stargan/palette.py": "871e1bce7799e93e04eead0a8b02767b878df54b0ddc476bb16c747781a19056",
+    "handoff/stargan/score.py": "cd0572be0b7b614677992a002188a5a7c3d50f84a482fb999995f26dabb6db3c",
+    "tmp/ablation_rerun/face_detection/clip_layers.py": "a324108614c47369d503d287f6f4f5fd2086df41d5cb7ae1fc1697b6584ece97",
+    "tmp/ablation_rerun/face_detection/common.py": "39a2a6ed03d499528c5f0fe68eb2d5d39562cbfc3739157cacc959cc3c127315",
+    "tmp/ablation_rerun/face_detection/models.py": "a43ac41c214aa4edc703bb6b3a4caf784adf1c244250530cad6f49c3a5a8a0dc",
+    "tmp/ablation_rerun/face_detection/tasks.py": "293849c4016d2e22cf91e26ba8dd7a3e118c1f97f394f90de12d0c986f17399f",
+    "tmp/ablation_rerun/face_detection/train.py": "68cfe4ed20235a9bc3d8342f457715f434c8e14ebc70af9f833e3db7a8d492b2",
+    "tmp/ablation_rerun/run_controls.py": "5ec4bf1bbab6f5f3f7a26b46f5335bdda07ea3bdb581c443d3310660660a7111",
+    "tmp/ablation_rerun/run_paths.py": "c62b50caaf2330a5c0b500bf35b45e86c370ff475f2475701d28e0ac77aff4cb",
+    "handoff/vqgan/core.py": "ec712aa5cff9d408ba38322aa2371f16b315f955673fbaac7839681b11c13a80",
+    "handoff/vqgan/extract.py": "8f213a9df077205d4e323c36040b56e36f02e36d95a95191fe5b8b7333002b89",
+    "handoff/vqgan/fit.py": "819bc61da06148efc782af3c2e65ae49406a1d0d666695a2e236b642a59d878b",
+    "handoff/vqgan/palette.py": "733bec4104a7b5a08198e09154e8dfb6c8b4108d58b2348a8955ad8fbc39c672",
+    "handoff/vqgan/score.py": "a916db96d012e01f9b72eb5c76fda2319e2d62a1a0d94cf9efff06201a77c003",
+    "tmp/ablation_rerun/face_detection/metrics.py": "3aac24b3651e41117f26c5a78fdedd9ac16d3c0b6bf53809146fead0d9538da2",
+    "tmp/ablation_rerun/face_detection/__init__.py": "429dcbef0153a8fa777a29ff5e631d90684e1fa35e1fa159344b2f919ab8f683"
+  },
+  "threads": 4,
+  "conditions": [
+    "original",
+    "jpeg80",
+    "resize50"
+  ],
+  "heads": [
+    "final_raw",
+    "layer19"
+  ],
+  "source_dataset_versions": [
+    {
+      "source": "celeba",
+      "repo": "eurecom-ds/celeba",
+      "revision": "e9092e921951927418a9e8f87822020206b292ce",
+      "filename": "test-00000-of-00001.parquet",
+      "sha256": "8ede8774f071f19febd13b18498226fe772a29f51fd99491dd55fd7bbef50a25",
+      "size": 137843587
+    },
+    {
+      "source": "ffhq",
+      "repo": "bitmind/ffhq",
+      "revision": "7910b968c383f6237fb4103a53383da27b15a96b",
+      "filename": "train-00000-of-00190.parquet",
+      "sha256": "369b70822a7493d59b47cb8e7dd2cdeaba454a7cf42463a16ec5ba4ddd1cdd99",
+      "size": 500055827
+    },
+    {
+      "source": "ffhq",
+      "repo": "bitmind/ffhq",
+      "revision": "7910b968c383f6237fb4103a53383da27b15a96b",
+      "filename": "train-00001-of-00190.parquet",
+      "sha256": "ea5c9c552510c369793069840f5692896d23aca996b50ae58df60cf687543296",
+      "size": 497233068
+    },
+    {
+      "source": "ffhq",
+      "repo": "bitmind/ffhq",
+      "revision": "7910b968c383f6237fb4103a53383da27b15a96b",
+      "filename": "train-00002-of-00190.parquet",
+      "sha256": "8a1578ea2d6e3cb83c5231f8bf8c7f3effdf4ccc2b7cab3e301e510563870960",
+      "size": 502439282
+    },
+    {
+      "source": "ffhq",
+      "repo": "bitmind/ffhq",
+      "revision": "7910b968c383f6237fb4103a53383da27b15a96b",
+      "filename": "train-00003-of-00190.parquet",
+      "sha256": "e0ad7c3cc464a6a866c895edc17bb7aa1b9018ba535631efc08339f7cd3ab517",
+      "size": 500653534
+    },
+    {
+      "source": "ffhq",
+      "repo": "bitmind/ffhq",
+      "revision": "7910b968c383f6237fb4103a53383da27b15a96b",
+      "filename": "train-00004-of-00190.parquet",
+      "sha256": "b6c5a34cdb0f908abbb31e1bbcf5e28a49e4b9faeee076357819363c94d86448",
+      "size": 503640183
+    }
+  ],
+  "train_unique": 4500,
+  "val_unique": 2000,
+  "test_unique_with_palette": 6500,
+  "excluded_historical_ffhq": 100,
+  "validation_fakes": "Supplemental forward passes only. Never used for calibration or model selection."
+}

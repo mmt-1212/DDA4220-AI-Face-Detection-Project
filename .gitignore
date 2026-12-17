@@ -131,3 +131,6 @@ config.local.*
 !/results/cross_domain_v2_20261217/paired_intervals_pp.csv
 !/results/cross_domain_v2_20261217/summary_pct.csv
 !/results/cross_domain_v2_20261217/training_heads.csv
+
+# Deliberately shared E3 cache, logits and checkpoints. Keep other run outputs ignored.
+!/results/cross_domain_v2_20261217/replay/

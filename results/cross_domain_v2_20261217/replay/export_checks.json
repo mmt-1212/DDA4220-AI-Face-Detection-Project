@@ -1,0 +1,26 @@
+{
+  "stargan": {
+    "val_real_logit_max_error": 0.0,
+    "test_logit_max_error": 0.0,
+    "calibrations_matched": 36,
+    "val_real_branch_logits": 72000,
+    "val_fake_branch_logits_added": 36000,
+    "test_branch_logits_including_palette": 264000,
+    "archived_test_values_including_fusion": 396000,
+    "E3_refitted_heads": 6,
+    "E3_max_abs_parameter_difference": 0.0,
+    "E3_replayed_val_and_test_max_abs_logit_difference": 0.0
+  },
+  "vqgan": {
+    "val_real_logit_max_error": 0.0,
+    "test_logit_max_error": 0.0,
+    "calibrations_matched": 36,
+    "val_real_branch_logits": 72000,
+    "val_fake_branch_logits_added": 36000,
+    "test_branch_logits_including_palette": 264000,
+    "archived_test_values_including_fusion": 396000,
+    "E3_refitted_heads": 6,
+    "E3_max_abs_parameter_difference": 0.0,
+    "E3_replayed_val_and_test_max_abs_logit_difference": 0.0
+  }
+}

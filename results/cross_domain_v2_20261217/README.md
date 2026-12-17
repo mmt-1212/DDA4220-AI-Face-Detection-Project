@@ -8,6 +8,8 @@ E0 用 IMDB 真人和原图训练。E1 在三视图增强前加入统一处理�
 
 主表和单路对照均为种子 0、1、2 的均值。误报率 FPR 越低越好，检出率 TPR 和 AUC 越高越好。本页 AUC 的真人一侧固定为 CelebA。阈值按同一套 IMDB 真人验证规则独立计算并冻结，验证误报预算为 1%。FFHQ 是 E2 和 E3 的同库留出样本。
 
+[下载与复现 E3](replay/README.md) · [两路训练、验证及测试特征](replay/features/) · [E0–E3 逐图分数](replay/scores/) · [FFHQ 与 CelebA 划分](replay/indices/ffhq_celeba.csv) · [E3 权重](replay/weights/)
+
 ## 实验设置
 
 每组固定 1,500 张本方向生成器假图和 1,500 张真人。混合组保留 750 张 IMDB，另 750 张换为 FFHQ。旧实验用过的 100 张 FFHQ 已排除。固定 CLIP ViT-L/14，Final 投影和第 19 层分支各训练一个 256 单元的 MLP，固定 100 轮。两方向共复用 12 个 E0 分类头，新增 36 个。各分支用同一批 1,000 张 IMDB 验证真人在 O 的原图、JPEG 80、缩半三种视图上的中位数和四分位距标准化，Fusion 等权平均。每个输出取三个视图中第 11 高分的最大值，向正无穷移一个浮点单位作为门槛。分数大于或等于门槛判假，O、U 及各测试库共用该门槛。
@@ -134,6 +136,6 @@ U 测试中，E3 相对 E0 的 CelebA 误报变化为 A 组 +0.27、B 组 +16.40
 - [主实验](metrics.csv) 含 864 行，覆盖两个方向、四组、三个种子、三种输出、两种测试处理和六个来源对。[Palette 补测](optional_palette_metrics.csv) 另列 432 行，500 张 Palette 与主实验共用真人分数。[Palette 汇总](optional_palette_summary_pct.csv) 单独报告。指定 FLUX.1 Dev、FLUX.1 Pro 和 SDXL 原图缺失。
 - 两份逐种子表中的率为 0 至 1 的比例。[全部汇总](summary_pct.csv)、[Fusion 主表](fusion_main_pct.csv)、[E0 与 E3 分支比较](head_comparison_pct.csv) 和 [按来源统计](by_source_pct.csv) 以百分数表示。相同来源在不同配对中重复出现，计数不能直接相加。
 - [配对差值](contrasts_pp.csv) 和 [Fusion 配对区间](paired_intervals_pp.csv) 以百分点表示。95% 区间按可用身份组或原图进行 5,000 次配对重采样，固定本轮训练及校准，未校正多重比较。[分数分布](fusion_score_ranges.csv) 中的 margin 为分数减门槛。
-- [训练记录](training_heads.csv)、[一致性核对](alignment.json) 和 [验证记录](verification.json) 记录两组共同配置及本地源文件哈希。[E0 回放](E0_replay.csv) 对照本机历史归档。两个方向的主实验各 360,000 条预测，Palette 各增加 36,000 条，均已在本地逐图复算。仓库公开统计结果，原图、身份清单、逐图预测、特征缓存及权重保留在组内。
+- [训练记录](training_heads.csv)、[一致性核对](alignment.json) 和 [验证记录](verification.json) 记录两组共同配置及本地源文件哈希。[E0 回放](E0_replay.csv) 对照本机历史归档。两个方向的主实验各 360,000 条预测，Palette 各增加 36,000 条，均已在本地逐图复算。[数据交接目录](replay/README.md) 提供两路特征、逐图分数、划分清单和 E3 权重。人脸原图、身份分组和 CLIP 骨干未上传。补算的验证假图未参与校准。
 - [队友先前的 E0 试跑](https://github.com/mmt-1212/DDA4220-AI-Face-Detection-Project/blob/1489cf0c691a81e1f1c3e4743a70ef9c802c913b/StarGAN_E0_original_metrics.csv) 只用于 [18 行独立对照](E0_pilot_comparison.csv)。Fusion 和 Layer 19 的 TP、FP 均一致。Final 种子 1 的 IMDB 误报由 15 变为 14，VQGAN 检出由 424 变为 422，SD1.5 检出由 223 变为 222。18 行 AUC 最大绝对差为 0.0166 个百分点。原因尚未确认，主表只用本次 v2 数据。
-- 在本目录运行 Python 3.10 以上的 `python verify_results.py`，可从逐种子表核验样本数、误报与检出计数、固定门槛、汇总表和配对差值。AUC 的逐图复算和区间重采样依赖组内数据。已安装 pandas 和 Matplotlib 时，运行 `python plot_interactions.py` 可重画 [原图](interactions_O.svg) 与 [统一处理](interactions_U.svg) 交互图。
+- 在本目录运行 Python 3.10 以上的 `python verify_results.py`，可从逐种子表核验样本数、误报与检出计数、固定门槛、汇总表和配对差值。可运行 `python replay/verify_scores.py` 从逐图分数重算 AUC。区间重采样依赖组内身份分组。已安装 pandas 和 Matplotlib 时，运行 `python plot_interactions.py` 可重画 [原图](interactions_O.svg) 与 [统一处理](interactions_U.svg) 交互图。

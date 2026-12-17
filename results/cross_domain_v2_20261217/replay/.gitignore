@@ -1,0 +1,4 @@
+!features/*.npz
+!indices/*.csv
+!scores/*.npz
+!weights/*_E3_*_epoch100.pt
