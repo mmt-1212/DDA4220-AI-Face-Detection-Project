@@ -1,0 +1,57 @@
+{
+  "protocol": "E3 normalized base, original / jpeg80 / resize50 mixed3 views",
+  "base_preprocessing": "Pillow ImageOps.fit 192x192, centered, BICUBIC, JPEG quality=90 subsampling=2, decode RGB; applied before mixed3 and CLIP input transform",
+  "views": [
+    "original",
+    "jpeg80",
+    "resize50"
+  ],
+  "inference_batch": 24,
+  "clip_input_size": 224,
+  "clip_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "versions": {
+    "torch": "2.8.0+cu128",
+    "torchvision": "0.23.0+cu128",
+    "Pillow": "11.3.0",
+    "numpy": "2.5.4",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "source_sha256": {
+    "tmp/ablation_rerun/face_detection/common.py": "39a2a6ed03d499528c5f0fe68eb2d5d39562cbfc3739157cacc959cc3c127315",
+    "tmp/ablation_rerun/face_detection/clip_layers.py": "a324108614c47369d503d287f6f4f5fd2086df41d5cb7ae1fc1697b6584ece97",
+    "data/real_faces_v2_20261217/probe16.py": "1fa93c1fde6c9b0f6238a35dba81b62e6bb1562cdfcd5f596bf32150c5051812"
+  },
+  "clip_compute": "float32",
+  "storage": "float16",
+  "train_manifest_sha256": "38859e9b726521e0718c7fd74bee3dc0b4f1b53bf65cd3eed8ba2b881d3b6c83",
+  "number_training_images": 1500,
+  "number_confirmed_test_images": 500,
+  "training_and_test_sha256_overlap": 0,
+  "sorted_published_test_hashes_sha256": "6a8f66b8f28e02e78d1f4b6ca61e2218a37e73d7742fad087e7f180df2f87063",
+  "probe_count": 16,
+  "probe_max_abs_error_by_view_and_branch": {
+    "O": {
+      "final": 0.0,
+      "layer19_raw": 0.0
+    },
+    "U": {
+      "final": 0.0,
+      "layer19_raw": 0.0
+    }
+  },
+  "array_sha256_by_view": {
+    "original": {
+      "final_raw": "95cd655df14909269dc08617dd89de3855aceb6a66de47eed8c0ce97dcdecb96",
+      "layer19_raw": "d20e6cd88a02bf389b1c778a9f8ab2c470acba33cd1c42926921a28d7a78f0cc"
+    },
+    "jpeg80": {
+      "final_raw": "f535732d99ee0d70b13c8f2fb487dbf95c2eb2fc778012fa465cf13eaa60775a",
+      "layer19_raw": "d1cab6f95a21e296ea9cfbe1772f248d432f6bdbbbbf0f69dd3b2cce92d9bfd0"
+    },
+    "resize50": {
+      "final_raw": "72d1dd9afb1ee00ad8d15b4aac6fc548c1d41d5e182121ba590a4cde5de29da6",
+      "layer19_raw": "d4111f533293cce21924c6aae63af7e3dda6acab143809a6e570fcdb558f16be"
+    }
+  },
+  "extractor_sha256": "e5c93f412e925aae6392fb6424d597cb4f0f97fc0a930150fa428220501fff87"
+}

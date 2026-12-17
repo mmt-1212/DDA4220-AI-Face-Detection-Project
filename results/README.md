@@ -2,6 +2,7 @@
 
 | 实验目录 | 内容 | 状态 |
 | --- | --- | --- |
+| [SD1.5 训练特征补包](sd15_e3_train_features_20261217/README.md) | 1,500 张旧版训练假图的 E3 三视图 Final 与 Layer19 特征 | 已与 500 张测试图核对隔离 |
 | [12 月 17 日双向跨库实验 v2](cross_domain_v2_20261217/README.md) | A、B 组 E0–E3 的真人来源与训练处理对照，含 Fusion、单路与 Palette 补测 | 两个方向、三个种子均完成 · [缓存、分数与 E3 复现](cross_domain_v2_20261217/replay/README.md) |
 | [期末报告补充与复算](final_evidence_20261216/README.md) | Fusion 四种增强、五组消融、阈值对照和附录 A1–A4 | 新增 30 个分类头，逐图复核完成 |
 | [双路分数融合](../local_review_20261210/asymmetry/layer_ablation/external_faces/fusion_metrics.csv) | Final、L19 与 Fusion 的逐种子指标 | [StyleGAN3 同批结果已补](planned_experiments_20261216/README.md#同批-fusion) |

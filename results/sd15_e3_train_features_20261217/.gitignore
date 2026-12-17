@@ -1,0 +1,4 @@
+!train_original.npz
+!train_jpeg80.npz
+!train_resize50.npz
+!train_index.csv
