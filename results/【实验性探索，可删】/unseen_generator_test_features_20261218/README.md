@@ -27,7 +27,7 @@ with np.load("test_U.npz", allow_pickle=False) as z:
 
 ## 来源与校验
 
-- [StyleGAN3](https://zenodo.org/records/18177207) 使用[正式实验](../external_generalization_20261215/README.md)锁定的 500 张图，逐行核对原图 SHA-256 与旧实验记录。与旧分数表关联时请用本表 sha256 对应旧表 image_id。新 image_id 沿用 replay 的来源前缀加哈希前 20 位。
+- [StyleGAN3](https://zenodo.org/records/18177207) 使用[正式实验](../../external_generalization_20261215/README.md)锁定的 500 张图，逐行核对原图 SHA-256 与旧实验记录。与旧分数表关联时请用本表 sha256 对应旧表 image_id。新 image_id 沿用 replay 的来源前缀加哈希前 20 位。
 - [BitMind SyntheticFacesHighQuality-T2I](https://huggingface.co/datasets/bitmind/SyntheticFacesHighQuality-T2I) 使用 small-sample.zip 中全部 1,724 张图片，保留包内顺序。压缩包 SHA-256 为 `b28e450d8a825fed4f17b51ebc2c6c464660144f5f3d0617141eea13757f45be`。
 - 原文件 SHA-256 与 replay 的 train、val、test 清单及 [SD1.5 训练补包](../sd15_e3_train_features_20261217/README.md) 逐项比对。此检查仅识别字节完全相同的文件。
 - 在本目录运行 `sha256sum -c SHA256SUMS.txt` 校验两个 NPZ 和行序清单。

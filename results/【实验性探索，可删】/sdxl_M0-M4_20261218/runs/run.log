@@ -1,0 +1,49 @@
+1500 eligible
+original 0
+original 200
+original 400
+original 600
+original 800
+original 1000
+original 1200
+original 1400
+jpeg80 0
+jpeg80 200
+jpeg80 400
+jpeg80 600
+jpeg80 800
+jpeg80 1000
+jpeg80 1200
+jpeg80 1400
+resize50 0
+resize50 200
+resize50 400
+resize50 600
+resize50 800
+resize50 1000
+resize50 1200
+resize50 1400
+OK: 1500 x 3
+OK: 1500 x 3
+OK: 1500 x 3
+M0 0 0.33
+M1 0 16.14
+M2 0 10.7
+M3 0 10.38
+M4 0 10.93
+M0 1 0.25
+M1 1 10.47
+M2 1 10.27
+M3 1 10.44
+M4 1 10.63
+M0 2 0.24
+M1 2 10.47
+M2 2 10.99
+M3 2 13.03
+M4 2 12.13
+O 0 M4-M2 FLUX macro AUC pp 13.805
+O 1 M4-M2 FLUX macro AUC pp 17.874
+O 2 M4-M2 FLUX macro AUC pp 23.679
+U 0 M4-M2 FLUX macro AUC pp 10.117
+U 1 M4-M2 FLUX macro AUC pp 15.191
+U 2 M4-M2 FLUX macro AUC pp 17.452

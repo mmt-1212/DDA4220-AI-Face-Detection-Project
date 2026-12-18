@@ -1,0 +1,6 @@
+!/bank/*.npz
+!/bank/index.csv
+!/runs/*.pt
+!/runs/*.npz
+!/runs/*.csv
+!/runs/run.log

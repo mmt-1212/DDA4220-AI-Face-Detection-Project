@@ -2,9 +2,6 @@
 
 | 实验目录 | 内容 | 状态 |
 | --- | --- | --- |
-| [未见生成器外测特征](unseen_generator_test_features_20261218/README.md) | StyleGAN3、FLUX.1 Dev、FLUX.1 Pro、SDXL 共 2,224 张假图的 O/U 双视图 Final 与 Layer19 特征 | 仅供测试 |
-| [SD1.5 训练特征补包](sd15_e3_train_features_20261217/README.md) | 1,500 张旧版训练假图的 E3 三视图 Final 与 Layer19 特征 | 已与 500 张测试图核对隔离 |
-| [12 月 17 日双向跨库实验 v2](cross_domain_v2_20261217/README.md) | A、B 组 E0–E3 的真人来源与训练处理对照，含 Fusion、单路与 Palette 补测 | 两个方向、三个种子均完成 · [缓存、分数与 E3 复现](cross_domain_v2_20261217/replay/README.md) |
 | [期末报告补充与复算](final_evidence_20261216/README.md) | Fusion 四种增强、五组消融、阈值对照和附录 A1–A4 | 新增 30 个分类头，逐图复核完成 |
 | [双路分数融合](../local_review_20261210/asymmetry/layer_ablation/external_faces/fusion_metrics.csv) | Final、L19 与 Fusion 的逐种子指标 | [StyleGAN3 同批结果已补](planned_experiments_20261216/README.md#同批-fusion) |
 | [basic_linear_mlp](basic_linear_mlp/README.md) | Linear与最终特征MLP六组对照，第1／2／5／6／9／10组 | 18次训练及八条件测试已完成 |
@@ -31,3 +28,7 @@ Linear与最终特征MLP是一套共同协议下的对照实验，合并保存�
 - [六组训练报告](../reports/六组训练实验报告_20261202.md)
 - [期中后计划](../reports/plans/期中后计划.md)
 - [运行方法](../README.md)
+
+## 探索性实验
+
+[独立归档](【实验性探索，可删】/README.md) 收录 E0–E3、SD1.5 训练补包、外测特征与 M0–M4。正式报告与演示使用上表中的基础实验。

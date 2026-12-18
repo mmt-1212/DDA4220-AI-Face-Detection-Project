@@ -113,24 +113,3 @@ config.local.*
 
 # Aggregate metrics for the final report (no individual images, scores or weights).
 !/results/final_evidence_20261216/*.csv
-
-# Reviewed A/B v2 aggregate results and plots. Keep individual records private.
-!/results/cross_domain_v2_20261217/E0_pilot_comparison.csv
-!/results/cross_domain_v2_20261217/E0_replay.csv
-!/results/cross_domain_v2_20261217/by_source_pct.csv
-!/results/cross_domain_v2_20261217/calibration.csv
-!/results/cross_domain_v2_20261217/contrasts_pp.csv
-!/results/cross_domain_v2_20261217/fusion_main_pct.csv
-!/results/cross_domain_v2_20261217/fusion_score_ranges.csv
-!/results/cross_domain_v2_20261217/head_comparison_pct.csv
-!/results/cross_domain_v2_20261217/interactions_O.png
-!/results/cross_domain_v2_20261217/interactions_U.png
-!/results/cross_domain_v2_20261217/metrics.csv
-!/results/cross_domain_v2_20261217/optional_palette_metrics.csv
-!/results/cross_domain_v2_20261217/optional_palette_summary_pct.csv
-!/results/cross_domain_v2_20261217/paired_intervals_pp.csv
-!/results/cross_domain_v2_20261217/summary_pct.csv
-!/results/cross_domain_v2_20261217/training_heads.csv
-
-# Deliberately shared E3 cache, logits and checkpoints. Keep other run outputs ignored.
-!/results/cross_domain_v2_20261217/replay/

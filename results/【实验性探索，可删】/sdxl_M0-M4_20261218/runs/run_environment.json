@@ -1,0 +1,13 @@
+{
+  "repository_commit": "a66a07607e00789d84278e9d49d29326405aa98a",
+  "source": "8clabs/sdxl-faces",
+  "data_revision": "a35b499cd9b49ce30ccf3f6bb5af6dca30515c12",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.8.0+cu128",
+  "torchvision": "0.23.0+cu128",
+  "pillow": "11.3.0",
+  "numpy": "2.5.4",
+  "python": "3.12.14",
+  "labels_sha256": "cf8e9e7c98b4682073b81210d2a40f6b72fbae752ac5f8615a2fa489f41e997c",
+  "clip_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836"
+}

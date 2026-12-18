@@ -1,0 +1,17 @@
+{
+  "pinned_hashes_checked": 1500,
+  "recomputed_rows": 2160,
+  "max_error": 1.3877787807814457e-16,
+  "archive_check": {
+    "paired": {
+      "comparisons": 1296,
+      "max_abs_pp": 0.0,
+      "over_0.01pp": 0
+    },
+    "external": {
+      "comparisons": 1296,
+      "max_abs_pp": 0.0,
+      "over_0.01pp": 0
+    }
+  }
+}
