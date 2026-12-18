@@ -4,6 +4,7 @@
 
 | 目录 | 内容 |
 |---|---|
+| [探索性实验报告](review_20261218/DDA4220_探索性实验报告.md) | [复核材料](review_20261218/) 含双模型融合、逐图错误重叠、配对 Bootstrap 区间及复算脚本 |
 | [SDXL 和混合训练](sdxl_M0-M4_20261218/README.md) | M0–M4 三种子结果、分数、权重和 1,500 张 SDXL 的三视图训练特征 |
 | [跨库实验](cross_domain_v2_20261217/README.md) | E0–E3 双向对照和 [复现缓存](cross_domain_v2_20261217/replay/README.md) |
 | [SD1.5 训练特征](sd15_e3_train_features_20261217/README.md) | 1,500 张训练图的三视图特征 |
