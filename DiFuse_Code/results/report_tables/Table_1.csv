@@ -1,0 +1,8 @@
+Source,Training,Validation,Test,Role
+IMDB-WIKI,"3,000","1,000","2,000",Real faces
+StarGAN,"1,500",500,"1,000",Internal test
+VQGAN,"1,500",500,"1,000",Internal test
+Palette,---,---,500,External test
+StyleGAN3,---,---,500,External test
+SD1.5,---,---,500,External test
+Mixed commercial tools,---,---,169,Additional tests

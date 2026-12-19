@@ -1,0 +1,6 @@
+Features,Scale,Validation epoch A,Validation epoch B,Epoch 100 A,Epoch 100 B
+Final projection,Raw,65.09,78.56,64.77,78.09
+All-layer mean,Normalized,67.09,64.62,72.51,92.84
+Mean of blocks 12--22,Normalized,66.03,63.14,73.61,93.22
+Block 19,Raw,66.56,87.74,76.11,95.35
+Block 19,Normalized,74.22,86.66,81.87,96.63

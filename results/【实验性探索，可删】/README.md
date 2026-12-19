@@ -1,13 +1,22 @@
-# 探索性实验
+# 实验性探索归档
 
-正式实验以 2026 年 12 月 16 日的提交 6802f0a 为分界。此目录汇集后续探索，正式报告与演示均可独立使用基础实验。
+本目录集中保存正文主线之外的扩展、缓存、旧复算方案与历史计划。文件仅做归档，未删除权重、分数、特征或原始记录。正式入口为 [DiFuse_Code](../../DiFuse_Code/README.md)，分类依据及移动校验见 [归档说明](归档说明_20261219.md) 和 [文件清单](归档清单_20261219.csv)。
+
+## 未进入正文主线的探索
 
 | 目录 | 内容 |
-|---|---|
-| [探索性实验报告](review_20261218/DDA4220_探索性实验报告.md) | [复核材料](review_20261218/) 含双模型融合、逐图错误重叠、配对 Bootstrap 区间及复算脚本 |
-| [SDXL 和混合训练](sdxl_M0-M4_20261218/README.md) | M0–M4 三种子结果、分数、权重和 1,500 张 SDXL 的三视图训练特征 |
-| [跨库实验](cross_domain_v2_20261217/README.md) | E0–E3 双向对照和 [复现缓存](cross_domain_v2_20261217/replay/README.md) |
-| [SD1.5 训练特征](sd15_e3_train_features_20261217/README.md) | 1,500 张训练图的三视图特征 |
-| [外测特征](unseen_generator_test_features_20261218/README.md) | 2,224 张 StyleGAN3、FLUX 和 SDXL 的 O/U 特征 |
+| --- | --- |
+| [cross_domain_v2_20261217](cross_domain_v2_20261217/README.md) | E0–E3、真人来源与统一编码对照、复现缓存 |
+| [review_20261218](review_20261218/) | 双模型组合、错误重叠、Bootstrap 区间、其他事后分析 |
+| [sd15_e3_train_features_20261217](sd15_e3_train_features_20261217/README.md) | SD1.5 训练补充特征，不属于正文单生成器主模型 |
+| [unseen_generator_test_features_20261218](unseen_generator_test_features_20261218/README.md) | FLUX、SDXL 和 StyleGAN3 的 O/U 外测特征，不与正文固定测试协议混用 |
+| [legacy_replay_20261213](legacy_replay_20261213/) | 旧交接包的 05_复算，包括几何、格式、crossfit 和多视图扩展 |
+| [quality_calibration_20261215](quality_calibration_20261215/) | 未纳入最终报告的逐质量阈值校准对照 |
+| [historical_plans](historical_plans/) | 历史计划及未采用路线 |
+| [historical_navigation](historical_navigation/) | 整理前的入口快照，保留原文及当时路径 |
 
-复现时保留四个同级目录。旧脚本使用的三组缓存路径已由 results/ 下移至本目录，原布局可在提交 a66a076 中查阅。
+## 已被附录 B 引用的补充
+
+[sdxl_M0-M4_20261218](sdxl_M0-M4_20261218/README.md) 保存训练来源多样性实验。最终报告附录 B.1 已采用 M0–M4，交付包也附带对应表格。这些材料仍与正文模型隔离，但不能称为未上报结果。附录 B.2 的等量联合训练证据保留在 [planned_experiments_20261216](../planned_experiments_20261216/README.md)。
+
+M0–M4、cross_domain、SD1.5 训练特征和外测特征保留原来的同级布局，避免破坏已有复现脚本。目录名称中的“可删”表示可从正文交付中排除，不等于建议删除附录原始证据。正式离线核验与历史大规模复跑的覆盖范围不同，详见交付包 EXPERIMENTS.md。

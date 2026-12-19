@@ -113,3 +113,18 @@ config.local.*
 
 # Aggregate metrics for the final report (no individual images, scores or weights).
 !/results/final_evidence_20261216/*.csv
+
+# Preserve the supplied DiFuse submission and final report.
+!/DiFuse_Code/
+!/DiFuse_Code/**/
+!/DiFuse_Code/**/*.csv
+!/DiFuse_Code/**/*.pt
+!/DiFuse_Code/**/*.npz
+/DiFuse_Code/outputs/
+!/reports/final/
+!/reports/final/DDA4220_Final_report.pdf
+
+# Keep the explicitly archived historical files visible.
+!/results/【实验性探索，可删】/
+!/results/【实验性探索，可删】/**/
+!/results/【实验性探索，可删】/**/*.csv

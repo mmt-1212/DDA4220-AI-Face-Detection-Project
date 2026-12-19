@@ -1,0 +1,6 @@
+Model,Generators used in training
+M0,VQGAN
+M1,"VQGAN, StarGAN"
+M2,"VQGAN, StarGAN, SD1.5"
+M3,SDXL
+M4,"VQGAN, StarGAN, SDXL"

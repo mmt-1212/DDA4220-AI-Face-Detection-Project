@@ -1,0 +1,25 @@
+role,path,bytes
+DiFuse final,weights/stargan/seed0/final.pt,1137413
+DiFuse final,weights/stargan/seed1/final.pt,1137413
+DiFuse final,weights/stargan/seed2/final.pt,1137413
+DiFuse final,weights/vqgan/seed0/final.pt,1137221
+DiFuse final,weights/vqgan/seed1/final.pt,1137221
+DiFuse final,weights/vqgan/seed2/final.pt,1137221
+DiFuse block 19,weights/stargan/seed0/block19.pt,1399557
+DiFuse block 19,weights/stargan/seed1/block19.pt,1399557
+DiFuse block 19,weights/stargan/seed2/block19.pt,1399557
+DiFuse block 19,weights/vqgan/seed0/block19.pt,1399365
+DiFuse block 19,weights/vqgan/seed1/block19.pt,1399365
+DiFuse block 19,weights/vqgan/seed2/block19.pt,1399365
+Midterm linear,weights/midterm/A_seed0.pt,7557
+Midterm linear,weights/midterm/A_seed1.pt,7557
+Midterm linear,weights/midterm/A_seed2.pt,7557
+Midterm linear,weights/midterm/B_seed0.pt,7557
+Midterm linear,weights/midterm/B_seed1.pt,7557
+Midterm linear,weights/midterm/B_seed2.pt,7557
+Midterm linear,weights/midterm/C_seed0.pt,7557
+Midterm linear,weights/midterm/C_seed1.pt,7557
+Midterm linear,weights/midterm/C_seed2.pt,7557
+Midterm linear,weights/midterm/D_seed0.pt,7557
+Midterm linear,weights/midterm/D_seed1.pt,7557
+Midterm linear,weights/midterm/D_seed2.pt,7557

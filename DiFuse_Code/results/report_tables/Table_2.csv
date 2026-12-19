@@ -1,0 +1,3 @@
+Setting,Training,Source validation,Internal test
+A,"1,500 real + 1,500 StarGAN","1,000 real + 500 StarGAN","2,000 real + 1,000 VQGAN"
+B,"1,500 real + 1,500 VQGAN","1,000 real + 500 VQGAN","2,000 real + 1,000 StarGAN"

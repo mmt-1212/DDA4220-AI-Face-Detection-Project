@@ -1,0 +1,5 @@
+Model,Training input,Mean (8),Mean (5),Lowest ACC,Condition
+L1-A,Original,98.68,98.28,96.73,JPEG60
+L1-B,JPEG80,98.21,97.54,91.99,WebP80
+L1-C,Half-size,98.66,98.03,96.28,Half-size then JPEG70
+L1-D,Mixed,99.06,98.62,96.54,WebP80

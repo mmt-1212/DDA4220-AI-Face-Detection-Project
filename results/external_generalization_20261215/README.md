@@ -25,6 +25,8 @@ VQGAN 训练的第 19 层在 JPEG60 下，误报率在主测试真人上为 16.6
 - [交接包外部原图结果](external_original_summary.csv)
 - [交接包外部八条件结果](external_processed_summary.csv)
 - [StyleGAN3 八条件盲测结果](stylegan3_summary.csv)
-- [质量校准对照](quality_calibration_summary.csv)
+- [质量校准探索归档](../【实验性探索，可删】/quality_calibration_20261215/quality_calibration_summary.csv)
 
 源验证真人 1% 是选取阈值时的误报预算。表中的测试 FPR 是实测误报率，测试 ROC 的低误报召回使用测试标签进行诊断。固定第 100 轮、历史验证选轮与公开 UnivFD 在外部表中分别标注。
+
+质量校准对照属于未进入最终报告的探索，已单独归档。其余外测结果保留原路径。
