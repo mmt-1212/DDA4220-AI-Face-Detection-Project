@@ -1,7 +1,8 @@
 import numpy as np,zipfile,csv,sys,hashlib
 from pathlib import Path
-r=Path('results/【实验性探索，可删】/cross_domain_v2_20261217/replay')
-e=Path('results/【实验性探索，可删】/unseen_generator_test_features_20261218')
+base=Path(__file__).resolve().parents[2]/'appendix'
+r=base/'cross_domain_v2_20261217/replay'
+e=base/'unseen_generator_test_features_20261218'
 out=Path(__file__).resolve().parent
 fc=Path(sys.argv[1])
 assert hashlib.sha256(fc.read_bytes()).hexdigest()=='477100745713bcc957beb2b40859536859b6483fd6301b3b9293151b194c7847'

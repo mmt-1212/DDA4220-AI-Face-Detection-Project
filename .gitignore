@@ -128,3 +128,7 @@ config.local.*
 !/results/【实验性探索，可删】/
 !/results/【实验性探索，可删】/**/
 !/results/【实验性探索，可删】/**/*.csv
+
+# Full evidence and replay inputs for the formal report appendices.
+!/results/appendix/
+!/results/appendix/**

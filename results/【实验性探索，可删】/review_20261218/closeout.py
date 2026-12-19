@@ -1,9 +1,9 @@
-"""Run with NumPy from review_20261218, next to the four upstream folders."""
+"""Run with NumPy from review_20261218. Inputs are the formal appendix evidence."""
 from pathlib import Path
 import numpy as np
 import csv
 D=Path(__file__).resolve().parent
-P=D.parent
+P=D.parent.parent/'appendix'
 M=P/'sdxl_M0-M4_20261218'
 def rows(p):
     with p.open(encoding='utf-8-sig') as f:

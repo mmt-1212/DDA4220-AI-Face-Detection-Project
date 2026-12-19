@@ -12,6 +12,7 @@
 | 正式表格 | [报告表格](DiFuse_Code/results/report_tables/) |
 | 分类头来源与校验值 | [权重清单](DiFuse_Code/WEIGHTS.csv) |
 | 历史基础实验 | [结果索引](results/README.md) |
+| 正式附录 A、B 及完整复现证据 | [正式附录索引](results/appendix/README.md) |
 | 非主线探索 | [【实验性探索，可删】](results/【实验性探索，可删】/README.md) |
 
 正式交付包按 2026 年 12 月 19 日提供的 DiFuse_Code.zip 原样展开，排除 macOS 资源分叉文件。请从 DiFuse_Code 目录按其 README 安装依赖并运行 verify.py。根目录 face_detection、scripts 和 tests 保留早期基线实现，不能代替 DiFuse 交付包的双路实现。
@@ -28,9 +29,11 @@
 
 ## 附录与探索边界
 
-最终 PDF 第 14–15 页的附录 B 已包含 M0–M4 及等量联合训练。它们属于附录补充，不是正文主模型的训练过程，也不能再标记为“从未在报告出现”。交付包保留 Table_B1.csv 与 Table_B_models.csv，完整历史材料及相关缓存保存在独立探索归档，并在归档索引中注明与附录的关系。
+最终报告正文与全部附录共同构成正式交付。附录 A 的基线、分来源、选层、增强、阈值和处理测试保留原正式路径。附录 B 的 M0–M4、等量联合训练及复现所需的模型、分数、索引、特征和代码全部归为正式证据。
 
-归档没有删除原始模型、分数或特征。归档文件清单记录原路径、现路径和 SHA-256。正式交付包的离线核验不依赖探索目录。
+[正式附录索引](results/appendix/README.md) 按 A.1–A.4、B.1–B.2 列出对应文件。M0–M4 与三个依赖目录已从可删区整体移入 results/appendix/，B.2 原始结果继续保留在 results/planned_experiments_20261216/。正式包内的 Table_B1.csv 和 Table_B_models.csv 与完整证据配套保留。
+
+【实验性探索，可删】只保留报告正文与附录均未采用的事后分析、旧方案和历史计划，不再包含上述附录材料。
 
 ## 历史材料
 

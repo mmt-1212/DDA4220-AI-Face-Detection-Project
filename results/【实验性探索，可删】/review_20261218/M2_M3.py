@@ -2,7 +2,7 @@ from pathlib import Path
 from collections import defaultdict
 import hashlib,csv,numpy as np
 D=Path(__file__).resolve().parent
-P=Path('results/【实验性探索，可删】')
+P=D.parent.parent/'appendix'
 M=P/'sdxl_M0-M4_20261218'
 R=M/'runs'
 E=P/'unseen_generator_test_features_20261218'

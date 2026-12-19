@@ -7,3 +7,6 @@ results/basic_linear_mlp/final_six_20261202/** -text
 # Preserve the submitted package byte for byte.
 DiFuse_Code/** -text
 reports/final/*.pdf binary
+
+# Preserve promoted appendix artifacts byte for byte.
+results/appendix/** -text

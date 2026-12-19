@@ -17,8 +17,10 @@
 | 训练增强、原图明细与阈值复算 | [final_evidence_20261216](final_evidence_20261216/README.md) | 正式表格的历史来源，三来源旧均值应结合交付包重新核对 |
 | 等量训练及官方 RINE 处理测试 | [planned_experiments_20261216](planned_experiments_20261216/README.md) | 部分为附录 B.2，官方 StyleGAN3 压缩测试用于附录 A，不能整目录视为废弃探索 |
 
+## 正式附录
+
+[正式附录 A、B 索引](appendix/README.md) 覆盖全部附录表格、图、训练方案和复现依赖。附录 A 沿用上表的正式证据目录。附录 B 的 M0–M4、基础协议、训练特征和外测特征已移入 appendix，等量联合训练继续保留在 planned_experiments_20261216。报告使用的附录材料均为正式部分。
+
 ## 独立探索
 
-[【实验性探索，可删】](【实验性探索，可删】/README.md) 收录未采用路线、跨库与编码扩展、双模型组合、旧复算及特征缓存。M0–M4 已被最新 PDF 附录 B 引用，归档索引对此单独说明。归档不改变正文主模型的训练配置或正式表格。
-
-旧版结果索引保存在 [历史快照](【实验性探索，可删】/historical_navigation/results__README.md)。
+[【实验性探索，可删】](【实验性探索，可删】/README.md) 只收录未被正文及附录采用的路线、双模型组合和事后分析、旧复算及历史计划。旧版结果索引保存在 [历史快照](【实验性探索，可删】/historical_navigation/results__README.md)。
